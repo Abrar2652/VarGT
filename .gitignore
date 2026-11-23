@@ -1,0 +1,24 @@
+# credentialed data must never enter the repository (PLAN 0.2)
+/data/
+*.csv
+*.csv.gz
+*.parquet
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.psv
+*.h5
+*.feather
+*.pkl
+runs/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.log
+# generated report tables are aggregates and are tracked
+!results/tables/*.csv
+# old manuscript archive: kept on disk for reference, not a source of any number
+*.zip

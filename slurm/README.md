@@ -1,0 +1,1 @@
+This machine has no Slurm. Jobs are started with `scripts/launch.py` (see `docs/cluster.md`). If the project moves to a Slurm cluster, the job templates go here and wrap the same entry-point commands.

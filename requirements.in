@@ -1,0 +1,14 @@
+torch==2.5.1
+torch_geometric
+scikit-learn
+xgboost
+pandas
+pyarrow
+numpy<2.3
+scipy
+statsmodels
+optuna
+matplotlib
+pytest
+pyyaml
+tqdm
