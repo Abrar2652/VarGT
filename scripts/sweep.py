@@ -52,15 +52,16 @@ while pending or running:
         for r in running.values():
             if now - r["t"] < 180:
                 free[r["gpu"]] = free.get(r["gpu"], 0) - r["job"]["mib"]
-        j = pending[0]
-        gpu = max(free, key=free.get)
-        if free[gpu] >= j["mib"] + a.headroom:
-            pending.pop(0)
+        for k, j in enumerate(pending):            # first job in the list that fits on the freest GPU
+            gpu = max(free, key=free.get)
+            if free[gpu] < j["mib"] + a.headroom:
+                continue
+            pending.pop(k)
             out = subprocess.run([sys.executable, str(REPO / "scripts/launch.py"), "--exp", j["exp"], "--seed", str(j["seed"]),
                                   "--gpu", str(gpu), "--", *j["cmd"]], capture_output=True, text=True).stdout.strip()
             print(out, flush=True)
-            if out.startswith("started"):
-                running[f"{j['exp']}/{j['seed']}"] = dict(job=j, gpu=gpu, t=now)
-            continue
+            if out.startswith("started") or out.startswith("skip (RUNNING)"):
+                running[f"{j['exp']}/{j['seed']}"] = dict(job=j, gpu=gpu, t=now if out.startswith("started") else 0)
+            break
     time.sleep(20)
 print("sweep finished; permanently failed:", [n for n, k in retries.items() if k >= 3], flush=True)

@@ -1,35 +1,42 @@
 # STATE
 
-Last updated: 2026-11-23. Repository: `/nas/ckgfs/jaunts/jahin/HR-TGNN` on `ckg11`.
+Last updated: 2026-11-24. Repository: `/nas/ckgfs/jaunts/jahin/HR-TGNN` on `ckg11`.
 
 ## Current phase
 
-Phase 0 (preflight) complete. **Waiting at STOP 0 for the user.** Nothing in Phase 1 has been started; no dataset has been downloaded or opened.
+Track O (open Challenge 2019 data), Phase 2 and Phase 3 tuning in flight for the primary direction (develop on hospital A, external test on B). Track C (credentialed) not started: blocked on the two user questions below.
 
 ## Completed
 
-- Machine inventory: `docs/cluster.md` (single server, no scheduler, 8 x A5000 all occupied at survey time).
-- Dataset search: none of the plan's datasets is on disk (`docs/decisions.md` item 5). `DATA_ROOT` is unset.
-- Environment: `.venv` (Python 3.12.13, PyTorch 2.5.1 + CUDA 12.4, PyTorch Geometric 2.8.1), frozen in `environment.lock`.
-- Scaffold: layout of PLAN 0.4, `.gitignore` per 0.2, `CLAUDE.md`, results registry (`src/hrtgnn/registry.py`), seeding, job launcher (`scripts/launch.py`), 16 passing tests.
-- `docs/analysis_plan.md` written and committed before any data access.
+- Phase 0: inventory, environment, scaffold, analysis plan (commit 19f7983).
+- Phase 1.1 and 1.4, Track O: 40,336 patient files downloaded and hashed; parser, patient-level splits for both directions (written once), causal preprocessing, training-split statistics and variable graphs; `docs/data_card.md` generated.
+- Phase 1.5 on real data (`results/tables/track_o_leakage_tests.json`): patient disjointness, future-invariance of inputs, label audit pass. Shuffled-label control: literal criterion not met on single runs, investigated over 5 seeds, no leak (`docs/decisions.md` item 17).
+- Models: LSTM, GRU-D, causal TCN, causal Transformer, ST-GCN-style, MTGNN (causal adaptation), Raindrop (causal adaptation), HR-TGNN v1 (`docs/model_spec.md`); logistic regression, random forest, XGBoost, MLP, NEWS2. Implementation tests of PLAN 3.3 pass for all.
+- Evaluation code with unit tests: discrimination, thresholds, calibration, alarm policy and lead time, patient-level bootstrap, Holm, official Challenge utility.
 
-## Jobs in flight
+## Jobs in flight (started 2026-11-24)
 
-None.
+All are detached and resumable; each writes `runs/<exp>/0/stdout.log` and a `DONE` or `FAILED` marker. Optuna studies are in `runs/tune/S_AtoB/<model>/study.db`; trial tables are exported to `results/tables/tuning_S_AtoB_<model>.csv`.
 
-## Open questions for the user (STOP 0)
+- `sweep_tune_S_AtoB`: supervisor for `tune_S_AtoB_{hrtgnn,mtgnn,lstm,grud,tcn,transformer,stgcn,raindrop,mlp}` on GPUs 0, 4, 5, 6 in the memory left free by the user's model servers. Restart: `OMP_NUM_THREADS=4 .venv/bin/python scripts/launch.py --exp sweep_tune_S_AtoB --seed 0 -- .venv/bin/python scripts/sweep.py configs/jobs_tune_S_AtoB.jsonl --max-jobs 7 --gpus 0,4,5,6 --headroom 300` (delete `runs/sweep_tune_S_AtoB/0/job.json` first if the old process is gone).
+- `tune_S_AtoB_lr`, `tune_S_AtoB_xgb`, `tune_S_AtoB_rf`: CPU.
 
-1. Which credentialed datasets do you hold (MIMIC-III v1.4, eICU-CRD v2.0, HiRID, AmsterdamUMCdb, SICdb), and where will they be placed? Proposed: set `DATA_ROOT` to a directory readable only by you.
-2. Have you confirmed that running Claude Code on this machine is compatible with your data use agreements (PhysioNet credentialed DUA and its LLM policy)? Until this is answered yes, Track C is not touched.
-3. Do you approve the study design in PLAN section 1 (ReXErr-v1 and the Two-Tiered data dropped; Tasks S, D, M)?
-4. Do you approve the values fixed in `docs/analysis_plan.md` section 8?
-5. GPUs: every card on `ckg11` is filled by model servers from your other projects. Which of them may be stopped, or which cards or node should training use?
+## Next actions
 
-## Next action (after confirmation)
+1. When tuning finishes: check sanity gates (PLAN 2.3), export `results/tables/hparams.csv`, report validation results (STOP 2 report).
+2. Choose lambda for L_resp by the tolerance rule; train LSTM + L_resp and Transformer + L_resp, HR-TGNN without L_resp and without the fast path.
+3. Retrain every best configuration with 5 seeds; write validation metrics to the registry.
+4. Phase 4 ablations (3 seeds), then the single test and external evaluation (Phases 5 to 7), stress tests (Phase 8), report.
+5. Mirror direction (develop on B, test on A): `scripts/build_graphs.py S_BtoA` is done; tabular features and tuning are not started.
 
-Phase 1.1, Track O: download Challenge 2019 training sets A and B (open access), read the official documentation into `docs/data_card.md`, build the parser, splits, causal preprocessing, and the leakage tests of PLAN 1.5 on synthetic fixtures first.
+## Open questions for the user
+
+1. Which credentialed datasets do you hold (MIMIC-III v1.4, eICU-CRD v2.0, HiRID, AmsterdamUMCdb, SICdb), and where will they be placed?
+2. Have you confirmed that running Claude Code on this machine is compatible with your data use agreements (PhysioNet credentialed DUA and its LLM policy)? Track C is not touched until the answer is yes.
+3. GPUs: every card is 64% to 94% full with model servers from your other projects. Track O fits in what is left, slowly. May any of them be stopped?
+4. `configs/clinical_directions.yaml` needs sign-off by a clinician co-author.
+5. Deviation to acknowledge: shuffled-label control criterion (`docs/decisions.md` item 17).
 
 ## How to resume
 
-`cd /nas/ckgfs/jaunts/jahin/HR-TGNN && .venv/bin/python -m pytest`, then read PLAN.md, this file, and `docs/decisions.md`.
+`cd /nas/ckgfs/jaunts/jahin/HR-TGNN && .venv/bin/python -m pytest -q`, then read PLAN.md, this file, and `docs/decisions.md`. Progress of tuning: `grep -c '^trial' runs/tune_S_AtoB_*/0/stdout.log`.

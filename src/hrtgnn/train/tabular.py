@@ -18,6 +18,7 @@ from . import losses
 from .data import TASKS, load_split, load_stats
 
 N_JOBS = 8
+LR_MAX_ITER = 3000
 _CACHE: dict = {}
 
 
@@ -57,9 +58,9 @@ def fit_predict(task: str, model: str, hp: dict, seed: int, splits: tuple[str, .
     if model == "lr":
         mu, sd = scaler(task)
         cw = None if hp["class_weight"] == "none" else hp["class_weight"]
-        clf = LogisticRegression(C=hp["C"], class_weight=cw, max_iter=300, solver="lbfgs", random_state=seed)
+        clf = LogisticRegression(C=hp["C"], class_weight=cw, max_iter=LR_MAX_ITER, solver="lbfgs", random_state=seed)
         clf.fit((np.asarray(Xtr) - mu) / sd, ytr)
-        info["n_iter"] = int(clf.n_iter_[0]); info["converged"] = bool(clf.n_iter_[0] < 300)
+        info["n_iter"] = int(clf.n_iter_[0]); info["converged"] = bool(clf.n_iter_[0] < LR_MAX_ITER)
         out = {s: clf.decision_function((np.asarray(features(task, s)[0]) - mu) / sd) for s in splits}
     elif model == "rf":
         cw = None if hp["class_weight"] == "none" else hp["class_weight"]
