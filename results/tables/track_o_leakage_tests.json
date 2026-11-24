@@ -1,0 +1,91 @@
+{
+ "S_AtoB": {
+  "task": "S_AtoB",
+  "patient_disjointness": {
+   "passed": true,
+   "n_dev": 20336,
+   "n_in_splits": 20336,
+   "overlap_with_external": 0
+  },
+  "future_invariance_inputs": {
+   "passed": true,
+   "stays_checked": 300
+  },
+  "label_audit": {
+   "passed": true,
+   "model_inputs": [
+    "HR",
+    "O2Sat",
+    "Temp",
+    "SBP",
+    "MAP",
+    "DBP",
+    "Resp",
+    "EtCO2",
+    "BaseExcess",
+    "HCO3",
+    "FiO2",
+    "pH",
+    "PaCO2",
+    "SaO2",
+    "AST",
+    "BUN",
+    "Alkalinephos",
+    "Calcium",
+    "Chloride",
+    "Creatinine",
+    "Bilirubin_direct",
+    "Glucose",
+    "Lactate",
+    "Magnesium",
+    "Phosphate",
+    "Potassium",
+    "Bilirubin_total",
+    "TroponinI",
+    "Hct",
+    "Hgb",
+    "PTT",
+    "WBC",
+    "Fibrinogen",
+    "Platelets",
+    "Age",
+    "Gender",
+    "HospAdmTime",
+    "hours since ICU admission"
+   ],
+   "note": "record length, onset time, the label and the ICU unit codes are not inputs; every input at hour t is computed from rows <= t"
+  },
+  "shuffled_label_control": {
+   "models": {
+    "lstm": {
+     "val_auroc_last_epoch": 0.49935890599403837,
+     "val_auroc_selected_epoch": 0.4984353042214145
+    },
+    "hrtgnn": {
+     "val_auroc_last_epoch": 0.5471533419670092,
+     "val_auroc_selected_epoch": 0.5471533419670092
+    }
+   },
+   "passed": false,
+   "criterion": "validation AUROC within 0.50 +/- 0.02 at the last epoch (the selected epoch is the maximum over 8 noisy epochs and is shown for information)"
+  },
+  "prevalence": {
+   "train": {
+    "hourly": 0.021741711318828308,
+    "patients": 0.08804548248309772
+   },
+   "val": {
+    "hourly": 0.021936106864086265,
+    "patients": 0.0879188441438672
+   },
+   "test": {
+    "hourly": 0.02131330306370946,
+    "patients": 0.08802557167445291
+   },
+   "external": {
+    "hourly": 0.014147074455869133,
+    "patients": 0.0571
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+# Tuning protocol (PLAN 2.2), identical for baselines and HR-TGNN: Optuna TPE (seed 0), 30 completed trials per model,
+# objective = validation AUPRC, training seed 0, at most 60 epochs, early stopping patience 10 epochs,
+# wall-clock cap 45 minutes of training per trial, 2,048 padded rows per batch, AdamW, gradient clipping at 1.0.
+protocol: {n_trials: 30, max_epochs: 60, patience: 10, wall_cap_minutes: 45, sampler_seed: 0, train_seed: 0}
+common:            # every neural model
+  lr: {type: log, low: 1.0e-4, high: 3.0e-3}
+  weight_decay: {type: log, low: 1.0e-6, high: 1.0e-2}
+  dropout: {type: float, low: 0.0, high: 0.4}
+  imbalance: {type: cat, choices: [none, pos_weight, focal]}
+models:
+  lstm: {hidden: {type: cat, choices: [32, 64, 128]}, layers: {type: cat, choices: [1, 2]}}
+  grud: {hidden: {type: cat, choices: [32, 64, 128]}}
+  tcn: {hidden: {type: cat, choices: [32, 64, 128]}, layers: {type: cat, choices: [3, 4, 5, 6]}, kernel: {type: cat, choices: [2, 3, 5]}}
+  transformer: {hidden: {type: cat, choices: [32, 64, 128]}, layers: {type: cat, choices: [1, 2, 3]}, heads: {type: cat, choices: [2, 4]}}
+  stgcn: {hidden: {type: cat, choices: [16, 32, 64]}, layers: {type: cat, choices: [2, 3, 4]}, kernel: {type: cat, choices: [2, 3]}}
+  mtgnn: {hidden: {type: cat, choices: [16, 32, 64]}, layers: {type: cat, choices: [2, 3, 4]}, k: {type: cat, choices: [4, 8, 12]}, gdep: {type: cat, choices: [1, 2]}}
+  raindrop: {d_ob: {type: cat, choices: [2, 4, 8]}, layers: {type: cat, choices: [1, 2]}, heads: {type: cat, choices: [2, 4]}}
+  hrtgnn: {hidden: {type: cat, choices: [32, 64, 128]}, layers: {type: cat, choices: [1, 2, 3]}, heads: {type: cat, choices: [1, 2, 4]}, k: {type: cat, choices: [4, 8, 12]}, prior_reg: {type: cat, choices: [0.0, 0.01, 0.1]}}
+  mlp: {hidden: {type: cat, choices: [64, 128, 256]}, layers: {type: cat, choices: [1, 2, 3]}}
+tabular:           # no neural training loop; imbalance options are those the method supports
+  lr: {C: {type: grid, choices: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0, 100.0]}, class_weight: {type: grid, choices: [none, balanced]}}
+  rf:
+    max_depth: {type: int, low: 4, high: 24}
+    min_samples_leaf: {type: logint, low: 1, high: 200}
+    max_features: {type: cat, choices: [sqrt, 0.1, 0.2]}
+    max_samples: {type: float, low: 0.1, high: 0.5}
+    class_weight: {type: cat, choices: [none, balanced_subsample]}
+  xgb:
+    learning_rate: {type: log, low: 0.01, high: 0.3}
+    max_depth: {type: int, low: 3, high: 10}
+    min_child_weight: {type: log, low: 1.0, high: 100.0}
+    subsample: {type: float, low: 0.5, high: 1.0}
+    colsample_bytree: {type: float, low: 0.3, high: 1.0}
+    reg_lambda: {type: log, low: 0.1, high: 100.0}
+    imbalance: {type: cat, choices: [none, pos_weight]}

@@ -1,0 +1,7 @@
+# Values outside these closed ranges are physically impossible for the stated unit and are set to missing at parse
+# time, identically for sets A and B and for every model. Only variables with impossible recorded values are listed;
+# everything else is left as recorded. Fixed on 2026-11-23 from the aggregate minimum/maximum audit, before any model
+# was trained. In addition every z-scored value is clipped to [-10, 10] in preprocessing.
+FiO2: [0.21, 1.0]        # documented as a fraction; recorded values range from -50 to 4000
+Temp: [25.0, 45.0]       # degrees Celsius
+BaseExcess: [-40.0, 40.0]  # mmol/L

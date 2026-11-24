@@ -1,0 +1,5 @@
+`evaluate_sepsis_score.py` is the official PhysioNet/CinC Challenge 2019 scoring code, copied unmodified from https://github.com/physionetchallenges/evaluation-2019 at commit 467c49b514542be7a4a0bafe40fa2c3b064dda2e (BSD 2-Clause, license text alongside). Only `compute_prediction_utility` is called.
+
+`mtgnn_layer.py` is `layer.py` of the MTGNN reference implementation, copied unmodified from https://github.com/nnzhan/MTGNN at commit f811746fa7022ebf336f9ecd2434af5f365ecbf6 (MIT). `graph_constructor`, `mixprop` and `dilated_inception` are used by `models/graph_baselines.py`; the modifications needed for causal hourly prediction are made in the wrapper and listed in `docs/decisions.md`.
+
+The Raindrop reference implementation (https://github.com/mims-harvard/Raindrop, commit 892eb5734e84aa8d18476c6a8975b55b2f30e1d1, MIT) was read but not copied: its forward pass builds each sensor's node feature from the whole sequence and cannot produce causal hourly outputs. `models/graph_baselines.py` holds a causal adaptation that follows its components.

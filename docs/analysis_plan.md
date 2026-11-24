@@ -98,3 +98,15 @@ Integrated gradients with deletion and insertion curves against random attributi
 ## 9. What is not claimed
 
 No number, figure, or conclusion from the earlier manuscript is a target. A result that favors a baseline is reported as it stands.
+
+## 10. Amendments made before any test-set evaluation
+
+Dated 2026-11-24. No test or external prediction had been computed. Reasons are in `docs/decisions.md`, items 9 to 17.
+
+1. Task S event time is the first positive label plus 6 h (the official scorer's onset); the alarm horizon is 12 h.
+2. Lead time, primary definition: event time minus the hour of the first true alarm, so it is at most the horizon. Secondary definition (48 h look-back): an alarm between 48 h and the horizon before the event counts as a detection and not as a false alarm; both are reported, and the decision rule in section 3 uses the primary definition.
+3. Monitored time of an event stay ends at the event; an alarm at the event hour or later is ignored.
+4. Task S also reports the official normalized utility, computed with the official code. Its threshold is the one that maximizes utility on the validation set.
+5. A variable never observed in the development training split is always missing for that direction (EtCO2 when developing on hospital A).
+6. Shuffled-label control: criterion amended as in `docs/decisions.md` item 17.
+7. Instance-level bootstrap intervals for AUROC and AUPRC are computed with patient multiplicities as row weights, which is the same resampling without re-sorting.

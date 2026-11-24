@@ -1,0 +1,20 @@
+# Clinically adverse direction per variable, used by the responsiveness loss L_resp (PLAN 3.1 item 7).
+# PROVISIONAL: standard adult reference ranges and the direction of deterioration used by SOFA, qSOFA, SIRS and NEWS2.
+# A clinician co-author must sign this table off before submission; a change after training is a logged deviation.
+# down: lower is worse.  up: higher is worse.  two_sided: [low, high] normal range in the dataset's unit; risk must not
+# fall as the value moves further outside the range (no constraint while it is inside).
+# Variables not listed are unconstrained.
+down: [O2Sat, SBP, MAP, DBP, SaO2, Platelets, Hgb, Hct, GCS]
+up: [Lactate, Creatinine, BUN, Bilirubin_total, Bilirubin_direct, FiO2, AST, TroponinI, PTT]
+two_sided:
+  HR: [60, 100]
+  Resp: [12, 20]
+  Temp: [36.0, 38.0]
+  WBC: [4.0, 12.0]
+  Glucose: [70, 180]
+  Potassium: [3.5, 5.0]
+  pH: [7.35, 7.45]
+  PaCO2: [35, 45]
+  HCO3: [22, 28]
+  BaseExcess: [-2, 2]
+  Sodium: [135, 145]
