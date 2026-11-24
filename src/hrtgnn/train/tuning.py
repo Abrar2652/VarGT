@@ -33,17 +33,25 @@ def neural_space(model: str) -> dict:
     return {**SPACES["common"], **SPACES["models"][model]}
 
 
-def study(task: str, model: str, root: Path | None = None) -> tuple[optuna.Study, Path]:
+def study(task: str, model: str, root: Path | None = None, worker: int = 0) -> tuple[optuna.Study, Path]:
+    """worker > 0: an extra process on the same study; its sampler seed is sampler_seed + worker so that workers do not
+    propose identical trials. The trial budget is shared: budget_trials() returns the first n_trials completed trials."""
     d = (root or REPO / "runs" / "tune") / task / model
     d.mkdir(parents=True, exist_ok=True)
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     st = optuna.create_study(study_name=f"{task}_{model}", storage=f"sqlite:///{d / 'study.db'}", direction="maximize",
-                             sampler=optuna.samplers.TPESampler(seed=PROTOCOL["sampler_seed"]), load_if_exists=True)
+                             sampler=optuna.samplers.TPESampler(seed=PROTOCOL["sampler_seed"] + worker), load_if_exists=True)
     return st, d
 
 
 def n_complete(st: optuna.Study) -> int:
     return sum(t.state == optuna.trial.TrialState.COMPLETE for t in st.trials)
+
+
+def budget_trials(st: optuna.Study, n: int | None = None) -> list:
+    """The first n completed trials in order of completion: the tuning budget. Later trials, if any, are ignored."""
+    done = sorted((t for t in st.trials if t.state == optuna.trial.TrialState.COMPLETE), key=lambda t: t.datetime_complete)
+    return done[: (n or PROTOCOL["n_trials"])]
 
 
 def export(st: optuna.Study, task: str, model: str) -> None:

@@ -47,11 +47,38 @@ def news2_scores(task: str, split: str) -> tuple[np.ndarray, np.ndarray]:
     return np.concatenate([news2(stays.X[stays.rows(i)], stays.var_names) for i in range(len(stays))]), stays.y.copy()
 
 
-def fit_predict(task: str, model: str, hp: dict, seed: int, splits: tuple[str, ...] = ("val",), wall_cap_s: float | None = None):
-    """Fit on the training split; return ({split: scores}, info). Scores are logits or decision values (monotone in risk)."""
+class Scorer:
+    """Fitted tabular model: .score(X) -> risk scores (logits or decision values), monotone in predicted risk."""
+
+    def __init__(self, kind, obj, mu=None, sd=None):
+        self.kind, self.obj, self.mu, self.sd = kind, obj, mu, sd
+
+    def score(self, X) -> np.ndarray:
+        X = np.asarray(X)
+        if self.kind == "lr":
+            return self.obj.decision_function((X - self.mu) / self.sd).astype(np.float32)
+        if self.kind == "rf":
+            p = np.clip(self.obj.predict_proba(X)[:, 1], 1e-6, 1 - 1e-6)
+            return np.log(p / (1 - p)).astype(np.float32)
+        if self.kind == "xgb":
+            return self.obj.predict(X, output_margin=True).astype(np.float32)
+        if self.kind == "mlp":
+            dev = "cuda" if torch.cuda.is_available() else "cpu"
+            net = self.obj.to(dev).eval()
+            mu, sd = torch.from_numpy(self.mu).to(dev), torch.from_numpy(self.sd).to(dev)
+            with torch.no_grad():
+                out = [net((torch.from_numpy(np.ascontiguousarray(X[i:i + 65536])).to(dev) - mu) / sd).squeeze(-1).cpu()
+                       for i in range(0, len(X), 65536)]
+            self.obj.cpu()
+            return torch.cat(out).numpy().astype(np.float32)
+        raise ValueError(self.kind)
+
+
+def fit(task: str, model: str, hp: dict, seed: int, wall_cap_s: float | None = None) -> tuple[Scorer, dict]:
+    """Fit on the training split (validation is used only for early stopping of xgb and mlp)."""
     Xtr, ytr = features(task, "train")
     keep = ytr >= 0
-    Xtr, ytr = np.asarray(Xtr)[keep] if not keep.all() else Xtr, ytr[keep]
+    Xtr, ytr = (np.asarray(Xtr)[keep], ytr[keep]) if not keep.all() else (Xtr, ytr)
     ratio = float((ytr == 0).sum() / max((ytr == 1).sum(), 1))
     t0 = time.time()
     info: dict = {}
@@ -61,14 +88,14 @@ def fit_predict(task: str, model: str, hp: dict, seed: int, splits: tuple[str, .
         clf = LogisticRegression(C=hp["C"], class_weight=cw, max_iter=LR_MAX_ITER, solver="lbfgs", random_state=seed)
         clf.fit((np.asarray(Xtr) - mu) / sd, ytr)
         info["n_iter"] = int(clf.n_iter_[0]); info["converged"] = bool(clf.n_iter_[0] < LR_MAX_ITER)
-        out = {s: clf.decision_function((np.asarray(features(task, s)[0]) - mu) / sd) for s in splits}
+        sc = Scorer("lr", clf, mu, sd)
     elif model == "rf":
         cw = None if hp["class_weight"] == "none" else hp["class_weight"]
         mf = hp["max_features"] if isinstance(hp["max_features"], str) else float(hp["max_features"])
         clf = RandomForestClassifier(n_estimators=300, max_depth=hp["max_depth"], min_samples_leaf=hp["min_samples_leaf"],
                                      max_features=mf, max_samples=hp["max_samples"], class_weight=cw, n_jobs=N_JOBS, random_state=seed)
         clf.fit(Xtr, ytr)
-        out = {s: clf.predict_proba(features(task, s)[0])[:, 1] for s in splits}
+        sc = Scorer("rf", clf)
     elif model == "xgb":
         import xgboost as xgb
         Xva, yva = features(task, "val")
@@ -78,16 +105,23 @@ def fit_predict(task: str, model: str, hp: dict, seed: int, splits: tuple[str, .
                                 tree_method="hist", n_jobs=N_JOBS, random_state=seed, eval_metric="aucpr", early_stopping_rounds=50)
         clf.fit(Xtr, ytr, eval_set=[(np.asarray(Xva)[yva >= 0], yva[yva >= 0])], verbose=False)
         info["best_iteration"] = int(clf.best_iteration)
-        out = {s: clf.predict(features(task, s)[0], output_margin=True) for s in splits}
+        sc = Scorer("xgb", clf)
     elif model == "mlp":
-        out, info = _mlp(task, hp, seed, splits, Xtr, ytr, ratio, wall_cap_s)
+        net, info = _mlp(task, hp, seed, Xtr, ytr, ratio, wall_cap_s)
+        mu, sd = scaler(task)
+        sc = Scorer("mlp", net, mu, sd)
     else:
         raise ValueError(model)
     info["fit_seconds"] = time.time() - t0
-    return {s: np.asarray(v, np.float32) for s, v in out.items()}, info
+    return sc, info
 
 
-def _mlp(task, hp, seed, splits, Xtr, ytr, ratio, wall_cap_s, max_epochs=60, patience=10, batch=4096):
+def fit_predict(task: str, model: str, hp: dict, seed: int, splits: tuple[str, ...] = ("val",), wall_cap_s: float | None = None):
+    sc, info = fit(task, model, hp, seed, wall_cap_s)
+    return {s: sc.score(features(task, s)[0]) for s in splits}, info
+
+
+def _mlp(task, hp, seed, Xtr, ytr, ratio, wall_cap_s, max_epochs=60, patience=10, batch=4096):
     seed_everything(seed, deterministic=False)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     mu, sd = (torch.from_numpy(a).to(dev) for a in scaler(task))
@@ -125,5 +159,4 @@ def _mlp(task, hp, seed, splits, Xtr, ytr, ratio, wall_cap_s, max_epochs=60, pat
         if wall_cap_s and time.time() - t0 > wall_cap_s:
             break
     net.load_state_dict(best_state)
-    out = {s: score(Xv if s == "val" else torch.from_numpy(np.ascontiguousarray(features(task, s)[0])).to(dev)) for s in splits}
-    return out, dict(epochs=epochs, n_params=int(sum(p.numel() for p in net.parameters())))
+    return net.cpu(), dict(epochs=epochs, n_params=int(sum(p.numel() for p in net.parameters())))

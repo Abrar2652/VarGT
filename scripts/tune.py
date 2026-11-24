@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Tune one sequence or graph model on one task (PLAN 2.2). Resumable: reruns continue the same Optuna study.
-Usage: tune.py TASK MODEL [--lresp-control BASE]"""
+Usage: tune.py TASK MODEL [WORKER]"""
 from __future__ import annotations
 
 import sys
@@ -12,7 +12,8 @@ from hrtgnn.train import loop, tuning
 
 task, model = sys.argv[1], sys.argv[2]
 P = tuning.PROTOCOL
-st, d = tuning.study(task, model)
+worker = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+st, d = tuning.study(task, model, worker=worker)
 space = tuning.neural_space(model)
 fails = 0
 
@@ -38,4 +39,5 @@ while tuning.n_complete(st) < P["n_trials"]:
             sys.exit("more than 10 failed trials")
     tuning.export(st, task, model)
 tuning.export(st, task, model)
-print("best", st.best_value, st.best_params, flush=True)
+best = max(tuning.budget_trials(st), key=lambda t: t.value)
+print("best", best.value, best.params, flush=True)

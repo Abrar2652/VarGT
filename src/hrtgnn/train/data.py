@@ -86,6 +86,10 @@ TASKS = {  # task -> (dataset folder, development file, split file, stats file, 
     "S_AtoB": ("challenge2019", "setA.npz", "split_devA.json", "stats_devA.json", {"B": "setB.npz"}),
     "S_BtoA": ("challenge2019", "setB.npz", "split_devB.json", "stats_devB.json", {"A": "setA.npz"}),
 }
+HORIZON = {"S_AtoB": 12, "S_BtoA": 12}   # alarm horizon in hours (docs/analysis_plan.md)
+LAB_VARS = {"challenge2019": ["BaseExcess", "HCO3", "FiO2", "pH", "PaCO2", "SaO2", "AST", "BUN", "Alkalinephos", "Calcium", "Chloride",
+                              "Creatinine", "Bilirubin_direct", "Glucose", "Lactate", "Magnesium", "Phosphate", "Potassium",
+                              "Bilirubin_total", "TroponinI", "Hct", "Hgb", "PTT", "WBC", "Fibrinogen", "Platelets"]}
 DEV_SPLITS = ("train", "val")   # the only splits a tuning or training job may load
 
 
@@ -103,3 +107,21 @@ def load_split(task: str, split: str) -> Stays:
     stays = Stays.load(root / dev)
     ids = splits_mod.read(root / split_file)[split]
     return stays.subset(np.flatnonzero(np.isin(stays.patient_id, ids)))
+
+
+def apply_condition(stays: Stays, condition: str, dataset: str) -> Stays:
+    """Missingness-robustness conditions (PLAN Phase 7 item 5), applied to raw values before preprocessing.
+    clean | vitals_only (laboratory values withheld) | dropout<pct>_r<rep> (that share of observed values removed at random)."""
+    if condition == "clean":
+        return stays
+    X = stays.X.copy()
+    if condition == "vitals_only":
+        X[:, [stays.var_names.index(v) for v in LAB_VARS[dataset]]] = np.nan
+    elif condition.startswith("dropout"):
+        pct, rep = condition[len("dropout"):].split("_r")
+        rng = np.random.default_rng([int(pct), int(rep), len(stays)])
+        X[np.isfinite(X) & (rng.random(X.shape) < int(pct) / 100)] = np.nan
+    else:
+        raise ValueError(condition)
+    return Stays(X, stays.y, stays.offsets, stays.static, stays.event_hour, stays.stay_id, stays.patient_id, stays.var_names,
+                 stays.static_names, stays.name, stays.version, stays.start_hour)
