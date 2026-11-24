@@ -12,7 +12,8 @@ Track O (open Challenge 2019 data), Phase 2 and Phase 3 tuning in flight for the
 - Phase 1.1 and 1.4, Track O: 40,336 patient files downloaded and hashed; parser, patient-level splits for both directions (written once), causal preprocessing, training-split statistics and variable graphs; `docs/data_card.md` generated.
 - Phase 1.5 on real data (`results/tables/track_o_leakage_tests.json`): patient disjointness, future-invariance of inputs, label audit pass. Shuffled-label control: literal criterion not met on single runs, investigated over 5 seeds, no leak (`docs/decisions.md` item 17).
 - Models: LSTM, GRU-D, causal TCN, causal Transformer, ST-GCN-style, MTGNN (causal adaptation), Raindrop (causal adaptation), HR-TGNN v1 (`docs/model_spec.md`); logistic regression, random forest, XGBoost, MLP, NEWS2. Implementation tests of PLAN 3.3 pass for all.
-- Evaluation code with unit tests: discrimination, thresholds, calibration, alarm policy and lead time, patient-level bootstrap, Holm, official Challenge utility.
+- Evaluation code with unit tests: discrimination, thresholds, calibration, alarm policy and lead time, patient-level bootstrap, Holm, official Challenge utility, the Phase 5/6 pipeline (`src/hrtgnn/eval/pipeline.py`), the gated prediction script (`scripts/predict_condition.py`), the metric script (`scripts/evaluate.py`), and the Phase 8 stress-test generator (`src/hrtgnn/responsiveness/stress.py`, method notes in `docs/pias2025_method_notes.md`). Not yet run on real predictions.
+- Scripts ready for after tuning: `scripts/select_lambda.py`, `scripts/train_final.py` (variants in `src/hrtgnn/train/variants.py`). Still to write: ablation definitions (Phase 4), the stress-test runner, `scripts/make_report.py` (figures use `src/hrtgnn/figstyle.py`).
 
 ## Jobs in flight (started 2026-11-24)
 

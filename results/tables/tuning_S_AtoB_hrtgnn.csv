@@ -1,0 +1,3 @@
+number,value,state,duration,params_dropout,params_heads,params_hidden,params_imbalance,params_k,params_layers,params_lr,params_prior_reg,params_weight_decay,user_attrs_best_epoch,user_attrs_capped,user_attrs_epochs,user_attrs_n_params,user_attrs_train_seconds,user_attrs_val_auroc
+0,0.11092202206033153,COMPLETE,0 days 00:38:05.322059,0.24110535042865755,2,128,focal,12,2,0.0006466422717414558,0.1,0.0007257005721594283,32,False,42,327907,2262.155741930008,0.7783143600035136
+1,0.10371800222104363,COMPLETE,0 days 00:10:54.300719,0.3122116705145822,4,32,pos_weight,12,2,0.0015151446654565377,0.0,7.013219779945803e-05,15,False,25,24835,649.4068832397461,0.7026825507281972

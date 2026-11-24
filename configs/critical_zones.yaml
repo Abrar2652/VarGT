@@ -1,0 +1,27 @@
+# Critical ranges for the responsiveness stress tests (PLAN Phase 8). PROVISIONAL: a clinician co-author must sign these
+# off. Each entry: unit, normal [low, high], and critical thresholds with the source of the threshold.
+# "critical_low": values at or below it are critical; "critical_high": values at or above it are critical.
+# sweep: [min, max] range of the single-attribute sweep (within the plausibility range of the variable).
+sources:
+  NEWS2: "Royal College of Physicians. National Early Warning Score (NEWS) 2. London: RCP, 2017. Outermost band of each parameter (score 3; score 2 for high temperature)."
+  SOFA: "Vincent JL et al. Intensive Care Med 1996;22:707-10. Organ score 3 or 4 bands."
+  Sepsis3: "Singer M et al. JAMA 2016;315:801-10. Septic shock: MAP < 65 mm Hg, lactate > 2 mmol/L; lactate >= 4 used as severe."
+variables:
+  HR:        {unit: bpm,     normal: [51, 90],     critical_low: 40,   critical_high: 131,  source: NEWS2, sweep: [30, 180]}
+  Resp:      {unit: /min,    normal: [12, 20],     critical_low: 8,    critical_high: 25,   source: NEWS2, sweep: [4, 45]}
+  O2Sat:     {unit: "%",     normal: [96, 100],    critical_low: 91,                         source: NEWS2, sweep: [70, 100]}
+  SBP:       {unit: mmHg,    normal: [111, 219],   critical_low: 90,   critical_high: 220,  source: NEWS2, sweep: [50, 240]}
+  Temp:      {unit: degC,    normal: [36.1, 38.0], critical_low: 35.0, critical_high: 39.1, source: NEWS2, sweep: [33, 41.5]}
+  MAP:       {unit: mmHg,    normal: [70, 105],    critical_low: 65,                         source: Sepsis3, sweep: [35, 130]}
+  Lactate:   {unit: mmol/L,  normal: [0.5, 2.0],   critical_high: 4.0,                       source: Sepsis3, sweep: [0.5, 12]}
+  Creatinine: {unit: mg/dL,  normal: [0.6, 1.2],   critical_high: 3.5,                       source: SOFA, sweep: [0.4, 8]}
+  Platelets: {unit: 10^3/uL, normal: [150, 400],   critical_low: 50,                         source: SOFA, sweep: [10, 400]}
+  Bilirubin_total: {unit: mg/dL, normal: [0.2, 1.2], critical_high: 6.0,                     source: SOFA, sweep: [0.2, 15]}
+  GCS:       {unit: points,  normal: [15, 15],     critical_low: 9,                          source: SOFA, sweep: [3, 15]}
+# Clinically meaningful pairs for the multi-attribute grid (first variable x second variable).
+pairs: [[SBP, HR], [O2Sat, Resp], [Lactate, MAP], [Temp, HR], [Creatinine, MAP]]
+# Combined deterioration patterns for the time-series tests: variable -> "low" or "high" critical side.
+combined:
+  shock: {SBP: low, MAP: low, HR: high, Lactate: high}
+  respiratory_failure: {O2Sat: low, Resp: high, HR: high}
+  sepsis_like: {Temp: high, HR: high, Resp: high, MAP: low, Lactate: high}
