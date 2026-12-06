@@ -1,0 +1,92 @@
+{
+ "task": "S_AtoB",
+ "models": {
+  "grud": {
+   "min_val_auroc": 0.7263377690299221,
+   "max_val_auroc": 0.7847938573093693,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "hrtgnn": {
+   "min_val_auroc": 0.699704956956613,
+   "max_val_auroc": 0.783320279438068,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "lr": {
+   "min_val_auroc": 0.7602168390697555,
+   "max_val_auroc": 0.7754740346499881,
+   "n_trials": 14,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "lstm": {
+   "min_val_auroc": 0.7005818211885527,
+   "max_val_auroc": 0.7817968824963266,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "mlp": {
+   "min_val_auroc": 0.7489256628301089,
+   "max_val_auroc": 0.7833864055655819,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "mtgnn": {
+   "min_val_auroc": 0.6486673557864597,
+   "max_val_auroc": 0.8138394528550454,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "raindrop": {
+   "min_val_auroc": 0.6242365698663501,
+   "max_val_auroc": 0.7806358972972793,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "rf": {
+   "min_val_auroc": 0.771832756029911,
+   "max_val_auroc": 0.8117581783015009,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "stgcn": {
+   "min_val_auroc": 0.6549679674227313,
+   "max_val_auroc": 0.803859324164568,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "tcn": {
+   "min_val_auroc": 0.7226170165199934,
+   "max_val_auroc": 0.7912975812943164,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "transformer": {
+   "min_val_auroc": 0.713229406242275,
+   "max_val_auroc": 0.7991555515898424,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  },
+  "xgb": {
+   "min_val_auroc": 0.7823203396320244,
+   "max_val_auroc": 0.8186768403789075,
+   "n_trials": 30,
+   "below_chance": false,
+   "suspected_leakage": false
+  }
+ },
+ "any_below_chance": false,
+ "any_suspected_leakage": false,
+ "lr_best_val_auroc": 0.7711570514044799
+}
