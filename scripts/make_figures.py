@@ -131,7 +131,7 @@ for split, r in R.items():
             axis.plot(h, e["matched_non_event_mean"], color=P["gray_dark"], ls=(0, (1, 1)), lw=2.2)
 
     extra = ([plt.Line2D([], [], color=P["gray_dark"], ls=(0, (1, 1)), lw=2.2)], ["HR-TGNN, time-matched stays\nwithout sepsis"])
-    family_grid(probs, draw_aligned, "Hours relative to sepsis onset", "Mean predicted risk", f"event_aligned_{tag}", extra)
+    family_grid(probs, draw_aligned, "Hours relative to sepsis onset", "Mean predicted risk (Platt-scaled)", f"event_aligned_{tag}", extra)
 
     def draw_k(axis, m):
         d = np.array(SA[m]["alarms"]["sensitivity=0.8"]["detected_at_least_k_hours"][: r["horizon_hours"] + 1], float)
@@ -142,7 +142,7 @@ for split, r in R.items():
     top = [0.0]
 
     def draw_rel(axis, m):
-        rel = SA[m]["thresholds_calibration"]["calibration_platt"]["reliability"]
+        rel = SA[m]["thresholds_calibration"]["calibration_platt"]["reliability_quantile"]
         ok = np.array(rel["n"]) >= 50
         x, y = np.array(rel["mean_predicted"], float)[ok], np.array(rel["observed"], float)[ok]
         top[0] = max(top[0], float(np.nanmax(np.r_[x, y, 0.0])))

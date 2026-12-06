@@ -88,7 +88,11 @@ for m in names:
     for sup in pl.SUPPRESS_SENSITIVITY:
         tau = pl.operating_points(val, v_avg, horizon, suppress=sup)["sensitivity=0.8"]["tau"]
         r["seed_average"]["suppression_sensitivity"][f"{sup}h"] = {k: v for k, v in pl.alarm_evaluation(co, s_avg, tau, horizon, suppress=sup)[0].items() if not isinstance(v, (list, dict))}
-    r["seed_average"]["event_aligned"] = pl.event_aligned(co, metrics.sigmoid(s_avg) if is_prob else s_avg)
+    if is_prob:  # Platt-scaled (validation fit) so that curves of models trained with different class weights share one scale
+        pa, pb = pl.platt_fit(val["y"][val["y"] >= 0], v_avg[val["y"] >= 0])
+        r["seed_average"]["event_aligned"] = pl.event_aligned(co, metrics.sigmoid(pa * s_avg + pb))
+    else:
+        r["seed_average"]["event_aligned"] = pl.event_aligned(co, s_avg)
     if task.startswith("S_"):
         kv = val["y"] >= 0
         cand = np.unique(v_avg[kv])

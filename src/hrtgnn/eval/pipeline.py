@@ -65,7 +65,7 @@ def threshold_and_calibration(val: dict, val_score: np.ndarray, cohort: dict, sc
             p = metrics.sigmoid(a * sc + b)
             slope, icpt = metrics.calibration_slope_intercept(yc, p)
             out[f"calibration_{tag}"] = dict(brier=metrics.brier(yc, p), ece=metrics.ece(yc, p), slope=slope, intercept=icpt,
-                                             reliability=metrics.reliability(yc, p))
+                                             reliability=metrics.reliability(yc, p), reliability_quantile=metrics.reliability_quantile(yc, p))
     return out
 
 

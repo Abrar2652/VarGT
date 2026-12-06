@@ -67,6 +67,14 @@ def reliability(y: np.ndarray, p: np.ndarray, bins: int = ECE_BINS) -> dict[str,
                     observed=(np.bincount(b, weights=y.astype(float), minlength=bins) / n).tolist())
 
 
+def reliability_quantile(y: np.ndarray, p: np.ndarray, bins: int = 10) -> dict[str, list]:
+    """Reliability points on equal-count bins of the predicted risk (for plotting; ECE keeps equal-width bins)."""
+    order = np.argsort(p, kind="stable")
+    parts = np.array_split(order, bins)
+    return dict(n=[len(i) for i in parts], mean_predicted=[float(p[i].mean()) for i in parts],
+                observed=[float(y[i].mean()) for i in parts])
+
+
 def calibration_slope_intercept(y: np.ndarray, p: np.ndarray) -> tuple[float, float]:
     """Logistic regression of the outcome on logit(p): returns (slope, intercept). Perfect calibration is (1, 0)."""
     pc = np.clip(p, 1e-7, 1 - 1e-7)
