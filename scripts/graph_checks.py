@@ -32,7 +32,7 @@ FRACTIONS, N_RANDOM, RNG_SEED = (0.10, 0.25, 0.50), 10, 20261206
 
 ap = argparse.ArgumentParser()
 ap.add_argument("task"); ap.add_argument("--split", default="val"); ap.add_argument("--model", default="hrtgnn")
-ap.add_argument("--no-registry", action="store_true")
+ap.add_argument("--no-registry", action="store_true"); ap.add_argument("--seeds", default="", help="dry runs only, e.g. 0,1")
 a = ap.parse_args()
 task, split = a.task, a.split
 if split != "val":
@@ -84,7 +84,10 @@ def with_knockout(model, slots):
 
 out = dict(task=task, split=split, model=a.model, fractions=FRACTIONS, n_random=N_RANDOM, seeds={})
 As, sel = [], []
-for seed in variants.FINAL_SEEDS:
+SEEDS = tuple(int(s) for s in a.seeds.split(",")) if a.seeds else variants.FINAL_SEEDS
+if a.seeds and split != "val":
+    sys.exit("--seeds is for validation dry runs only")
+for seed in SEEDS:
     model = load_model(seed)
     if model.graph.mode != "learned":
         sys.exit(f"{a.model} does not use a learned graph")
