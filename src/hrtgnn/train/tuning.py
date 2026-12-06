@@ -9,6 +9,11 @@ from ..paths import REPO
 
 SPACES = yaml.safe_load((REPO / "configs" / "search_spaces.yaml").read_text())
 PROTOCOL = SPACES["protocol"]
+REDUCED_TRIALS = SPACES["reduced"]["n_trials"]
+
+
+def trial_budget(model: str) -> int:
+    return REDUCED_TRIALS if model in SPACES["reduced"]["models"] else PROTOCOL["n_trials"]
 
 
 def suggest(trial: optuna.Trial, space: dict) -> dict:

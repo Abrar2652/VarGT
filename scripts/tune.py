@@ -28,7 +28,8 @@ def objective(trial: optuna.Trial) -> float:
     return r["val_auprc"]
 
 
-while tuning.n_complete(st) < P["n_trials"]:
+N = tuning.trial_budget(model)
+while tuning.n_complete(st) < N:
     before = tuning.n_complete(st)
     st.optimize(objective, n_trials=1, catch=(RuntimeError, FloatingPointError))
     if tuning.n_complete(st) == before:
@@ -39,5 +40,5 @@ while tuning.n_complete(st) < P["n_trials"]:
             sys.exit("more than 10 failed trials")
     tuning.export(st, task, model)
 tuning.export(st, task, model)
-best = max(tuning.budget_trials(st), key=lambda t: t.value)
+best = max(tuning.budget_trials(st, N), key=lambda t: t.value)
 print("best", best.value, best.params, flush=True)

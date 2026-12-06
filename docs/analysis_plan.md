@@ -110,3 +110,8 @@ Dated 2026-11-24. No test or external prediction had been computed. Reasons are 
 5. A variable never observed in the development training split is always missing for that direction (EtCO2 when developing on hospital A).
 6. Shuffled-label control: criterion amended as in `docs/decisions.md` item 17.
 7. Instance-level bootstrap intervals for AUROC and AUPRC are computed with patient multiplicities as row weights, which is the same resampling without re-sorting.
+
+Dated 2026-12-06. No test or external prediction had been computed. Reasons are in `docs/decisions.md`, items 18 to 20.
+
+8. Ablation feature groups, the reduced tuning budget of the nodes-as-timestamps model, and the splits on which ablations are reported are fixed as in `docs/decisions.md` item 19.
+9. Stress tests use 100 base stays; the split into perturbation types used and never used by L_resp is fixed as in `docs/decisions.md` item 20.

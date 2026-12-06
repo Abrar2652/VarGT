@@ -1,6 +1,7 @@
 """Training of sequence and graph models with early stopping on validation AUPRC. Resumable from runs/<...>/last.pt."""
 from __future__ import annotations
 
+import dataclasses
 import json
 import time
 from pathlib import Path
@@ -22,13 +23,22 @@ GRAD_CLIP = 1.0
 _CACHE: dict = {}
 
 
-def load_dev(task: str, device, splits=("train", "val")) -> dict:
+def withhold(stays, drop_vars):
+    """The named variables are never observed (feature-group ablations, PLAN Phase 4). Statistics are unchanged."""
+    if not drop_vars:
+        return stays
+    X = stays.X.copy()
+    X[:, [stays.var_names.index(v) for v in drop_vars]] = np.nan
+    return dataclasses.replace(stays, X=X)
+
+
+def load_dev(task: str, device, splits=("train", "val"), drop_vars=()) -> dict:
     """Training and validation tensors on the device, the training statistics and the training-split graphs."""
-    key = (task, str(device), tuple(splits))
+    key = (task, str(device), tuple(splits), tuple(drop_vars))
     if key not in _CACHE:
         st = load_stats(task)
         g = np.load(processed(TASKS[task][0]) / f"graphs_{task}.npz")
-        out = {s: build_seq(load_split(task, s), st).to(device) for s in splits}
+        out = {s: build_seq(withhold(load_split(task, s), drop_vars), st).to(device) for s in splits}
         out["stats"] = st
         out["graphs"] = {k: torch.from_numpy(g[k]) for k in ("corr_topk", "pcorr")}
         _CACHE[key] = out
@@ -64,9 +74,9 @@ def train(task: str, model_name: str, hp: dict, seed: int, run_dir: Path, device
     if done.exists():
         return json.loads(done.read_text())
     seed_everything(seed, deterministic=False)
-    D = load_dev(task, device)
-    tr, va, st = D["train"], D["val"], D["stats"]
     hp = dict(hp)
+    D = load_dev(task, device, drop_vars=tuple(hp.pop("drop_vars", ())))
+    tr, va, st = D["train"], D["val"], D["stats"]
     lr, wd, imb = hp.pop("lr"), hp.pop("weight_decay"), hp.pop("imbalance")
     lam, prior_reg = float(hp.pop("lresp", 0.0)), float(hp.pop("prior_reg", 0.0))
     model = build(model_name, tr.x.shape[1], tr.static.shape[1], D["graphs"], **hp).to(device)

@@ -5,9 +5,10 @@ import torch
 from .graph_baselines import MTGNNCausal, RaindropCausal, STGCN
 from .hrtgnn import HRTGNN
 from .sequence import GRUD, TCN, CausalTransformer, LSTMModel
+from .temporal_graph import TemporalGraph
 
 SEQ_MODELS = {"lstm": LSTMModel, "grud": GRUD, "tcn": TCN, "transformer": CausalTransformer, "stgcn": STGCN,
-              "mtgnn": MTGNNCausal, "raindrop": RaindropCausal, "hrtgnn": HRTGNN}
+              "mtgnn": MTGNNCausal, "raindrop": RaindropCausal, "hrtgnn": HRTGNN, "tsgraph": TemporalGraph}
 
 
 def build(name: str, n_vars: int, n_static: int, graphs: dict[str, torch.Tensor] | None = None, **hp):
