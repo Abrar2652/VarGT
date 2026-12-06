@@ -11,22 +11,21 @@ Last updated 2026-12-06. Track O, develop on hospital A: tuning finished and gat
 - Lambda: LSTM 0.03 (outside tolerance, fallback rule of decision 21), Transformer 0.03, HR-TGNN running.
 - Code for Phase 4 (`src/hrtgnn/train/ablations.py`, `scripts/train_ablation.py`, `scripts/evaluate_ablations.py`), Phase 8 runner (`scripts/stress_test.py`), report generator (`scripts/make_report.py`). Dry runs on validation data only.
 
-## Jobs in flight (started 2026-12-06 on ckg11, GPUs 3 and 7)
+## Jobs in flight (ckg11, GPUs 3 and 7)
 
-- `sweep_final_S_AtoB_1`: lambda selection (3 models) and final training of the variants without L_resp (`configs/jobs_final_S_AtoB_1.jsonl`).
-- `sweep_final_S_AtoB_2a`: LSTM + L_resp and Transformer + L_resp, 5 seeds.
-- `tune_S_AtoB_tsgraph`: 10-trial tuning of the nodes-as-timestamps ablation model.
-- Restart any supervisor with `scripts/launch.py --exp <name> --seed 0 -- .venv/bin/python scripts/sweep.py <jobs file> --gpus 3,7` after deleting its `job.json`.
+- `chain_train_rest_S_AtoB` (`scripts/chain_train_rest.sh S_AtoB 3,7`): waits for `runs/lambda_S_AtoB_hrtgnn/0/DONE`, then trains HR-TGNN with L_resp (with and without the fast path, 5 seeds), then the Phase 4 ablations (3 seeds). Stops before any test-set step. Restart with the same command through `scripts/launch.py` (delete its `job.json` first); everything is resumable.
+- `sweep_final_S_AtoB_1`: last HR-TGNN variants without L_resp. `tune_S_AtoB_tsgraph`: 10-trial tuning of the nodes-as-timestamps model.
+- Mirror direction: `sweep_tune_S_BtoA`, `sweep_tune_S_BtoA_mlp`, `tune_S_BtoA_rf` (lr and xgb done).
+- Other projects of the user load the CPUs heavily (load average above 100 on 2026-12-06); CPU steps are slow.
 
 ## Next actions (in order)
 
-1. When `runs/lambda_S_AtoB_hrtgnn/0/DONE` exists: rerun `scripts/select_lambda.py S_AtoB hrtgnn` (cached, applies the fallback rule), then run the supervisor on `configs/jobs_final_S_AtoB_2b.jsonl` (HR-TGNN with L_resp, with and without the fast path).
-2. Ablations: one job per name in `ablations.runs_needed` and seed 0 to 2 through `scripts/train_ablation.py` (needs steps 1 and the tsgraph tuning).
-3. Single final evaluation pass: `predict_condition.py S_AtoB {test,external:B} {clean,vitals_only,dropout25_r0..4,dropout50_r0..4}`, `evaluate.py S_AtoB test`, `evaluate.py S_AtoB external:B`, `evaluate_ablations.py S_AtoB`, `stress_test.py S_AtoB`, `make_report.py S_AtoB`. Commit before each registry write.
-4. Mirror direction (develop on B): tabular features, tuning, then steps 1 to 3 with task `S_BtoA`.
-5. `docs/methods_facts.md`, `docs/reviewer_map.md`, `REPORT.md`.
+1. When the chain is DONE: single final evaluation pass for `S_AtoB`: `predict_condition.py S_AtoB {test,external:B} {clean,vitals_only,dropout25_r0..4,dropout50_r0..4}`, `evaluate.py S_AtoB test`, `evaluate.py S_AtoB external:B`, `evaluate_ablations.py S_AtoB`, `stress_test.py S_AtoB`, then `make_report.py`, `make_figures.py`, `make_experimental_log.py S_AtoB`. Commit before each registry write.
+2. Mirror direction: `make_hparams.py S_BtoA`, job lists as for A (`configs/jobs_final_S_AtoB_*.jsonl` with the task name replaced), lambda selection, chain, evaluation.
+3. Paper (user request of 2026-12-06: available Claude skills plus PaperOrchestra at `/nas/ckgfs/jaunts/jahin/.tools/paperorchestra`): workspace `paper/workspace`; inputs `idea.md`, `template.tex`, `conference_guidelines.md` are written (guidelines unverified: the journal page needs a sign-in); `experimental_log.md` comes from `make_experimental_log.py` after step 1; verified citation pool `paper/workspace/refs.bib` and `citation_pool.json` from a background literature agent. Then outline, section writing, refinement, claim-evidence audit, simulated review (academic-paper-reviewer), response to reviewers from `docs/reviewer_map.md`. No LaTeX on ckg11: install a user-space TeX or compile elsewhere.
+4. `docs/methods_facts.md`, `docs/reviewer_map.md`, `REPORT.md`.
 
-Development happens in the worktree `../HR-TGNN-dev` (branch `dev`) and is fast-forwarded into `master`, because the registry refuses to write while tracked files are modified and jobs are writing results.
+Figures are made only by `scripts/make_figures.py` (scientific-figure-making skill API in `src/hrtgnn/figstyle.py`). Development happens in the worktree `../HR-TGNN-dev` (branch `dev`) and is fast-forwarded into `master`, because the registry refuses to write while tracked files are modified.
 
 ## Open questions for the user
 
