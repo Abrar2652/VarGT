@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Choose lambda of L_resp for one tuned model by the pre-specified tolerance rule (docs/analysis_plan.md section 8):
 the largest lambda whose validation AUPRC is at most 0.005 below, and whose validation ECE is at most 0.01 above, the
-lambda = 0 run. Training seed 0, same protocol as tuning. Resumable. Usage: select_lambda.py TASK BASE_MODEL"""
+lambda = 0 run; if no value qualifies, the grid value with the highest validation AUPRC (flagged). Training seed 0, same protocol as tuning. Resumable. Usage: select_lambda.py TASK BASE_MODEL"""
 import json
 import sys
 
@@ -26,7 +26,9 @@ for lam in (0.0,) + variants.LAMBDA_GRID:
     print(rows[-1], flush=True)
 ref = rows[0]
 ok = [r for r in rows[1:] if r["val_auprc"] >= ref["val_auprc"] - variants.TOL_AUPRC and r["val_ece"] <= ref["val_ece"] + variants.TOL_ECE]
-chosen = max((r["lam"] for r in ok), default=0.0)
+# No lambda inside the tolerance: the "+ L_resp" rows would otherwise be trained without L_resp. Fallback fixed in
+# docs/decisions.md item 21: the grid value with the highest validation AUPRC, reported as outside the tolerance.
+chosen = max(r["lam"] for r in ok) if ok else max(rows[1:], key=lambda r: r["val_auprc"])["lam"]
 out = dict(task=task, base=base, rule=f"largest lambda with AUPRC drop <= {variants.TOL_AUPRC} and ECE rise <= {variants.TOL_ECE} vs lambda 0",
            runs=rows, chosen_lambda=chosen, none_within_tolerance=not ok)
 variants.lambda_file(task, base).write_text(json.dumps(out, indent=1))
