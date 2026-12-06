@@ -105,15 +105,19 @@ def score_of(variant: str, seed: int) -> np.ndarray:
 single = M[M.kind == "single"].sort_values(["base", "var", "value"])
 normal_idx = M[M.kind == "normal"].set_index(["base", "var"]).index
 normal_row = pd.Series(M.index[M.kind == "normal"], index=normal_idx)
+base_row = pd.Series(M.index[M.kind == "base"], index=M.base[M.kind == "base"].values)
 crit_rows = np.flatnonzero(is_crit)
 crit_normal = normal_row.loc[list(zip(M.base[crit_rows], M["var"][crit_rows]))].values
 res = dict(task=task, split=a.split, n_base=int(nb), n_cases={k: int(v) for k, v in M.kind.value_counts().items()},
-           groups_seen_by_lresp=SEEN, threshold="validation threshold for 80% stay-level sensitivity, per seed", models={})
+           groups_seen_by_lresp=SEEN, threshold="validation threshold for 80% stay-level sensitivity, per seed",
+           note="recognized = above the threshold at the last hour; newly recognized = the same among cases below the threshold before the change; hours to crossing and crossed-during-trend are computed among trend cases below the threshold at the hour before onset", models={})
 for m in names:
     v = variants.VARIANTS[m]
     is_prob = v["kind"] != "score"
     seeds = (0,) if not is_prob else variants.FINAL_SEEDS
     acc = {g: ([], []) for g in GROUPS}
+    new = {g: ([], []) for g in GROUPS}       # among cases that were below the threshold before the change
+    base_above = ([], [])
     cross = {g: ([], []) for g in GROUPS if g.startswith("trend")}
     hours_all = {g: [] for g in cross}
     inc, mono, curves, detail = ([], []), ([], []), [], []
@@ -123,8 +127,16 @@ for m in names:
         risk = metrics.sigmoid(s) if is_prob else s
         last, last_s = risk[off[1:] - 1], s[off[1:] - 1]
         rec = last_s >= tau
+        # score before the change: the base stay's last hour (critical cases), the hour before trend onset (trend cases)
+        before = np.full(len(M), np.nan)
+        before[crit_rows] = last_s[base_row[M.base[crit_rows]].values]
+        tr_rows = np.flatnonzero(is_trend)
+        before[tr_rows] = s[off[tr_rows + 1] - M.hours[tr_rows].astype(int).values - 1]
+        below = before < tau
+        n_, d_ = per_base(rec, (M.kind == "base").values); base_above[0].append(n_); base_above[1].append(d_)
         for g, sel in GROUPS.items():
             n_, d_ = per_base(rec, sel); acc[g][0].append(n_); acc[g][1].append(d_)
+            n_, d_ = per_base(rec, sel & below); new[g][0].append(n_); new[g][1].append(d_)
         d_inc = np.zeros(len(M)); d_inc[crit_rows] = last[crit_rows] - last[crit_normal]
         n_, d_ = per_base(d_inc, is_crit); inc[0].append(n_); inc[1].append(d_)
         # hours from trend onset to the first threshold crossing
@@ -134,8 +146,9 @@ for m in names:
             if seg.any():
                 hrs[i] = np.argmax(seg) + 1
         for g in cross:
-            n_, d_ = per_base(np.isfinite(hrs), GROUPS[g]); cross[g][0].append(n_); cross[g][1].append(d_)
-            hours_all[g].append(float(np.nanmedian(hrs[GROUPS[g]])) if np.isfinite(hrs[GROUPS[g]]).any() else float("nan"))
+            sel = GROUPS[g] & below
+            n_, d_ = per_base(np.isfinite(hrs), sel); cross[g][0].append(n_); cross[g][1].append(d_)
+            hours_all[g].append(float(np.nanmedian(hrs[sel])) if np.isfinite(hrs[sel]).any() else float("nan"))
         # monotonicity along the single-attribute sweeps
         viol, tot = np.zeros(len(M)), np.zeros(len(M))
         cv = {}
@@ -158,6 +171,8 @@ for m in names:
                           sd_across_base_stays={var: c["sd"] for var, c in full["single_attribute_curves"].items()})
     r = dict(is_probability=is_prob, n_seeds=len(seeds),
              recognized_rate={g: {**ratio_ci(np.array(acc[g][0]), np.array(acc[g][1])), "seen_by_lresp": SEEN[g]} for g in GROUPS},
+             base_stays_already_above_threshold=ratio_ci(np.array(base_above[0]), np.array(base_above[1])),
+             newly_recognized_rate={g: {**ratio_ci(np.array(new[g][0]), np.array(new[g][1])), "seen_by_lresp": SEEN[g]} for g in GROUPS},
              threshold_crossed_during_trend={g: ratio_ci(np.array(cross[g][0]), np.array(cross[g][1])) for g in cross},
              median_hours_onset_to_crossing={g: dict(mean=float(np.nanmean(hours_all[g])) if np.isfinite(hours_all[g]).any() else None) for g in cross},
              mean_risk_increase_normal_to_critical=ratio_ci(np.array(inc[0]), np.array(inc[1])),
@@ -169,8 +184,9 @@ for m in names:
     seen = [g for g in GROUPS if SEEN[g]]; unseen = [g for g in GROUPS if not SEEN[g]]
     for label, gs in (("seen", seen), ("unseen", unseen)):
         r["recognized_rate"][f"all_{label}"] = ratio_ci(sum(np.array(acc[g][0]) for g in gs), sum(np.array(acc[g][1]) for g in gs))
+        r["newly_recognized_rate"][f"all_{label}"] = ratio_ci(sum(np.array(new[g][0]) for g in gs), sum(np.array(new[g][1]) for g in gs))
     res["models"][m] = r
-    print(m, {k: round(r["recognized_rate"][k]["value"], 3) for k in ("all_seen", "all_unseen")},
+    print(m, "base above", round(r["base_stays_already_above_threshold"]["value"], 3), {k: round(r["newly_recognized_rate"][k]["value"], 3) for k in ("all_seen", "all_unseen")},
           "mono", round(r["monotonicity_violation_rate"]["value"], 3), flush=True)
 
 out = REPO / "results" / "eval" / task
@@ -181,6 +197,8 @@ if not a.no_registry and a.split == "test":
     cfg = dict(task=task, n_base=int(nb), boot_seed=bs.BOOT_SEED, grid=[stress.GRID_SINGLE, stress.GRID_PAIR], trend_hours=list(stress.TREND_HOURS))
     for m, r in res["models"].items():
         flat = {f"stress.recognized_rate[{g}]": x for g, x in r["recognized_rate"].items()}
+        flat.update({f"stress.newly_recognized_rate[{g}]": x for g, x in r["newly_recognized_rate"].items()})
+        flat["stress.base_stays_already_above_threshold"] = r["base_stays_already_above_threshold"]
         flat["stress.mean_risk_increase_normal_to_critical"] = r["mean_risk_increase_normal_to_critical"]
         flat["stress.monotonicity_violation_rate"] = r["monotonicity_violation_rate"]
         for k, x in flat.items():
