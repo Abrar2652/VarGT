@@ -1,14 +1,11 @@
 #!/usr/bin/env python
-"""Reporting package (PLAN Phase 10): tables (CSV and LaTeX) and figures (PNG and PDF) for one task.
+"""Reporting package (PLAN Phase 10), tables: CSV and LaTeX for one task. Figures are made by scripts/make_figures.py.
 Reads the aggregate files written by scripts/evaluate.py, evaluate_ablations.py and stress_test.py and checks the headline
-numbers against results/registry.jsonl; nothing is typed by hand. Figures follow src/hrtgnn/figstyle.py.
+numbers against results/registry.jsonl; nothing is typed by hand.
 Usage: make_report.py TASK [--splits test,external:B] [--no-registry-check]"""
 import argparse
 import json
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -22,9 +19,8 @@ ap.add_argument("task"); ap.add_argument("--splits", default=""); ap.add_argumen
 a = ap.parse_args()
 task = a.task
 splits = a.splits.split(",") if a.splits else ["test"] + [f"external:{k}" for k in TASKS[task][4]]
-EV, TB, FG = REPO / "results" / "eval" / task, REPO / "results" / "tables", REPO / "results" / "figures"
+EV, TB = REPO / "results" / "eval" / task, REPO / "results" / "tables"
 HEAD = "hrtgnn"
-fs.apply_publication_style()
 NAME = {k: v[0] for k, v in fs.MODEL_STYLE.items()}
 TEX = {k: v.replace("$L_{resp}$", r"$L_{\mathrm{resp}}$") for k, v in NAME.items()}
 written = []
@@ -54,10 +50,6 @@ def ci(v, c, nd=3):
 
 def pv(p):
     return "--" if p is None else ("<0.001" if p < 0.001 else f"{p:.3f}")
-
-
-def style(m):
-    return fs.MODEL_STYLE.get(m, (m, fs.PALETTE["gray_dark"], "-"))
 
 
 def tagof(split):
@@ -166,68 +158,6 @@ for split, r in R.items():
                 for m, x in r["recalibration_10_90"].items()]
         save(pd.DataFrame(rows), f"recalibration_{tag}")
 
-    # ---------- figures (one per split; legends in their own panel) ----------
-    def handles(models):
-        return [plt.Line2D([], [], color=style(m)[1], ls=style(m)[2], lw=2.5) for m in models], [style(m)[0] for m in models]
-
-    # F1 discrimination with bootstrap intervals
-    fig, ax = fs.create_subplots(1, 2, figsize=(13, 0.42 * len(order) + 2.2), sharey=True)
-    for j, (k, lab) in enumerate((("instance_auroc", "AUROC (hourly predictions)"), ("instance_auprc", "AUPRC (hourly predictions)"))):
-        for i, m in enumerate(order[::-1]):
-            sa = M[m]["seed_average"]
-            v, c = sa["discrimination"][k], sa["discrimination_ci95"][k]
-            ax[j].errorbar(v, i, xerr=[[v - c[0]], [c[1] - v]], fmt="o", color=style(m)[1], ecolor=style(m)[1], ms=9, mec="black", capsize=4, lw=2)
-        if k.endswith("auprc"):
-            ax[j].axvline(M[order[0]]["seed_average"]["discrimination"]["instance_prevalence"], color=fs.PALETTE["gray_mid"], ls=":", lw=2)
-        ax[j].set_xlabel(lab)
-        ax[j].set_yticks(range(len(order))); ax[j].set_yticklabels([style(m)[0] for m in order[::-1]])
-    fs.finalize_figure(fig, FG / f"discrimination_{tag}")
-    # F2 event-aligned trajectories, F3 detected at least k hours ahead (sensitivity 0.8)
-    probs = [m for m in order if M[m]["is_probability"]]
-    for stem, xlab, ylab in (("event_aligned", "Hours relative to sepsis onset", "Mean predicted risk"), ("detected_k_hours", "Hours before sepsis onset (k)", "Events with a true alarm at least k h ahead")):
-        fig, ax = plt.subplots(1, 2, figsize=(14, 6), gridspec_kw=dict(width_ratios=[2.2, 1]))
-        shown = probs if stem == "event_aligned" else order
-        for m in shown:
-            sa = M[m]["seed_average"]
-            if stem == "event_aligned":
-                e = sa["event_aligned"]
-                h, mu, se = np.array(e["hours_before_event"]), np.array(e["event_mean"]), np.array(e["event_se"])
-                ax[0].plot(-h, mu, color=style(m)[1], ls=style(m)[2])
-                if m == HEAD:
-                    ax[0].fill_between(-h, mu - 1.96 * se, mu + 1.96 * se, color=style(m)[1], alpha=0.18, lw=0)
-                    ax[0].plot(-h, e["matched_non_event_mean"], color=fs.PALETTE["gray_dark"], ls=":", lw=2)
-            else:
-                d = sa["alarms"]["sensitivity=0.8"]["detected_at_least_k_hours"][: r["horizon_hours"] + 1]
-                ax[0].plot(range(len(d)), d, color=style(m)[1], ls=style(m)[2])
-        ax[0].set_xlabel(xlab); ax[0].set_ylabel(ylab)
-        hh, ll = handles(shown)
-        if stem == "event_aligned" and HEAD in shown:
-            hh.append(plt.Line2D([], [], color=fs.PALETTE["gray_dark"], ls=":", lw=2)); ll.append("HR-TGNN, time-matched\nstays without sepsis")
-        fs.legend_panel(ax[1], hh, ll, fontsize=12)
-        fs.finalize_figure(fig, FG / f"{stem}_{tag}")
-    # F4 lead time against false-alarm burden at the matched points
-    fig, ax = plt.subplots(1, 2, figsize=(14, 6), gridspec_kw=dict(width_ratios=[2.2, 1]))
-    for m in order:
-        al = M[m]["seed_average"]["alarms"]
-        pts = [(al[k]["false_alarms_per_patient_day"], al[k]["mean_lead_misses_zero"]) for k in ("sensitivity=0.7", "sensitivity=0.8", "sensitivity=0.9")]
-        ax[0].plot(*zip(*pts), color=style(m)[1], ls=style(m)[2], marker="o", ms=8, mec="black")
-    ax[0].set_xlabel("False alarms per patient-day"); ax[0].set_ylabel("Mean lead time, misses as 0 (h)")
-    fs.legend_panel(ax[1], *handles(order), fontsize=12)
-    fs.finalize_figure(fig, FG / f"lead_vs_false_alarms_{tag}")
-    # F5 reliability after Platt scaling (bins with at least 50 predictions)
-    fig, ax = plt.subplots(1, 2, figsize=(12, 6), gridspec_kw=dict(width_ratios=[1.6, 1]))
-    top = 0.05
-    for m in probs:
-        rel = M[m]["seed_average"]["thresholds_calibration"]["calibration_platt"]["reliability"]
-        ok = np.array(rel["n"]) >= 50
-        x, y = np.array(rel["mean_predicted"], float)[ok], np.array(rel["observed"], float)[ok]
-        top = max(top, float(np.nanmax(np.r_[x, y])))
-        ax[0].plot(x, y, color=style(m)[1], ls=style(m)[2], marker="o", ms=6)
-    ax[0].plot([0, top * 1.05], [0, top * 1.05], color=fs.PALETTE["gray_mid"], ls=":", lw=2)
-    ax[0].set_xlabel("Predicted risk (Platt-scaled)"); ax[0].set_ylabel("Observed frequency")
-    fs.legend_panel(ax[1], *handles(probs), fontsize=12)
-    fs.finalize_figure(fig, FG / f"reliability_{tag}")
-    written += [f"results/figures/{s}_{tag}.pdf" for s in ("discrimination", "event_aligned", "detected_k_hours", "lead_vs_false_alarms", "reliability")]
 
 # internal against external
 if "test" in R:
@@ -256,17 +186,6 @@ if f.exists():
                 row[f"{sp}_{k}"] = ms(x[sp][k], 2 if "alarm" in k or "lead" in k else 3)
         rows.append(row)
     save(pd.DataFrame(rows), f"ablations_{task}")
-    names = list(ab["rows"])
-    fig, ax = fs.create_subplots(1, 2, figsize=(14, 0.38 * len(names) + 2.2), sharey=True)
-    for j, (k, lab) in enumerate((("instance_auroc", "AUROC, internal test (mean ± SD, 3 seeds)"), ("instance_auprc", "AUPRC, internal test (mean ± SD, 3 seeds)"))):
-        for i, n in enumerate(names[::-1]):
-            x = ab["rows"][n]["test"][k]
-            col = fs.PALETTE["blue_main"] if n == "full" else fs.PALETTE["green_3"] if n.startswith(("without_", "vitals", "labs")) else fs.PALETTE["red_strong"]
-            ax[j].errorbar(x["mean"], i, xerr=x["sd"], fmt="o", color=col, ecolor=col, ms=9, mec="black", capsize=4, lw=2)
-        ax[j].axvline(ab["rows"]["full"]["test"][k]["mean"], color=fs.PALETTE["blue_main"], ls=":", lw=2)
-        ax[j].set_xlabel(lab); ax[j].set_yticks(range(len(names))); ax[j].set_yticklabels([n.replace("_", " ") for n in names[::-1]])
-    fs.finalize_figure(fig, FG / f"ablations_{task}")
-    written.append(f"results/figures/ablations_{task}.pdf")
 
 # stress tests
 f = EV / "stress.json"
@@ -296,34 +215,4 @@ if f.exists():
                              crossed_during_trend=ci(cr["value"], cr["ci95"]) if cr else "--",
                              median_hours_onset_to_crossing=f3(SM[m]["median_hours_onset_to_crossing"].get(g, {}).get("mean"), 1) if g.startswith("trend") else "--"))
     save(pd.DataFrame(rows), f"stress_by_case_type_{task}")
-    probs = [m for m in order if SM[m]["is_probability"]]
-    vars_ = list(SM[probs[0]]["single_attribute_curves"])
-    ncol = 4
-    nrow = int(np.ceil((len(vars_) + 1) / ncol))
-    fig, ax = fs.create_subplots(nrow, ncol, figsize=(5.2 * ncol, 4.4 * nrow))
-    zones = __import__("yaml").safe_load((REPO / "configs/critical_zones.yaml").read_text())["variables"]
-    for i, v in enumerate(vars_):
-        for m in probs:
-            c = SM[m]["single_attribute_curves"][v]
-            ax[i].plot(c["values"], c["mean"], color=style(m)[1], ls=style(m)[2], lw=2.5 if m == HEAD else 1.6)
-        ax[i].axvspan(*zones[v]["normal"], color=fs.PALETTE["neutral"], alpha=0.35, lw=0)
-        ax[i].set_xlabel(f"{v} ({zones[v]['unit']})"); ax[i].set_ylabel("Mean predicted risk")
-    for k in range(len(vars_) + 1, len(ax)):
-        ax[k].set_axis_off()
-    hh, ll = [plt.Line2D([], [], color=style(m)[1], ls=style(m)[2], lw=2.5) for m in probs], [style(m)[0] for m in probs]
-    hh.append(plt.Rectangle((0, 0), 1, 1, color=fs.PALETTE["neutral"], alpha=0.35)); ll.append("normal range")
-    fs.legend_panel(ax[len(vars_)], hh, ll, fontsize=11)
-    fs.finalize_figure(fig, FG / f"stress_single_attribute_{task}")
-    fig, ax = plt.subplots(1, 2, figsize=(14, 0.42 * len(order) + 2.5), gridspec_kw=dict(width_ratios=[2.6, 1]))
-    for i, m in enumerate(order[::-1]):
-        for g, mk, off_ in (("all_seen", "o", 0.14), ("all_unseen", "s", -0.14)):
-            x = SM[m]["newly_recognized_rate"][g]
-            ax[0].errorbar(x["value"], i + off_, xerr=[[x["value"] - x["ci95"][0]], [x["ci95"][1] - x["value"]]], fmt=mk, color=style(m)[1], ecolor=style(m)[1], ms=9, mec="black",
-                           mfc=style(m)[1] if g == "all_seen" else "white", capsize=3, lw=2)
-    ax[0].set_yticks(range(len(order))); ax[0].set_yticklabels([style(m)[0] for m in order[::-1]])
-    ax[0].set_xlabel("Newly recognized stress cases (share above the alarm threshold)")
-    fs.legend_panel(ax[1], [plt.Line2D([], [], marker="o", color="black", ls="", ms=9), plt.Line2D([], [], marker="s", color="black", mfc="white", ls="", ms=9)],
-                    ["case types used by $L_{resp}$", "case types never used"], fontsize=12)
-    fs.finalize_figure(fig, FG / f"stress_recognized_{task}")
-    written += [f"results/figures/stress_single_attribute_{task}.pdf", f"results/figures/stress_recognized_{task}.pdf"]
 print("\n".join(written))
