@@ -184,7 +184,7 @@ for split, r in R.items():
     fs.finalize_figure(fig, FG / f"discrimination_{tag}")
     # F2 event-aligned trajectories, F3 detected at least k hours ahead (sensitivity 0.8)
     probs = [m for m in order if M[m]["is_probability"]]
-    for stem, xlab, ylab in (("event_aligned", "Hours before sepsis onset", "Mean predicted risk"), ("detected_k_hours", "Hours before sepsis onset (k)", "Events with a true alarm at least k h ahead")):
+    for stem, xlab, ylab in (("event_aligned", "Hours relative to sepsis onset", "Mean predicted risk"), ("detected_k_hours", "Hours before sepsis onset (k)", "Events with a true alarm at least k h ahead")):
         fig, ax = plt.subplots(1, 2, figsize=(14, 6), gridspec_kw=dict(width_ratios=[2.2, 1]))
         shown = probs if stem == "event_aligned" else order
         for m in shown:
