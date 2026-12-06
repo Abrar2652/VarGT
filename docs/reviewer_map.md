@@ -1,21 +1,20 @@
 # Reviewer points mapped to outputs
 
-Copied from PLAN.md section 12. The third column is filled in Phase 10 with the file names of the outputs.
+Copied from PLAN.md section 12, with the output files that answer each point. `<T>` is `S_AtoB` (develop on hospital A) or `S_BtoA` (mirror); `<s>` is `test` or `external-B` / `external-A`. Tables are written by `scripts/make_report.py`, figures by `scripts/make_figures.py`, both from `results/eval/<T>/*.json`, whose scalars are also in `results/registry.jsonl`.
 
-
-| Reviewer point | Where it is addressed | Output files | pending |
+| Reviewer point | Where it is addressed | Output files |
 |---|---|---|
-| R1.1 Are abstract metrics averages; SD; 95% CI | Phase 5, items 4 and 5 | pending |
-| R1.5 Develop on one dataset, validate independently on others | Section 1, Phase 7 | pending |
-| R2 Not distinguished from existing temporal graph models; needs comparisons and ablations | 2.1 graph baselines, 3.1, 3.2, Phase 4 | pending |
-| R2 Responsiveness testing already exists (Pias et al.) | Phase 8 uses it as an evaluation method, credited; the contribution claimed is the model and the event-aligned evidence | pending |
-| R2 "LSTMs treat variables independently" is inaccurate | No experiment. Remove the claim; the LSTM baseline here is multivariate | pending |
-| R2 Dataset provenance, linkage, cohort counts, endpoint and window definitions | Section 1, Phase 1, data card | pending |
-| R2 Patient-level separation, causal preprocessing, future-information leakage | 1.2 item 6, 1.4, 1.5 | pending |
-| R2 Nodes described inconsistently; graph construction, edge direction, attention undisclosed | 3.1, `docs/model_spec.md`, ablation 7 | pending |
-| R2 Lead time at matched sensitivity or false-alarm burden; calibration; AUPRC; false alarms per patient-day; independent validation | Phases 5, 6, 7 | pending |
-| R2 Perturbation surfaces do not show earlier detection | Phase 6 carries the claim; Phase 8 is labelled input sensitivity | pending |
-| R2 Activation maps are not faithful explanations | Phase 9 | pending |
-| R2 AUROC 0.94 vs 0.98 vs 0.85 across sections | Single registry, generated tables, ablation baseline = headline model | pending |
-| R2 Logistic regression accuracy 0.07 | Sanity gates, 2.3 | pending |
-| R1.2, 1.3, 1.4, 1.6, R2 unrelated text (tumour MRI, CNN-GNN) | Writing tasks, outside this plan | pending |
+| R1.1 Are abstract metrics averages; SD; 95% CI | Phase 5, items 4 and 5 | `results/tables/discrimination_<T>_<s>.csv` (seed-averaged prediction with patient-level bootstrap 95% CI, and mean ± SD over 5 seeds); `docs/analysis_plan.md` section on aggregation |
+| R1.5 Develop on one dataset, validate independently on others | Section 1, Phase 7 | `results/tables/internal_vs_external_<T>_external-*.csv`, `results/tables/recalibration_<T>_external-*.csv`, figure `internal_vs_external_<T>`; both directions (`S_AtoB`, `S_BtoA`); `docs/data_card.md` (hospital provenance) |
+| R2 Not distinguished from existing temporal graph models; needs comparisons and ablations | 2.1 graph baselines, 3.1, 3.2, Phase 4 | Baselines ST-GCN, MTGNN, Raindrop in every table; `results/tables/ablations_S_AtoB.csv` and figure `ablations_S_AtoB`; `paper/workspace/lit_gaps.md` (closest prior work) |
+| R2 Responsiveness testing already exists (Pias et al.) | Phase 8 uses it as an evaluation method, credited; the contribution claimed is the model and the event-aligned evidence | `results/tables/stress_summary_S_AtoB.csv`, `stress_by_case_type_S_AtoB.csv`, figures `stress_*_S_AtoB`; `docs/pias2025_method_notes.md` |
+| R2 "LSTMs treat variables independently" is inaccurate | No experiment. Remove the claim; the LSTM baseline here is multivariate | Manuscript text only |
+| R2 Dataset provenance, linkage, cohort counts, endpoint and window definitions | Section 1, Phase 1, data card | `docs/data_card.md`, `docs/methods_facts.md` section 1, `results/tables/track_o_data_summary.json` |
+| R2 Patient-level separation, causal preprocessing, future-information leakage | 1.2 item 6, 1.4, 1.5 | `results/tables/track_o_leakage_tests.json`, `track_o_shuffle_investigation.json`, `tests/` (causality and split tests), `docs/decisions.md` item 17 |
+| R2 Nodes described inconsistently; graph construction, edge direction, attention undisclosed | 3.1, `docs/model_spec.md`, ablation 7 | `docs/model_spec.md`; ablation rows `graph_*`, `nodes_as_timestamps`, `graph_before_time`; `results/eval/S_AtoB/graph_checks_test.json` (learned-graph stability and edge knockout, decision 23) |
+| R2 Lead time at matched sensitivity or false-alarm burden; calibration; AUPRC; false alarms per patient-day; independent validation | Phases 5, 6, 7 | `results/tables/alarms_<T>_<s>.csv`, `alarm_suppression_<T>_<s>.csv`, `calibration_<T>_<s>.csv`, `utility_<T>_<s>.csv`, `thresholds_<T>_<s>.csv`; figures `alarms_*`, `lead_vs_false_alarms_*`, `detected_k_hours_*`, `event_aligned_*`, `reliability_*` |
+| R2 Perturbation surfaces do not show earlier detection | Phase 6 carries the claim; Phase 8 is labelled input sensitivity | Early detection: `alarms_*` tables (paired lead-time differences); input sensitivity: `stress_*` tables and figure `stress_pair_surfaces_S_AtoB` |
+| R2 Activation maps are not faithful explanations | Phase 9 | No activation maps and no attribution claim (decision 23); learned-graph checks in `results/eval/S_AtoB/graph_checks_test.json` |
+| R2 AUROC 0.94 vs 0.98 vs 0.85 across sections | Single registry, generated tables, ablation baseline = headline model | `results/registry.jsonl`; the `full` row of `ablations_S_AtoB.csv` is the headline model (same seeds); `make_report.py` checks table values against the registry |
+| R2 Logistic regression accuracy 0.07 | Sanity gates, 2.3 | `results/tables/gates_<T>.json`, `hparams.csv` |
+| R1.2, 1.3, 1.4, 1.6, R2 unrelated text (tumour MRI, CNN-GNN) | Writing tasks, outside this plan | Manuscript text; off-topic references dropped (`paper/workspace/old_bib_audit.md`) |
