@@ -48,7 +48,7 @@ def model_bars(ax, models, values, lo=None, hi=None, ylabel="", fmt="{:.3f}", fl
     v = np.array(values, float)
     err = None if lo is None else [np.array([[max(v[i] - lo[i], 0)], [max(hi[i] - v[i], 0)]]) for i in range(len(v))]
     fs.make_grouped_bar(ax, [""], [[x] for x in v], [enc(m)[0] for m in models], ylabel=ylabel, colors=[enc(m)[1] for m in models],
-                        hatches=[enc(m)[2] for m in models], yerr=err, annotate=True, fmt=fmt, annotate_fontsize=13, annotate_rotation=90,
+                        hatches=[enc(m)[2] for m in models], yerr=err, annotate=True, fmt=fmt, annotate_fontsize=20, annotate_rotation=90,
                         show_category_ticks=False, edge_linewidth=2.5)
     allv = np.r_[v, [] if lo is None else lo, [] if hi is None else hi]
     fs.tighten_ylim(ax, allv, lower=floor, upper=ceil, margin=0.35)
@@ -59,7 +59,7 @@ def family_grid(models_present, draw, xlabel, ylabel, stem, extra_handles=None):
     fams = {k: [m for m in v if m in models_present] for k, v in fs.MODEL_FAMILIES.items()}
     fams = {k: v for k, v in fams.items() if len(v) > (1 if HEAD in models_present else 0)}
     fs.apply_publication_style(MID)
-    fig, ax = plt.subplots(2, len(fams), figsize=(6.2 * len(fams), 8.6), squeeze=False, gridspec_kw=dict(height_ratios=[2.6, 1]), sharey="row")
+    fig, ax = plt.subplots(2, len(fams), figsize=(6.2 * len(fams), 8.6), squeeze=False, gridspec_kw=dict(height_ratios=[3.2, 1]), sharey="row")
     for j, (fam, ms) in enumerate(fams.items()):
         for m in ms:
             draw(ax[0, j], m)
