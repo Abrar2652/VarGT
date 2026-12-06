@@ -8,6 +8,8 @@ import sys
 
 import pandas as pd
 
+from hrtgnn.mdtable import to_markdown
+
 from hrtgnn.paths import REPO
 from hrtgnn.train.data import TASKS
 
@@ -18,7 +20,7 @@ DIRECTION = {"S_AtoB": "develop on hospital A (Beth Israel Deaconess), external 
 
 
 def md(df: pd.DataFrame) -> str:
-    return df.to_markdown(index=False)
+    return to_markdown(df)
 
 
 def table(stem: str, title: str, cols=None) -> bool:

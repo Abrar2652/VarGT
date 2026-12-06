@@ -111,9 +111,10 @@ Dated 2026-11-24. No test or external prediction had been computed. Reasons are 
 6. Shuffled-label control: criterion amended as in `docs/decisions.md` item 17.
 7. Instance-level bootstrap intervals for AUROC and AUPRC are computed with patient multiplicities as row weights, which is the same resampling without re-sorting.
 
-Dated 2026-12-06. No test or external prediction had been computed. Reasons are in `docs/decisions.md`, items 18 to 22.
+Dated 2026-12-06. No test or external prediction had been computed. Reasons are in `docs/decisions.md`, items 18 to 23.
 
 8. Ablation feature groups, the reduced tuning budget of the nodes-as-timestamps model, and the splits on which ablations are reported are fixed as in `docs/decisions.md` item 19.
 9. Stress tests use 100 base stays; the split into perturbation types used and never used by L_resp is fixed as in `docs/decisions.md` item 20.
 10. Lambda of L_resp when no grid value is inside the tolerance: the grid value with the highest validation AUPRC, flagged as outside the tolerance (`docs/decisions.md` item 21).
 11. Stress tests also report recognition among cases below the threshold before the change (`docs/decisions.md` item 22).
+12. Explanation checks are limited to the learned graph (stability across seeds and edge knockout); no attribution claim is made (`docs/decisions.md` item 23).
