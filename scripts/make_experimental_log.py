@@ -92,12 +92,13 @@ for task in sys.argv[1:]:
         table(f"internal_vs_external_{task}_external-{k}", f"Internal against external hospital {k}")
     if table(f"ablations_{task}", "Ablations of the headline model (3 seeds, mean ± SD)"):
         ab = json.loads((REPO / "results" / "eval" / task / "ablations.json").read_text())["rows"]
-        full = ab["full"]["test"]["instance_auprc"]
-        for n, x in ab.items():
-            v = x["test"]["instance_auprc"]
-            if n != "full" and abs(v["mean"] - full["mean"]) > 2 * max(v["sd"], full["sd"], 1e-9):
-                obs.append(f"[{task}] ablation `{n}`: internal-test AUPRC {v['mean']:.3f} ± {v['sd']:.3f} against {full['mean']:.3f} ± {full['sd']:.3f} for the full model (difference larger than twice the larger SD).")
-        obs.append(f"[{task}] all other ablations differ from the full model by less than twice the seed SD in internal-test AUPRC.")
+        for key, lab in (("instance_auprc", "AUPRC"), ("instance_auroc", "AUROC")):
+            full = ab["full"]["test"][key]
+            for n, x in ab.items():
+                v = x["test"][key]
+                if n != "full" and abs(v["mean"] - full["mean"]) > 2 * max(v["sd"], full["sd"], 1e-9):
+                    obs.append(f"[{task}] ablation `{n}`: internal-test {lab} {v['mean']:.3f} ± {v['sd']:.3f} against {full['mean']:.3f} ± {full['sd']:.3f} for the full model (difference larger than twice the larger SD).")
+            obs.append(f"[{task}] all ablations not listed above differ from the full model by less than twice the seed SD in internal-test {lab}.")
     table(f"stress_summary_{task}", "Responsiveness stress tests, summary (input sensitivity, not early detection)")
     table(f"stress_by_case_type_{task}", "Responsiveness stress tests by case type")
 L.append("## 3. Observations (rule-based statements computed from the tables above)\n\n" + "\n".join(f"- {o}" for o in obs) + "\n")
