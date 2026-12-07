@@ -311,13 +311,14 @@ def panel_evaluation(ax, x0, y0, w, h):
         ax.add_patch(Rectangle((sx + f0 * sw, sy), (f1 - f0) * sw, 3.4, fc=c, ec="white", lw=0.5, zorder=4))
     text(ax, sx + 0.32 * sw, sy + 1.7, "train", color="white", fontweight="bold")
     text(ax, sx + sw / 2, sy - 3.4, "patient split: train / val / test", color=G)
-    qx = x0 + 64
-    icon_bell(ax, qx, y0 + 41, s=1.0)
-    text(ax, qx + 3.5, y0 + 41, "same false-\nalarm rate", ha="left")
-    icon_clock(ax, qx, y0 + 29, r=2.0)
-    text(ax, qx + 3.5, y0 + 29, "lead time", ha="left")
-    icon_person(ax, qx, y0 + 16.5, s=1.05)
-    text(ax, qx + 3.5, y0 + 17, "false alarms\nper patient-day", ha="left")
+    qx = x0 + 62
+    text(ax, qx - 1.5, y0 + 46.5, "at matched sensitivity\nor alarm burden:", ha="left", fontweight="bold")
+    icon_clock(ax, qx + 1, y0 + 35.5, r=2.0)
+    text(ax, qx + 4.5, y0 + 35.5, "lead time", ha="left")
+    icon_bell(ax, qx + 1, y0 + 26.5, s=1.0)
+    text(ax, qx + 4.5, y0 + 26.5, "false alarms\nper patient-day", ha="left")
+    icon_person(ax, qx + 1, y0 + 16.5, s=1.05)
+    text(ax, qx + 4.5, y0 + 16.8, "share of sepsis\nstays detected", ha="left")
 
 
 def draw_overview(out_stem) -> list:
