@@ -3,8 +3,9 @@
 src/vargt/figstyle.py: grouped bars with black edges and hatches, hidden categorical x ticks, tightened y limits,
 trends with shaded intervals and at most a handful of curves per panel, heatmaps, and legends in dedicated panels.
 Reads only the aggregate files written by evaluate.py, evaluate_ablations.py and stress_test.py. One figure per split.
-Usage: make_figures.py TASK [--splits test,external:B] [--out results/figures]"""
+Usage: make_figures.py TASK [--splits test,external:B] [--out results/figures]; make_figures.py overview draws the method schematic (Fig 1)."""
 import argparse
+import sys
 import json
 
 import matplotlib
@@ -21,6 +22,11 @@ ap = argparse.ArgumentParser()
 ap.add_argument("task"); ap.add_argument("--splits", default=""); ap.add_argument("--out", default="results/figures")
 a = ap.parse_args()
 task = a.task
+if task == "overview":     # method and study-design schematic (paper Fig 1); no data, so no task
+    from vargt.schematic import draw_overview
+    for f in draw_overview(REPO / a.out / "overview_vargt"):
+        print("written", f)
+    sys.exit(0)
 splits = a.splits.split(",") if a.splits else ["test"] + [f"external:{k}" for k in TASKS[task][4]]
 EV, FG = REPO / "results" / "eval" / task, REPO / a.out
 HEAD = "hrtgnn"

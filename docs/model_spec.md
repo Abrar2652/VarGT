@@ -1,6 +1,6 @@
 # VarGT model specification (v1)
 
-Source of truth for the Methods section. Code: `src/vargt/models/hrtgnn.py`, `gat.py`, `derive.py`; loss: `src/vargt/train/losses.py`. Every statement below is checked by a unit test in `tests/test_models.py`, `tests/test_losses.py`, or `tests/test_train_data.py`.
+Source of truth for the Methods section. Code: `src/vargt/models/vargt.py`, `gat.py`, `derive.py`; loss: `src/vargt/train/losses.py`. Every statement below is checked by a unit test in `tests/test_models.py`, `tests/test_losses.py`, or `tests/test_train_data.py`.
 
 ## 1. What a node, an edge, and time are
 
