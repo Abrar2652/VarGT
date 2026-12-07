@@ -29,3 +29,7 @@ The Challenge 2019 data are open access (https://physionet.org/content/challenge
 ## Model identifier
 
 The model was renamed from its earlier name on 2026-12-07 (`docs/decisions.md` item 25). Its internal identifier in the registry, run directories and result files remains `hrtgnn` (variants `hrtgnn_no_lresp`, `hrtgnn_no_fast`, `hrtgnn_no_fast_no_lresp`); tables and figures print it as VarGT.
+
+## Commit references in the registry
+
+Registry rows record the git commit that produced them. The history was rewritten once, before the first public push, to remove one line from an internal progress note; no code or result changed. `docs/commit_map.tsv` maps every earlier commit hash to its rewritten one, so the `git_commit` field of rows written before the rewrite can be resolved.
