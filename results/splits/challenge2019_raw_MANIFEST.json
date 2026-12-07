@@ -1,0 +1,12 @@
+{
+ "training_setA": {
+  "n_files": 20336,
+  "sha256_of_files": "a66272d14a868faaa8e9268bcd8170b14ebbdeda26fd3364e82bf0ca5fc28ff0"
+ },
+ "training_setB": {
+  "n_files": 20000,
+  "sha256_of_files": "1fbe03c3fa1cf6c082c0e96b119ea2bf36e7fbe48466efc6b6c0244e8521a242"
+ },
+ "source": "https://physionet-open.s3.amazonaws.com/challenge-2019/1.0.0/training",
+ "version": "1.0.0"
+}

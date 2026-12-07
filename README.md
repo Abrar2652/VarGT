@@ -33,3 +33,7 @@ The model was renamed from its earlier name on 2026-12-07 (`docs/decisions.md` i
 ## Commit references in the registry
 
 Registry rows record the git commit that produced them. The history was rewritten once, before the first public push, to remove one line from an internal progress note; no code or result changed. `docs/commit_map.tsv` maps every earlier commit hash to its rewritten one, so the `git_commit` field of rows written before the rewrite can be resolved.
+
+## Patient splits and data version
+
+`results/splits/` holds the patient-level split files used for every result (`split_devA.json`, `split_devB.json`, seed 20261123) and the checksums of the downloaded Challenge 2019 files (`challenge2019_raw_MANIFEST.json`). `scripts/build_track_o.py` writes the splits to `data/challenge2019/processed/`; compare them with these copies (`SHA256SUMS`) after a rebuild.
