@@ -33,7 +33,7 @@ Figures are made only by `scripts/make_figures.py` (scientific-figure-making ski
 2. Have you confirmed that running Claude Code on this machine is compatible with your data use agreements (PhysioNet credentialed DUA and its LLM policy)? Track C is not touched until the answer is yes.
 3. `configs/clinical_directions.yaml` and `configs/critical_zones.yaml` need sign-off by a clinician co-author.
 4. Deviation to acknowledge: shuffled-label control criterion (`docs/decisions.md` item 17); amendments 18 to 24.
-6. Target venue is npj Cardiovascular Health (user, 2026-12-07). Its guidelines (word limits, abstract length, display items) are unverified: every journal page redirects to a sign-in page. Scope fit of an ICU sepsis paper should be stated through its hemodynamic content only.
+6. Target venue: new submission to PLOS Digital Health (user, 2026-12-07; the old version went to npj Cardiovascular Health). Guidelines read from the official pages on 2026-12-07 are in `paper/workspace/inputs/conference_guidelines.md`; template `inputs/template.tex` from the PLOS LaTeX template v3.8.
 7. Permission to install a TeX distribution (or compile elsewhere).
 
 ## How to resume
