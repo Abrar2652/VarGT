@@ -5,8 +5,8 @@ configs/jobs_final_<T>_2.jsonl (runs that need a chosen lambda). Usage: make_job
 import json
 import sys
 
-from hrtgnn.paths import REPO
-from hrtgnn.train import variants
+from vargt.paths import REPO
+from vargt.train import variants
 
 T = sys.argv[1]
 MIB = dict(hrtgnn=5200, lstm=1500, transformer=1800, news2=300, lr=300, rf=300, xgb=300, mlp=3500, grud=1300, tcn=1500,

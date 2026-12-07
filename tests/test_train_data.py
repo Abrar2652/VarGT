@@ -1,9 +1,9 @@
 import numpy as np
 import torch
 
-from hrtgnn.data import preprocess as pp
-from hrtgnn.models.derive import EMA_ALPHA, derive
-from hrtgnn.train.data import build_seq, length_bucketed_batches
+from vargt.data import preprocess as pp
+from vargt.models.derive import EMA_ALPHA, derive
+from vargt.train.data import build_seq, length_bucketed_batches
 from tests.fixtures.synth import make_stays
 
 

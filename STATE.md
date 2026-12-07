@@ -7,8 +7,8 @@ Last updated 2026-12-07, 04:30 UTC. Track O, develop on hospital A (`S_AtoB`): f
 ## Completed
 
 - Phase 0, Phase 1 (Track O), all models, evaluation code: see git history up to fa0f537.
-- Develop on A: tuning (30 trials per model, LR 14-point grid; gates pass, `docs/decisions.md` item 18); lambda LSTM 0.03 (outside tolerance, fallback of decision 21), Transformer 0.03 (inside), HR-TGNN 0.01 (outside); finals (5 seeds); `final_pass_S_AtoB` (test, hospital B, stress tests, graph checks); ablations (21 configurations x 3 seeds, `evaluate_ablations.py` run on ckg08 GPU 0); `make_report.py`, `make_figures.py`, `make_experimental_log.py`, `REPORT.md` sections 1 to 7.
-- Mirror direction: tuning (12 studies), gates pass (`results/tables/gates_S_BtoA.json`, committed by the chain as b0d16be on master), lambda HR-TGNN 0.01 (outside tolerance), LSTM 0.03 (outside), Transformer 0.3 (inside); 18 final variants trained, no permanent failures (`runs/chain_mirror_S_BtoA/0/stdout.log`).
+- Develop on A: tuning (30 trials per model, LR 14-point grid; gates pass, `docs/decisions.md` item 18); lambda LSTM 0.03 (outside tolerance, fallback of decision 21), Transformer 0.03 (inside), VarGT 0.01 (outside); finals (5 seeds); `final_pass_S_AtoB` (test, hospital B, stress tests, graph checks); ablations (21 configurations x 3 seeds, `evaluate_ablations.py` run on ckg08 GPU 0); `make_report.py`, `make_figures.py`, `make_experimental_log.py`, `REPORT.md` sections 1 to 7.
+- Mirror direction: tuning (12 studies), gates pass (`results/tables/gates_S_BtoA.json`, committed by the chain as b0d16be on master), lambda VarGT 0.01 (outside tolerance), LSTM 0.03 (outside), Transformer 0.3 (inside); 18 final variants trained, no permanent failures (`runs/chain_mirror_S_BtoA/0/stdout.log`).
 - Decisions 23 (learned-graph checks; no attribution claim) and 24 (mirror direction: no ablations, stress tests or graph checks).
 - PaperOrchestra pre-flight on `paper/workspace/inputs` passes (warnings: template `\section*`, dataset-alignment heuristics).
 
@@ -25,7 +25,7 @@ Jobs up to 2026-12-06 ran on ckg11 (GPUs 3 and 7). This session runs on ckg08 (4
 1. When `final_pass_S_BtoA` is DONE: `make_report.py S_AtoB S_BtoA`, `make_figures.py S_AtoB S_BtoA`, `make_experimental_log.py S_AtoB S_BtoA`, mirror section in `REPORT.md`, `make_methods_facts.py S_AtoB S_BtoA` and commit `docs/methods_facts.md`. Commit before each registry write.
 2. Paper (user request of 2026-12-06: available Claude skills plus PaperOrchestra at `/nas/ckgfs/jaunts/jahin/.tools/paperorchestra`), workspace `paper/workspace`: outline, plotting plan mapped to existing `results/figures/*`, literature from `refs.bib`, `lit_gaps.md`, `cache/closest_fulltext_check.md`, section writing with the gates, refinement, claim-evidence audit, simulated review (academic-paper-reviewer), response to reviewers from `docs/reviewer_map.md`. Proposed framing (user has not objected): a pre-registered two-hospital test with mostly negative results at matched alarm rates. No LaTeX compiler on ckg08/ckg11 (Tectonic download refused on 2026-12-06).
 
-Figures are made only by `scripts/make_figures.py` (scientific-figure-making skill API in `src/hrtgnn/figstyle.py`). Development happens in the worktree `../HR-TGNN-dev` (branch `dev`) and is fast-forwarded into `master`, because the registry refuses to write while tracked files are modified.
+Figures are made only by `scripts/make_figures.py` (scientific-figure-making skill API in `src/vargt/figstyle.py`). Development happens in the worktree `../VarGT-dev` (branch `dev`) and is fast-forwarded into `master`, because the registry refuses to write while tracked files are modified.
 
 ## Open questions for the user
 
@@ -38,4 +38,4 @@ Figures are made only by `scripts/make_figures.py` (scientific-figure-making ski
 
 ## How to resume
 
-`cd /nas/ckgfs/jaunts/jahin/HR-TGNN && .venv/bin/python -m pytest -q`, then read PLAN.md, this file, and `docs/decisions.md`. Progress: `ls -d runs/final_*/*/DONE | wc -l` and `runs/final_pass_S_BtoA/0/stdout.log`.
+`cd /nas/ckgfs/jaunts/jahin/VarGT && .venv/bin/python -m pytest -q`, then read PLAN.md, this file, and `docs/decisions.md`. Progress: `ls -d runs/final_*/*/DONE | wc -l` and `runs/final_pass_S_BtoA/0/stdout.log`.

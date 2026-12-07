@@ -6,8 +6,8 @@ import sys
 
 import optuna
 
-from hrtgnn.eval.basic import auroc_auprc
-from hrtgnn.train import tabular, tuning
+from vargt.eval.basic import auroc_auprc
+from vargt.train import tabular, tuning
 
 task, model = sys.argv[1], sys.argv[2]
 P = tuning.PROTOCOL

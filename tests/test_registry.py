@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from hrtgnn import registry
+from vargt import registry
 
 REC = dict(experiment="e", task="S", dataset="challenge2019_A", dataset_version="1.0.0", split="val",
            model="lr", seed=0, metric="auroc", value=0.5)

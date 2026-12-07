@@ -15,16 +15,16 @@ import numpy as np
 import pandas as pd
 import torch
 
-from hrtgnn import registry
-from hrtgnn.data import preprocess as pp
-from hrtgnn.eval import metrics, pipeline as pl
-from hrtgnn.models import build
-from hrtgnn.models.news2 import news2
-from hrtgnn.paths import REPO, processed
-from hrtgnn.responsiveness import stress
-from hrtgnn.stats import bootstrap as bs
-from hrtgnn.train import loop, variants
-from hrtgnn.train.data import HORIZON, TASKS, build_seq, load_split, load_stats
+from vargt import registry
+from vargt.data import preprocess as pp
+from vargt.eval import metrics, pipeline as pl
+from vargt.models import build
+from vargt.models.news2 import news2
+from vargt.paths import REPO, processed
+from vargt.responsiveness import stress
+from vargt.stats import bootstrap as bs
+from vargt.train import loop, variants
+from vargt.train.data import HORIZON, TASKS, build_seq, load_split, load_stats
 
 ap = argparse.ArgumentParser()
 ap.add_argument("task"); ap.add_argument("--n-base", type=int, default=100); ap.add_argument("--models", default="")

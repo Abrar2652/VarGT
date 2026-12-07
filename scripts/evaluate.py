@@ -8,12 +8,12 @@ import json
 import numpy as np
 import torch
 
-from hrtgnn import registry
-from hrtgnn.eval import metrics, pipeline as pl, utility
-from hrtgnn.paths import REPO
-from hrtgnn.stats import bootstrap as bs
-from hrtgnn.train import variants
-from hrtgnn.train.data import HORIZON, TASKS, load_split
+from vargt import registry
+from vargt.eval import metrics, pipeline as pl, utility
+from vargt.paths import REPO
+from vargt.stats import bootstrap as bs
+from vargt.train import variants
+from vargt.train.data import HORIZON, TASKS, load_split
 
 ap = argparse.ArgumentParser()
 ap.add_argument("task"); ap.add_argument("split"); ap.add_argument("--models", default=""); ap.add_argument("--no-registry", action="store_true")

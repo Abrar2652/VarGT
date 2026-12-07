@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from hrtgnn.data import preprocess as pp
-from hrtgnn.eval.basic import auroc_auprc
-from hrtgnn.train import tabular
+from vargt.data import preprocess as pp
+from vargt.eval.basic import auroc_auprc
+from vargt.train import tabular
 from tests.fixtures.synth import make_stays
 
 HP = {"lr": dict(C=1.0, class_weight="balanced"),

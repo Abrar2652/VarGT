@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 import torch
 
-from hrtgnn.data import preprocess as pp
-from hrtgnn.paths import REPO
-from hrtgnn.train import losses
+from vargt.data import preprocess as pp
+from vargt.paths import REPO
+from vargt.train import losses
 
 
 def stats(names):

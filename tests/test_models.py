@@ -3,8 +3,8 @@ import numpy as np
 import pytest
 import torch
 
-from hrtgnn.models import SEQ_MODELS, build
-from hrtgnn.models.gat import DenseGATv2
+from vargt.models import SEQ_MODELS, build
+from vargt.models.gat import DenseGATv2
 
 V, S = 7, 4
 NAMES = sorted(SEQ_MODELS)
@@ -132,7 +132,7 @@ def test_dense_gatv2_equals_pyg():
 
 
 def test_graph_direction_and_modes():
-    from hrtgnn.models.hrtgnn import VariableGraph
+    from vargt.models.vargt import VariableGraph
     prior = torch.zeros(4, 4); prior[0, 3] = 1.0; prior[2, 1] = 0.5       # edges 3 -> 0 and 1 -> 2
     g = VariableGraph(4, "prior", k=1, prior=prior)
     nbr, lp, A = g()

@@ -1,8 +1,8 @@
 import numpy as np
 
-from hrtgnn.paths import REPO
-from hrtgnn.responsiveness import stress
-from hrtgnn.train.data import apply_condition, LAB_VARS
+from vargt.paths import REPO
+from vargt.responsiveness import stress
+from vargt.train.data import apply_condition, LAB_VARS
 from tests.fixtures.synth import make_stays
 
 NAMES = ["HR", "O2Sat", "SBP", "MAP", "Lactate", "Resp"]

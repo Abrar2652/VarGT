@@ -12,12 +12,12 @@ import sys
 import numpy as np
 import torch
 
-from hrtgnn import registry
-from hrtgnn.eval import pipeline as pl
-from hrtgnn.models import build
-from hrtgnn.paths import REPO, processed
-from hrtgnn.train import ablations, loop
-from hrtgnn.train.data import HORIZON, TASKS, build_seq, load_split, load_stats
+from vargt import registry
+from vargt.eval import pipeline as pl
+from vargt.models import build
+from vargt.paths import REPO, processed
+from vargt.train import ablations, loop
+from vargt.train.data import HORIZON, TASKS, build_seq, load_split, load_stats
 
 ap = argparse.ArgumentParser()
 ap.add_argument("task"); ap.add_argument("--no-registry", action="store_true"); ap.add_argument("--val-only", action="store_true")

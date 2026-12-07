@@ -1,4 +1,4 @@
-# Tuning protocol (PLAN 2.2), identical for baselines and HR-TGNN: Optuna TPE (seed 0), 30 completed trials per model,
+# Tuning protocol (PLAN 2.2), identical for baselines and VarGT: Optuna TPE (seed 0), 30 completed trials per model,
 # objective = validation AUPRC, training seed 0, at most 60 epochs, early stopping patience 10 epochs,
 # wall-clock cap 45 minutes of training per trial, 2,048 padded rows per batch, AdamW, gradient clipping at 1.0.
 protocol: {n_trials: 30, max_epochs: 60, patience: 10, wall_cap_minutes: 45, sampler_seed: 0, train_seed: 0}

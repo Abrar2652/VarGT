@@ -4,10 +4,10 @@ writes validation AUROC/AUPRC to the registry. Test data are not touched here. U
 import json
 import sys
 
-from hrtgnn import registry
-from hrtgnn.paths import REPO
-from hrtgnn.train import ablations, loop, tuning
-from hrtgnn.train.data import TASKS
+from vargt import registry
+from vargt.paths import REPO
+from vargt.train import ablations, loop, tuning
+from vargt.train.data import TASKS
 
 task, name, seed = sys.argv[1], sys.argv[2], int(sys.argv[3])
 model, hp, drop = ablations.config(task, TASKS[task][0], name)

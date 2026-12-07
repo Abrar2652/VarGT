@@ -2,8 +2,8 @@
 import numpy as np
 import pytest
 
-from hrtgnn.eval import pipeline as pl
-from hrtgnn.stats import bootstrap as bs
+from vargt.eval import pipeline as pl
+from vargt.stats import bootstrap as bs
 from tests.fixtures.synth import make_stays
 
 

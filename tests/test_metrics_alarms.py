@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from sklearn.metrics import f1_score
 
-from hrtgnn.eval import alarms, metrics
+from vargt.eval import alarms, metrics
 
 NAN = np.nan
 

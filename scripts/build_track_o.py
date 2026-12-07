@@ -7,11 +7,11 @@ import json
 
 import numpy as np
 
-from hrtgnn.data import challenge2019 as c19
-from hrtgnn.data import preprocess as pp
-from hrtgnn.data import splits
-from hrtgnn.data.container import Stays
-from hrtgnn.paths import REPO, SPLIT_SEED, processed, DATA_ROOT
+from vargt.data import challenge2019 as c19
+from vargt.data import preprocess as pp
+from vargt.data import splits
+from vargt.data.container import Stays
+from vargt.paths import REPO, SPLIT_SEED, processed, DATA_ROOT
 
 
 def describe(stays: Stays) -> dict:

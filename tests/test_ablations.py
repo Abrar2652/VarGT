@@ -1,8 +1,8 @@
 import numpy as np
 import torch
 
-from hrtgnn.models import build
-from hrtgnn.train import ablations, loop
+from vargt.models import build
+from vargt.train import ablations, loop
 from tests.fixtures import synth
 
 
@@ -19,10 +19,10 @@ def test_withhold_removes_only_named_variables():
 
 
 def test_groups_use_known_variable_names():
-    from hrtgnn.data.challenge2019 import VARS
+    from vargt.data.challenge2019 import VARS
     for vs in list(ablations.GROUPS["challenge2019"].values()) + [ablations.VITALS["challenge2019"]]:
         assert set(vs) <= set(VARS)
-    from hrtgnn.train.data import LAB_VARS
+    from vargt.train.data import LAB_VARS
     assert sorted(ablations.VITALS["challenge2019"] + LAB_VARS["challenge2019"]) == sorted(VARS)
 
 

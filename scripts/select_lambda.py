@@ -7,9 +7,9 @@ import sys
 
 import numpy as np
 
-from hrtgnn.eval import metrics
-from hrtgnn.paths import REPO
-from hrtgnn.train import loop, tuning, variants
+from vargt.eval import metrics
+from vargt.paths import REPO
+from vargt.train import loop, tuning, variants
 
 task, base = sys.argv[1], sys.argv[2]
 P = tuning.PROTOCOL

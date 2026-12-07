@@ -4,11 +4,11 @@ leak, or the AUROC of an arbitrary, nearly constant function of the inputs? Comp
 (b) models trained on permuted labels, and reports the spread of the predictions. Usage: investigate_shuffle.py TASK"""
 import json, sys, tempfile
 import numpy as np, torch
-from hrtgnn.eval.basic import auroc_auprc
-from hrtgnn.models import build
-from hrtgnn.paths import REPO
-from hrtgnn.seeding import seed_everything
-from hrtgnn.train import loop
+from vargt.eval.basic import auroc_auprc
+from vargt.models import build
+from vargt.paths import REPO
+from vargt.seeding import seed_everything
+from vargt.train import loop
 
 task = sys.argv[1]
 D = loop.load_dev(task, "cuda")

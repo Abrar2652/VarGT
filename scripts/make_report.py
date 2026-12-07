@@ -9,10 +9,10 @@ import json
 import numpy as np
 import pandas as pd
 
-from hrtgnn import figstyle as fs
-from hrtgnn import registry
-from hrtgnn.paths import REPO
-from hrtgnn.train.data import TASKS
+from vargt import figstyle as fs
+from vargt import registry
+from vargt.paths import REPO
+from vargt.train.data import TASKS
 
 ap = argparse.ArgumentParser()
 ap.add_argument("task"); ap.add_argument("--splits", default=""); ap.add_argument("--no-registry-check", action="store_true")

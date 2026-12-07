@@ -2,7 +2,7 @@
 """Timing run (PLAN section 11): one training epoch and one validation pass per model on real data. No results are kept."""
 import sys, time, tempfile
 import torch
-from hrtgnn.train import loop
+from vargt.train import loop
 
 task = sys.argv[1]
 names = sys.argv[2].split(",")

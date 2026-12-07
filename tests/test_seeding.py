@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 
-from hrtgnn.seeding import seed_everything
+from vargt.seeding import seed_everything
 
 
 def test_seed_reproduces_draws():

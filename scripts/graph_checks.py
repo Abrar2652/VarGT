@@ -20,13 +20,13 @@ import numpy as np
 import torch
 from scipy.stats import spearmanr
 
-from hrtgnn import registry
-from hrtgnn.eval.basic import auroc_auprc
-from hrtgnn.eval import metrics
-from hrtgnn.models import build
-from hrtgnn.paths import REPO, processed
-from hrtgnn.train import loop, variants
-from hrtgnn.train.data import TASKS, build_seq, load_split, load_stats
+from vargt import registry
+from vargt.eval.basic import auroc_auprc
+from vargt.eval import metrics
+from vargt.models import build
+from vargt.paths import REPO, processed
+from vargt.train import loop, variants
+from vargt.train.data import TASKS, build_seq, load_split, load_stats
 
 FRACTIONS, N_RANDOM, RNG_SEED = (0.10, 0.25, 0.50), 10, 20261206
 

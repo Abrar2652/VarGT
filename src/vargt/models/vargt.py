@@ -1,4 +1,4 @@
-"""HR-TGNN v1 (PLAN 3.1). Nodes are physiological variables; time is handled per node; edges connect variables.
+"""VarGT v1 (PLAN 3.1). Nodes are physiological variables; time is handled per node; edges connect variables.
 
 Shapes: B stays, T hours, V variables, d hidden size, K neighbour slots per target node (k sources + self).
 Full specification: docs/model_spec.md.
@@ -80,7 +80,7 @@ class NodePool(nn.Module):
         return (w * h).sum(-2), w.squeeze(-1)
 
 
-class HRTGNN(nn.Module):
+class VarGT(nn.Module):
     def __init__(self, n_vars: int, n_static: int, hidden: int = 64, layers: int = 2, heads: int = 2, dropout: float = 0.1,
                  graph: str = "learned", k: int = 8, prior: torch.Tensor | None = None, fast_path: bool = True,
                  temporal: str = "gru", order: str = "time_first", static_attention: bool = False, **_):

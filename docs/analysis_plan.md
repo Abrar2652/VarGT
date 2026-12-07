@@ -22,7 +22,7 @@ Status: written in Phase 0, before any dataset was downloaded or opened. Committ
 3. Calibration: Brier score, expected calibration error, calibration slope and intercept (logistic regression of the outcome on the logit of predicted risk), reliability diagrams.
 4. Hourly tasks (S, D) are reported at instance level (every patient-hour) and at stay level (maximum risk over the stay against whether the stay had the event).
 5. Uncertainty: mean and SD across the 5 seeds for every metric; 95% confidence interval from a patient-level cluster bootstrap with 2,000 resamples of the seed-averaged predictions (percentile interval).
-6. Comparisons: HR-TGNN against each baseline by paired patient-level bootstrap of the difference in AUROC and in AUPRC (same resampled patients for both models), with 95% interval and two-sided p-value, Holm-corrected across baselines within each task and dataset. Task M also gets the DeLong test. No t-tests across seeds.
+6. Comparisons: VarGT against each baseline by paired patient-level bootstrap of the difference in AUROC and in AUPRC (same resampled patients for both models), with 95% interval and two-sided p-value, Holm-corrected across baselines within each task and dataset. Task M also gets the DeLong test. No t-tests across seeds.
 
 ## 3. Early-warning evaluation (PLAN Phase 6). This phase alone carries the "earlier detection" claim
 
@@ -44,7 +44,7 @@ Matched operating points (thresholds chosen per model on validation, applied to 
 Outputs and tests:
 - One table per operating point: sensitivity, PPV, false alarms per patient-day, median lead time with IQR, miss rate, every model.
 - Fraction of events detected at least k hours ahead, k = 0 to 48.
-- Paired lead-time difference, HR-TGNN minus each baseline on the same event stays (misses as zero): patient-level bootstrap 95% interval and Wilcoxon signed-rank test, Holm-corrected across baselines.
+- Paired lead-time difference, VarGT minus each baseline on the same event stays (misses as zero): patient-level bootstrap 95% interval and Wilcoxon signed-rank test, Holm-corrected across baselines.
 - Task S: the official Challenge utility score.
 
 Decision rule: the manuscript states "earlier detection" only for a comparison whose paired lead-time difference has a 95% interval excluding zero at a matched operating point, and states it with the number of hours and the false-alarm burden. Internal and external data are judged separately. If the interval includes zero, the manuscript says so.
@@ -70,7 +70,7 @@ Summaries per model with bootstrap intervals: recognized rate (share of critical
 
 ## 6. Mechanism controls and ablations (PLAN 3.2 and Phase 4)
 
-- LSTM + L_resp and Transformer + L_resp; HR-TGNN without L_resp; HR-TGNN without the fast path. These rows appear in every Phase 5, 6, and 8 table.
+- LSTM + L_resp and Transformer + L_resp; VarGT without L_resp; VarGT without the fast path. These rows appear in every Phase 5, 6, and 8 table.
 - Ablations on Task D and Task S, 3 seeds, hyperparameters of the full model unless capacity changes. The "full model" row is the headline model itself (seeds 0 to 2 of its 5), not a separate run.
 
 ## 7. Explanation checks (PLAN Phase 9, optional)
@@ -84,7 +84,7 @@ Integrated gradients with deletion and insertion curves against random attributi
 | Expected calibration error | 10 equal-width bins on [0, 1], bin-size weighted |
 | Bootstrap | 2,000 resamples, generator seed 20261123, percentile intervals; the same resample indices are used for every model on a dataset |
 | Bootstrap p-value for a difference d | two-sided: 2 * min(share of resampled d <= 0, share >= 0), floor 1/2,001 |
-| Family for Holm correction | all baselines compared with HR-TGNN, within one task, one dataset, one metric |
+| Family for Holm correction | all baselines compared with VarGT, within one task, one dataset, one metric |
 | Seeds | 0 to 4 for final models, 0 to 2 for ablations; tuning uses seed 0 |
 | Tolerance for tuning lambda of L_resp | validation AUPRC may fall by at most 0.005 absolute and validation ECE may rise by at most 0.01 relative to lambda = 0; the largest lambda inside the tolerance is chosen |
 | Lead time under suppression | the first true alarm is found on the alarm sequence after the 6 h suppression rule is applied |

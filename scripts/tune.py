@@ -8,7 +8,7 @@ import sys
 import optuna
 import torch
 
-from hrtgnn.train import loop, tuning
+from vargt.train import loop, tuning
 
 task, model = sys.argv[1], sys.argv[2]
 P = tuning.PROTOCOL

@@ -13,7 +13,7 @@ from .container import Stays
 
 Z_CLIP = 10.0      # z-scored values are clipped to [-Z_CLIP, Z_CLIP]
 DELTA_CAP = 72.0   # hours since last observation is clipped here, then log-scaled to [0, 1]
-EMA_ALPHA = 0.1    # patient's own causal running baseline (used by the HR-TGNN node input)
+EMA_ALPHA = 0.1    # patient's own causal running baseline (used by the VarGT node input)
 WINDOWS = (6, 12, 24)
 STAT_NAMES = ("mean", "min", "max", "sd", "slope", "count")
 

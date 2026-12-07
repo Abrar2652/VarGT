@@ -2,7 +2,7 @@
 """Generate docs/data_card.md from results/tables/track_o_data_summary.json. Aggregates only."""
 import json
 
-from hrtgnn.paths import REPO
+from vargt.paths import REPO
 
 s = json.loads((REPO / "results/tables/track_o_data_summary.json").read_text())
 A, B = s["sets"]["A"], s["sets"]["B"]
@@ -16,7 +16,7 @@ w("### What the official documentation states\n")
 w("- One pipe-delimited file per patient; one row per hour of the ICU stay; 40 columns plus `SepsisLabel`. Training set A has 20,336 patients and set B has 20,000, from two separate hospital systems. The dataset page does not name the hospitals; the accompanying Challenge paper (Reyna et al., Critical Care Medicine 2020) identifies set A as Beth Israel Deaconess Medical Center and set B as Emory University Hospital. Set A therefore shares its hospital with MIMIC-III and is never paired with a MIMIC result as independent validation.")
 w("- Sepsis follows Sepsis-3. `t_suspicion`: the earlier of IV antibiotics and blood cultures within a specified duration (cultures within 24 h after antibiotics, or antibiotics within 72 h after cultures; antibiotics for at least 72 consecutive hours). `t_SOFA`: a two-point deterioration in SOFA within 24 h. `t_sepsis` = min(`t_suspicion`, `t_SOFA`) when `t_suspicion` - 24 <= `t_SOFA` <= `t_suspicion` + 12; otherwise the patient is not a sepsis patient.")
 w("- **Label shift.** For sepsis patients `SepsisLabel` = 1 for t >= `t_sepsis` - 6 and 0 before; for others it is 0 throughout. The labels are shifted six hours ahead of onset, so predicting the label is predicting sepsis six hours early.")
-w("- **Official utility window.** The utility function rewards a positive prediction between 12 h before and 3 h after `t_sepsis` (maximum reward 1.0 at `t_sepsis` - 6), penalizes positives earlier than 12 h before onset and positives in non-sepsis patients by 0.05, and penalizes negatives after `t_sepsis` - 6 up to a maximum of 2.0 at `t_sepsis` + 3. Scores are normalized so that the optimal classifier scores 1 and one that never alarms scores 0. Parameters in the official code: `dt_early` = -12, `dt_optimal` = -6, `dt_late` = +3, `max_u_tp` = 1, `min_u_fn` = -2, `u_fp` = -0.05, `u_tn` = 0. The official scorer is vendored unmodified in `src/hrtgnn/vendor/` (commit 467c49b).\n")
+w("- **Official utility window.** The utility function rewards a positive prediction between 12 h before and 3 h after `t_sepsis` (maximum reward 1.0 at `t_sepsis` - 6), penalizes positives earlier than 12 h before onset and positives in non-sepsis patients by 0.05, and penalizes negatives after `t_sepsis` - 6 up to a maximum of 2.0 at `t_sepsis` + 3. Scores are normalized so that the optimal classifier scores 1 and one that never alarms scores 0. Parameters in the official code: `dt_early` = -12, `dt_optimal` = -6, `dt_late` = +3, `max_u_tp` = 1, `min_u_fn` = -2, `u_fp` = -0.05, `u_tn` = 0. The official scorer is vendored unmodified in `src/vargt/vendor/` (commit 467c49b).\n")
 w("### How this project uses it (Task S)\n")
 w("- Prediction target at each hour: `SepsisLabel` as released. Every hour of every record is a prediction time.")
 w("- Onset: `t_onset` = row of the first positive label + 6, the derivation used by the official scorer. It is the event time for the early-warning analysis.")
@@ -69,7 +69,7 @@ for v in A["variables"]:
     if max(a["stays_never_observed"], b["stays_never_observed"]) > 0.9 and "absent" not in flags:
         flags.append("sparse")
     w(f"| {v} | {100*a['missing_rate_hours']:.1f} | {100*b['missing_rate_hours']:.1f} | {100*a['stays_never_observed']:.1f} | {100*b['stays_never_observed']:.1f} | {fmt(a)} | {fmt(b)} | {', '.join(flags)} |")
-w("\nConsequence of `absent`: a variable never observed in the development training split is treated as always missing for that direction, on every dataset, for every model (`fit_stats` in `src/hrtgnn/data/preprocess.py`). EtCO2 is therefore unused when developing on A, and is always missing on A when developing on B.\n")
+w("\nConsequence of `absent`: a variable never observed in the development training split is treated as always missing for that direction, on every dataset, for every model (`fit_stats` in `src/vargt/data/preprocess.py`). EtCO2 is therefore unused when developing on A, and is always missing on A when developing on B.\n")
 w("### Preprocessing (identical for all models)\n")
 w("Training-split mean, SD, and median per variable. Values z-scored and clipped to [-10, 10]. Forward fill within the stay; before the first observation the training median is used. Three channels per variable: value, observation mask, hours since last observation (hours since record start + 1 if never observed; clipped at 72 h and log-scaled). No backward fill, no interpolation, no whole-sequence statistics. Tabular models receive, per variable, the last value, mask, hours since last observation, and the mean, minimum, maximum, SD, slope, and count of observed values over the past 6, 12, and 24 h.\n")
 w("### Leakage and correctness tests (PLAN 1.5)\n")

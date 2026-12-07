@@ -8,12 +8,12 @@ import tempfile
 import numpy as np
 import torch
 
-from hrtgnn.data import preprocess as pp
-from hrtgnn.data import splits
-from hrtgnn.data.container import Stays
-from hrtgnn.paths import REPO, processed
-from hrtgnn.train import loop
-from hrtgnn.train.data import TASKS, load_split, load_stats
+from vargt.data import preprocess as pp
+from vargt.data import splits
+from vargt.data.container import Stays
+from vargt.paths import REPO, processed
+from vargt.train import loop
+from vargt.train.data import TASKS, load_split, load_stats
 
 task = sys.argv[1]
 ds, dev_file, split_file, _, ext = TASKS[task]

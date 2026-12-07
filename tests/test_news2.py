@@ -1,6 +1,6 @@
 import numpy as np
 
-from hrtgnn.models.news2 import news2
+from vargt.models.news2 import news2
 
 N = ["Resp", "O2Sat", "FiO2", "SBP", "HR", "Temp"]
 NAN = np.nan

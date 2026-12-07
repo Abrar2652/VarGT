@@ -188,10 +188,10 @@ def tighten_ylim(ax, values, lower=None, upper=None, margin: float = 0.25) -> No
 # (display name, color, hatch for bars, line style for curves, marker). Blue = proposed model and its controls,
 # reds = sequence and graph baselines, greens = tabular models, neutral = clinical score.
 MODEL_STYLE = {
-    "hrtgnn": ("HR-TGNN", PALETTE["blue_main"], None, "-", "o"),
-    "hrtgnn_no_lresp": ("HR-TGNN w/o $L_{resp}$", PALETTE["blue_secondary"], "//", "--", "s"),
-    "hrtgnn_no_fast": ("HR-TGNN w/o fast path", PALETTE["blue_secondary"], "\\\\", ":", "^"),
-    "hrtgnn_no_fast_no_lresp": ("HR-TGNN w/o both", PALETTE["blue_secondary"], "..", "-.", "D"),
+    "hrtgnn": ("VarGT", PALETTE["blue_main"], None, "-", "o"),
+    "hrtgnn_no_lresp": ("VarGT w/o $L_{resp}$", PALETTE["blue_secondary"], "//", "--", "s"),
+    "hrtgnn_no_fast": ("VarGT w/o fast path", PALETTE["blue_secondary"], "\\\\", ":", "^"),
+    "hrtgnn_no_fast_no_lresp": ("VarGT w/o both", PALETTE["blue_secondary"], "..", "-.", "D"),
     "lstm": ("LSTM", PALETTE["red_strong"], None, "-", "o"),
     "lstm_lresp": ("LSTM + $L_{resp}$", PALETTE["red_strong"], "//", "--", "s"),
     "transformer": ("Transformer", PALETTE["red_2"], None, "-", "^"),

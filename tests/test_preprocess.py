@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from hrtgnn.data import preprocess as pp
-from hrtgnn.data.container import Stays
+from vargt.data import preprocess as pp
+from vargt.data.container import Stays
 from tests.fixtures.synth import make_stays
 
 NAN = np.nan

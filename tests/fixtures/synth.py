@@ -5,8 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from hrtgnn.data import challenge2019 as c19
-from hrtgnn.data.container import Stays
+from vargt.data import challenge2019 as c19
+from vargt.data.container import Stays
 
 
 def make_stays(n: int = 60, V: int = 6, seed: int = 0, signal: float = 1.5, min_len: int = 8, max_len: int = 60,

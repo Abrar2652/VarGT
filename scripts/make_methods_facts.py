@@ -9,10 +9,10 @@ import sys
 
 import pandas as pd
 
-from hrtgnn.mdtable import to_markdown
+from vargt.mdtable import to_markdown
 import yaml
 
-from hrtgnn.paths import REPO
+from vargt.paths import REPO
 
 def sub(text: str) -> str:
     """Embed a document under a level-2 heading: its own headings move down two levels."""

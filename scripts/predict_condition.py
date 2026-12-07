@@ -13,11 +13,11 @@ import joblib
 import numpy as np
 import torch
 
-from hrtgnn.data import preprocess as pp
-from hrtgnn.models import build
-from hrtgnn.paths import REPO, processed
-from hrtgnn.train import loop, tabular, variants
-from hrtgnn.train.data import TASKS, apply_condition, build_seq, load_split, load_stats
+from vargt.data import preprocess as pp
+from vargt.models import build
+from vargt.paths import REPO, processed
+from vargt.train import loop, tabular, variants
+from vargt.train.data import TASKS, apply_condition, build_seq, load_split, load_stats
 
 task, split, cond = sys.argv[1], sys.argv[2], sys.argv[3]
 assert split == "test" or split.startswith("external:")
@@ -42,7 +42,7 @@ for variant, v in variants.VARIANTS.items():
         if out.exists():
             continue
         if v["kind"] == "score":
-            from hrtgnn.models.news2 import news2
+            from vargt.models.news2 import news2
             s = np.concatenate([news2(stays.X[stays.rows(i)], stays.var_names) for i in range(len(stays))])
         elif v["kind"] == "tab":
             if X is None:

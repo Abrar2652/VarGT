@@ -1,14 +1,14 @@
 #!/usr/bin/env python
-"""Variable graphs from the training split only: correlation (ST-GCN baseline) and partial correlation (HR-TGNN prior).
+"""Variable graphs from the training split only: correlation (ST-GCN baseline) and partial correlation (VarGT prior).
 Both are computed on the causally filled z-scored values. Usage: build_graphs.py TASK"""
 import sys
 
 import numpy as np
 from sklearn.covariance import LedoitWolf
 
-from hrtgnn.data import preprocess as pp
-from hrtgnn.paths import processed
-from hrtgnn.train.data import TASKS, load_split, load_stats
+from vargt.data import preprocess as pp
+from vargt.paths import processed
+from vargt.train.data import TASKS, load_split, load_stats
 
 task = sys.argv[1]
 st = load_stats(task)

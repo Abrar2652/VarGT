@@ -1,4 +1,4 @@
-# HR-TGNN: experiment plan for the Claude Code agent
+# VarGT: experiment plan for the Claude Code agent
 
 **Purpose.** Rebuild, from scratch, every experiment needed to resubmit "High-Responsiveness Temporal Graph Neural Network for Early Prediction of Patient Deterioration in Intensive Care Units". The original code is lost. The old numbers and figures are not a target: nothing in the old manuscript is to be reproduced, matched, or reused. Every number in the new manuscript must come from this pipeline.
 
@@ -12,9 +12,9 @@
 
 ### 0.1 Scientific integrity
 1. Never fabricate, estimate, or hand-edit a result. Every reported number is produced by a script, written to `results/registry.jsonl` with git commit, config hash, seed, dataset version, and timestamp, and every table and figure is generated from that registry by a script.
-2. Report what the experiments show, including when HR-TGNN loses to a baseline or the lead-time gain is zero. Do not drop unfavourable runs, seeds, baselines, or datasets. If a run is excluded (crash, bug), log why in `docs/decisions.md`.
+2. Report what the experiments show, including when VarGT loses to a baseline or the lead-time gain is zero. Do not drop unfavourable runs, seeds, baselines, or datasets. If a run is excluded (crash, bug), log why in `docs/decisions.md`.
 3. The test set and all external datasets are used once, for final evaluation. All model selection, thresholds, early stopping, and calibration fitting use training and validation data only.
-4. Baselines get the same tuning budget, the same inputs, the same splits, and the same preprocessing as HR-TGNN.
+4. Baselines get the same tuning budget, the same inputs, the same splits, and the same preprocessing as VarGT.
 5. Commit `docs/analysis_plan.md` (primary metrics, operating points, tests, from this file) to git **before** any test-set evaluation. Deviations afterwards are logged as deviations.
 6. If a sanity gate fails (section 3.3), stop and debug. Do not continue to later phases on a broken pipeline.
 
@@ -37,7 +37,7 @@ PhysioNet's credentialed data use agreement prohibits sharing the data with thir
 ```
 PLAN.md  STATE.md  CLAUDE.md (copy of section 0)  environment.lock
 configs/            one YAML per experiment
-src/hrtgnn/         data/ models/ train/ eval/ responsiveness/ stats/
+src/vargt/          data/ models/ train/ eval/ responsiveness/ stats/
 scripts/  slurm/    entry points and job templates
 tests/              unit tests + synthetic fixtures
 runs/               job outputs (gitignored)
@@ -129,7 +129,7 @@ Notes the agent must respect:
 
 Use reference implementations where they exist; pin the commit; adapt only the data loader and make every model strictly causal (prediction at t uses data up to t). Log any modification.
 
-### 2.2 Tuning protocol (identical for HR-TGNN)
+### 2.2 Tuning protocol (identical for VarGT)
 - Optuna, 30 trials per neural model and per XGBoost/RF (LR: regularisation grid), objective = validation AUPRC, same wall-clock cap per trial.
 - Early stopping on validation AUPRC, patience 10 epochs.
 - Class imbalance handling is a tuned choice among: none, positive-class weight, focal loss. Resampling, when used, is applied to the training split only.
@@ -144,7 +144,7 @@ Use reference implementations where they exist; pin the commit; adapt only the d
 
 ---
 
-## Phase 3: HR-TGNN
+## Phase 3: VarGT
 
 ### 3.1 Specification (v1; the user may replace 3.1 with their own design, everything else in this plan is architecture-agnostic)
 Resolve the old manuscript's contradiction explicitly: **nodes are physiological variables; time is handled per node; edges connect variables.**
@@ -162,7 +162,7 @@ Write the full specification, with tensor shapes, to `docs/model_spec.md`. This 
 ### 3.2 Required controls for the mechanism
 Because L_resp trains directly for input sensitivity, these controls are mandatory:
 - **LSTM + L_resp** and **Transformer + L_resp**: separates the effect of the loss from the effect of the graph architecture.
-- **HR-TGNN without L_resp** and **without the fast path**.
+- **VarGT without L_resp** and **without the fast path**.
 - Responsiveness tests (Phase 7) include perturbation types never used in L_resp (multi-attribute, time-series trends).
 
 ### 3.3 Implementation tests
@@ -201,7 +201,7 @@ Run once, after `analysis_plan.md` is frozen and all configs are final.
 4. **Uncertainty** (Reviewer 1, point 1):
    - mean ± SD across the 5 seeds for every metric;
    - 95% CI by patient-level cluster bootstrap (2,000 resamples) on the seed-averaged predictions.
-5. **Comparisons**: HR-TGNN vs each baseline by paired patient-level bootstrap of the metric difference (AUROC, AUPRC), 95% CI and p-value, Holm correction across baselines. For Task M (one prediction per stay) also DeLong. Do not use Welch's t-test across a handful of runs.
+5. **Comparisons**: VarGT vs each baseline by paired patient-level bootstrap of the metric difference (AUROC, AUPRC), 95% CI and p-value, Holm correction across baselines. For Task M (one prediction per stay) also DeLong. Do not use Welch's t-test across a handful of runs.
 6. Hourly tasks: report both instance-level metrics and stay-level metrics (maximum risk over the stay).
 
 ---
@@ -228,7 +228,7 @@ Thresholds are chosen per model on the validation set, then applied to the test 
 ### 6.4 Outputs and tests
 - Table per operating point: sensitivity, PPV, false alarms per patient-day, median lead time with IQR, miss rate, for every model.
 - Plot: fraction of events detected at least k hours in advance, k = 0 to 48.
-- Paired difference in lead time (HR-TGNN minus each baseline, same patients): bootstrap 95% CI and Wilcoxon signed-rank test.
+- Paired difference in lead time (VarGT minus each baseline, same patients): bootstrap 95% CI and Wilcoxon signed-rank test.
 - Task S: also the official Challenge utility score.
 - Decision rule for the manuscript: an "earlier detection" claim is made only for comparisons where the paired lead-time difference has a 95% CI excluding zero at matched operating points, and it is stated with the number and the false-alarm burden. Report whether it holds on internal and on external data separately.
 
@@ -248,7 +248,7 @@ Thresholds are chosen per model on the validation set, then applied to the test 
 
 Read that paper's Methods and follow its test-case construction; cite it as the source of the method. These tests measure **input sensitivity**. They are never described as early detection.
 
-Base cases: real stays from the internal test split (Task M model for 48-h cases, Task D model for hourly cases). All trained models are tested, not only LSTM and HR-TGNN.
+Base cases: real stays from the internal test split (Task M model for 48-h cases, Task D model for hourly cases). All trained models are tested, not only LSTM and VarGT.
 
 1. **Single-attribute**: sweep one variable across its plausibility range, others held at the patient's values. Risk vs value curves with ± 1 SD across base patients and seeds.
 2. **Multi-attribute**: sweep clinically meaningful pairs (e.g. SBP with heart rate, SpO2 with respiratory rate, lactate with MAP) on a grid. Risk surfaces and difference surfaces.
@@ -279,7 +279,7 @@ Reviewer 2: activation maps do not establish faithful explanations. Do not regen
 1. `results/tables/` (CSV and LaTeX) and `results/figures/` (PDF), all generated by `scripts/make_report.py` from the registry. Use the `mean ± SD (95% CI)` format.
 2. `docs/methods_facts.md`: cohort flow counts per dataset, variables and mapping source, label and window definitions, split sizes and prevalence, preprocessing, model specification, search spaces and chosen hyperparameters, training compute, statistical methods. The Methods section is written from this file.
 3. `docs/reviewer_map.md`: the table in section 12, filled with the file names of the outputs that answer each point.
-4. `REPORT.md`: a plain summary of findings: where HR-TGNN is better, where it is not, by how much, with CIs; what fails external validation; open issues. No promotional language.
+4. `REPORT.md`: a plain summary of findings: where VarGT is better, where it is not, by how much, with CIs; what fails external validation; open issues. No promotional language.
 5. Tag the commit; archive configs, split files (IDs only stay on the cluster), and the environment lock.
 
 **STOP 10.** Hand over to the user.

@@ -8,8 +8,8 @@ import sys
 import pandas as pd
 import yaml
 
-from hrtgnn.paths import REPO
-from hrtgnn.train import tuning, variants
+from vargt.paths import REPO
+from vargt.train import tuning, variants
 
 task = sys.argv[1]
 spaces = yaml.safe_load((REPO / "configs/search_spaces.yaml").read_text())

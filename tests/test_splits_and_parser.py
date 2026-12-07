@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from hrtgnn.data import challenge2019 as c19
-from hrtgnn.data import splits
+from vargt.data import challenge2019 as c19
+from vargt.data import splits
 from tests.fixtures.synth import write_psv_dir
 
 

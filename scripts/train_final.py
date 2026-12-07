@@ -8,11 +8,11 @@ import sys
 import joblib
 import numpy as np
 
-from hrtgnn import registry
-from hrtgnn.eval.basic import auroc_auprc
-from hrtgnn.paths import REPO
-from hrtgnn.train import loop, tabular, tuning, variants
-from hrtgnn.train.data import TASKS, load_stats
+from vargt import registry
+from vargt.eval.basic import auroc_auprc
+from vargt.paths import REPO
+from vargt.train import loop, tabular, tuning, variants
+from vargt.train.data import TASKS, load_stats
 
 task, variant, seed = sys.argv[1], sys.argv[2], int(sys.argv[3])
 kind, model, hp = variants.config(task, variant)

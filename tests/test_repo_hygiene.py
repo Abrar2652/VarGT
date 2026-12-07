@@ -23,4 +23,4 @@ def test_no_data_files_tracked():
 
 
 def test_data_package_is_tracked():
-    assert subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", "src/hrtgnn/data/__init__.py"]).returncode == 1
+    assert subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", "src/vargt/data/__init__.py"]).returncode == 1

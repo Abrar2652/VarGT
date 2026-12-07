@@ -60,7 +60,7 @@ def main() -> None:
         print(f"skip (RUNNING): {d}")
         return
     (d / "FAILED").unlink(missing_ok=True)
-    env = dict(os.environ, HRTGNN_RUN_DIR=str(d), HRTGNN_SEED=str(a.seed))
+    env = dict(os.environ, VARGT_RUN_DIR=str(d), VARGT_SEED=str(a.seed))
     gpu = None if a.gpu == "none" else pick_gpu(a.min_free_mib) if a.gpu == "auto" else int(a.gpu)
     env["CUDA_VISIBLE_DEVICES"] = "" if gpu is None else str(gpu)
     wrapped = f"{shlex.join(cmd)}; rc=$?; if [ $rc -eq 0 ]; then touch {shlex.quote(str(d / 'DONE'))}; else echo $rc > {shlex.quote(str(d / 'FAILED'))}; fi"

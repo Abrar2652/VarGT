@@ -8,10 +8,10 @@ import sys
 
 import pandas as pd
 
-from hrtgnn.mdtable import to_markdown
+from vargt.mdtable import to_markdown
 
-from hrtgnn.paths import REPO
-from hrtgnn.train.data import TASKS
+from vargt.paths import REPO
+from vargt.train.data import TASKS
 
 TB, OUT = REPO / "results" / "tables", REPO / "paper" / "workspace" / "inputs" / "experimental_log.md"
 L: list[str] = []
@@ -52,7 +52,7 @@ L.append(demote(doc("data_card.md"), 1) + "\n")
 L.append("### Model specification\n\n" + demote(doc("model_spec.md"), 2) + "\n")
 L.append("### Pre-specified analysis plan\n\n" + demote(doc("analysis_plan.md"), 2) + "\n")
 L.append("### Decisions and deviations\n\n" + demote(doc("decisions.md"), 2) + "\n")
-L.append("## 2. Raw Numeric Data\n\nFormat: `mean ± SD` is over training seeds; `value (low, high)` is the seed-averaged prediction with a 95% patient-level bootstrap interval (2,000 resamples); differences are HR-TGNN minus the other model with Holm-adjusted p-values.\n")
+L.append("## 2. Raw Numeric Data\n\nFormat: `mean ± SD` is over training seeds; `value (low, high)` is the seed-averaged prediction with a 95% patient-level bootstrap interval (2,000 resamples); differences are VarGT minus the other model with Holm-adjusted p-values.\n")
 obs: list[str] = []
 for task in sys.argv[1:]:
     L.append(f"### Direction {task}: {DIRECTION[task]}\n")
@@ -83,15 +83,15 @@ for task in sys.argv[1:]:
             rank = sorted(M, key=lambda m: -M[m]["seed_average"]["discrimination"][k])
             pos = rank.index("hrtgnn") + 1
             best = rank[0]
-            obs.append(f"[{task}, {name}] {lab}: HR-TGNN ranks {pos} of {len(rank)} ({M['hrtgnn']['seed_average']['discrimination'][k]:.3f}); the highest is {best} ({M[best]['seed_average']['discrimination'][k]:.3f}).")
+            obs.append(f"[{task}, {name}] {lab}: VarGT ranks {pos} of {len(rank)} ({M['hrtgnn']['seed_average']['discrimination'][k]:.3f}); the highest is {best} ({M[best]['seed_average']['discrimination'][k]:.3f}).")
             cmp = r["comparisons_hrtgnn_minus_other"]["discrimination"][k]
             better = [m for m, c in cmp.items() if c["ci95"][0] > 0 and c["p_holm"] < 0.05]
             worse = [m for m, c in cmp.items() if c["ci95"][1] < 0 and c["p_holm"] < 0.05]
-            obs.append(f"[{task}, {name}] {lab}: HR-TGNN is significantly higher (Holm-adjusted p < 0.05, interval above zero) than: {', '.join(better) or 'no model'}; significantly lower than: {', '.join(worse) or 'no model'}; not distinguishable from the remaining {len(cmp) - len(better) - len(worse)} models.")
+            obs.append(f"[{task}, {name}] {lab}: VarGT is significantly higher (Holm-adjusted p < 0.05, interval above zero) than: {', '.join(better) or 'no model'}; significantly lower than: {', '.join(worse) or 'no model'}; not distinguishable from the remaining {len(cmp) - len(better) - len(worse)} models.")
         for key, lead in r["comparisons_hrtgnn_minus_other"]["lead_time_hours"].items():
             sup = [m for m, c in lead.items() if c["earlier_detection_claim_supported"]]
             later = [m for m, c in lead.items() if c["ci95"][1] < 0]
-            obs.append(f"[{task}, {name}] lead time at {key}: the pre-specified earlier-detection criterion (95% interval of the paired difference above zero) is met against: {', '.join(sup) or 'no model'}; HR-TGNN alarms later (interval below zero) than: {', '.join(later) or 'no model'}.")
+            obs.append(f"[{task}, {name}] lead time at {key}: the pre-specified earlier-detection criterion (95% interval of the paired difference above zero) is met against: {', '.join(sup) or 'no model'}; VarGT alarms later (interval below zero) than: {', '.join(later) or 'no model'}.")
         for ctl, what in (("hrtgnn_no_lresp", "L_resp"), ("hrtgnn_no_fast", "the fast path"), ("hrtgnn_no_fast_no_lresp", "both mechanisms")):
             if ctl in M:
                 c = r["comparisons_hrtgnn_minus_other"]["lead_time_hours"]["sensitivity=0.8"][ctl]

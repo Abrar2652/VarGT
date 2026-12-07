@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Every paper figure for one task, built with the scientific-figure-making skill (figures4papers) API in
-src/hrtgnn/figstyle.py: grouped bars with black edges and hatches, hidden categorical x ticks, tightened y limits,
+src/vargt/figstyle.py: grouped bars with black edges and hatches, hidden categorical x ticks, tightened y limits,
 trends with shaded intervals and at most a handful of curves per panel, heatmaps, and legends in dedicated panels.
 Reads only the aggregate files written by evaluate.py, evaluate_ablations.py and stress_test.py. One figure per split.
 Usage: make_figures.py TASK [--splits test,external:B] [--out results/figures]"""
@@ -13,9 +13,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 
-from hrtgnn import figstyle as fs
-from hrtgnn.paths import REPO
-from hrtgnn.train.data import TASKS
+from vargt import figstyle as fs
+from vargt.paths import REPO
+from vargt.train.data import TASKS
 
 ap = argparse.ArgumentParser()
 ap.add_argument("task"); ap.add_argument("--splits", default=""); ap.add_argument("--out", default="results/figures")
@@ -130,7 +130,7 @@ for split, r in R.items():
         if m == HEAD:
             axis.plot(h, e["matched_non_event_mean"], color=P["gray_dark"], ls=(0, (1, 1)), lw=2.2)
 
-    extra = ([plt.Line2D([], [], color=P["gray_dark"], ls=(0, (1, 1)), lw=2.2)], ["HR-TGNN, time-matched stays\nwithout sepsis"])
+    extra = ([plt.Line2D([], [], color=P["gray_dark"], ls=(0, (1, 1)), lw=2.2)], ["VarGT, time-matched stays\nwithout sepsis"])
     family_grid(probs, draw_aligned, "Hours relative to sepsis onset", "Mean predicted risk (Platt-scaled)", f"event_aligned_{tag}", extra)
 
     def draw_k(axis, m):

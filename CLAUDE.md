@@ -3,9 +3,9 @@
 
 ### 0.1 Scientific integrity
 1. Never fabricate, estimate, or hand-edit a result. Every reported number is produced by a script, written to `results/registry.jsonl` with git commit, config hash, seed, dataset version, and timestamp, and every table and figure is generated from that registry by a script.
-2. Report what the experiments show, including when HR-TGNN loses to a baseline or the lead-time gain is zero. Do not drop unfavourable runs, seeds, baselines, or datasets. If a run is excluded (crash, bug), log why in `docs/decisions.md`.
+2. Report what the experiments show, including when VarGT loses to a baseline or the lead-time gain is zero. Do not drop unfavourable runs, seeds, baselines, or datasets. If a run is excluded (crash, bug), log why in `docs/decisions.md`.
 3. The test set and all external datasets are used once, for final evaluation. All model selection, thresholds, early stopping, and calibration fitting use training and validation data only.
-4. Baselines get the same tuning budget, the same inputs, the same splits, and the same preprocessing as HR-TGNN.
+4. Baselines get the same tuning budget, the same inputs, the same splits, and the same preprocessing as VarGT.
 5. Commit `docs/analysis_plan.md` (primary metrics, operating points, tests, from this file) to git **before** any test-set evaluation. Deviations afterwards are logged as deviations.
 6. If a sanity gate fails (section 3.3), stop and debug. Do not continue to later phases on a broken pipeline.
 
@@ -28,7 +28,7 @@ PhysioNet's credentialed data use agreement prohibits sharing the data with thir
 ```
 PLAN.md  STATE.md  CLAUDE.md (copy of section 0)  environment.lock
 configs/            one YAML per experiment
-src/hrtgnn/         data/ models/ train/ eval/ responsiveness/ stats/
+src/vargt/          data/ models/ train/ eval/ responsiveness/ stats/
 scripts/  slurm/    entry points and job templates
 tests/              unit tests + synthetic fixtures
 runs/               job outputs (gitignored)

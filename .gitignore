@@ -22,3 +22,6 @@ __pycache__/
 !results/tables/*.csv
 # old manuscript archive: kept on disk for reference, not a source of any number
 *.zip
+# previous manuscript (superseded, kept on disk only) and paper-pipeline scratch
+paper/old_manuscript/
+paper/workspace/cache/

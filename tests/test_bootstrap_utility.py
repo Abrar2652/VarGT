@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-from hrtgnn.eval import utility
-from hrtgnn.stats import bootstrap as bs
+from vargt.eval import utility
+from vargt.stats import bootstrap as bs
 
 
 def data(n_pat=60, seed=0, ties=True):
