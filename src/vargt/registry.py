@@ -28,11 +28,15 @@ def config_hash(config: dict[str, Any]) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
+APPEND_ONLY = ("results/registry.jsonl", "results/test_access_log.jsonl")
+
+
 def git_state(repo: Path = REPO) -> tuple[str, bool]:
     def run(*a: str) -> str:
         return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True, check=True).stdout.strip()
 
-    return run("rev-parse", "HEAD"), bool(run("status", "--porcelain", "--untracked-files=no"))
+    # The append-only logs are tracked for release; appending to them is not a code change, so they do not make the tree dirty.
+    return run("rev-parse", "HEAD"), bool(run("status", "--porcelain", "--untracked-files=no", "--", ".", *(f":!{p}" for p in APPEND_ONLY)))
 
 
 def append(record: dict[str, Any], config: dict[str, Any], path: Path = DEFAULT_PATH,

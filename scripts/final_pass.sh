@@ -6,7 +6,7 @@
 # Usage: final_pass.sh TASK EXTERNAL [primary]     e.g. final_pass.sh S_AtoB B primary
 set -euo pipefail
 T=$1; X=$2; PRIMARY=${3:-}; PY=.venv/bin/python
-[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "tracked files modified: commit first"; exit 1; }
+[ -z "$(git status --porcelain --untracked-files=no -- . ':!results/registry.jsonl' ':!results/test_access_log.jsonl')" ] || { echo "tracked files modified: commit first"; exit 1; }
 # The GPUs are shared (ablation sweep, other users), so a step that fails is retried after a pause; a step that still
 # fails after 20 attempts stops the pass. Retrying is safe because every script writes its output only on success.
 # For steps that append to the registry after writing their output file, retry_until FILE stops retrying once FILE exists,
