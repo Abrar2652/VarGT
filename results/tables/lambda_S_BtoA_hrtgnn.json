@@ -1,0 +1,51 @@
+{
+ "task": "S_BtoA",
+ "base": "hrtgnn",
+ "rule": "largest lambda with AUPRC drop <= 0.005 and ECE rise <= 0.01 vs lambda 0",
+ "runs": [
+  {
+   "lam": 0.0,
+   "val_auprc": 0.14950339819413713,
+   "val_auroc": 0.8225305957799544,
+   "val_ece": 0.10344680717563809,
+   "epochs": 32
+  },
+  {
+   "lam": 0.01,
+   "val_auprc": 0.1462337845654419,
+   "val_auroc": 0.8262089649785885,
+   "val_ece": 0.08984570655686605,
+   "epochs": 34
+  },
+  {
+   "lam": 0.03,
+   "val_auprc": 0.15101455737307024,
+   "val_auroc": 0.8145691058662285,
+   "val_ece": 0.1405205171041385,
+   "epochs": 26
+  },
+  {
+   "lam": 0.1,
+   "val_auprc": 0.13299558679908896,
+   "val_auroc": 0.8105213189812279,
+   "val_ece": 0.11624380334330486,
+   "epochs": 28
+  },
+  {
+   "lam": 0.3,
+   "val_auprc": 0.1478623653286441,
+   "val_auroc": 0.8214974093791427,
+   "val_ece": 0.16615449336515165,
+   "epochs": 44
+  },
+  {
+   "lam": 1.0,
+   "val_auprc": 0.08712255353741663,
+   "val_auroc": 0.7729324870498882,
+   "val_ece": 0.14824739568902434,
+   "epochs": 21
+  }
+ ],
+ "chosen_lambda": 0.01,
+ "none_within_tolerance": false
+}

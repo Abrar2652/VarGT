@@ -1,0 +1,10 @@
+{"exp": "final_S_AtoB_lstm_lresp", "seed": 0, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "lstm_lresp", "0"], "mib": 1500}
+{"exp": "final_S_AtoB_lstm_lresp", "seed": 1, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "lstm_lresp", "1"], "mib": 1500}
+{"exp": "final_S_AtoB_lstm_lresp", "seed": 2, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "lstm_lresp", "2"], "mib": 1500}
+{"exp": "final_S_AtoB_lstm_lresp", "seed": 3, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "lstm_lresp", "3"], "mib": 1500}
+{"exp": "final_S_AtoB_lstm_lresp", "seed": 4, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "lstm_lresp", "4"], "mib": 1500}
+{"exp": "final_S_AtoB_transformer_lresp", "seed": 0, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "transformer_lresp", "0"], "mib": 1800}
+{"exp": "final_S_AtoB_transformer_lresp", "seed": 1, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "transformer_lresp", "1"], "mib": 1800}
+{"exp": "final_S_AtoB_transformer_lresp", "seed": 2, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "transformer_lresp", "2"], "mib": 1800}
+{"exp": "final_S_AtoB_transformer_lresp", "seed": 3, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "transformer_lresp", "3"], "mib": 1800}
+{"exp": "final_S_AtoB_transformer_lresp", "seed": 4, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "transformer_lresp", "4"], "mib": 1800}

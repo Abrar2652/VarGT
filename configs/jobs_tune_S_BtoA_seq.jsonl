@@ -1,0 +1,8 @@
+{"exp": "tune_S_BtoA_hrtgnn", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "hrtgnn"], "mib": 5200}
+{"exp": "tune_S_BtoA_mtgnn", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "mtgnn"], "mib": 3600}
+{"exp": "tune_S_BtoA_lstm", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "lstm"], "mib": 1500}
+{"exp": "tune_S_BtoA_grud", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "grud"], "mib": 1300}
+{"exp": "tune_S_BtoA_tcn", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "tcn"], "mib": 1500}
+{"exp": "tune_S_BtoA_transformer", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "transformer"], "mib": 1800}
+{"exp": "tune_S_BtoA_stgcn", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "stgcn"], "mib": 2200}
+{"exp": "tune_S_BtoA_raindrop", "seed": 0, "cmd": [".venv/bin/python", "scripts/tune.py", "S_BtoA", "raindrop"], "mib": 2200}

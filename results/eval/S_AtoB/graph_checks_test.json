@@ -1,0 +1,509 @@
+{
+ "task": "S_AtoB",
+ "split": "test",
+ "model": "hrtgnn",
+ "fractions": [
+  0.1,
+  0.25,
+  0.5
+ ],
+ "n_random": 10,
+ "seeds": {
+  "0": {
+   "base_auprc": 0.09429622246898538,
+   "n_selected_edges": 136,
+   "knockout": {
+    "0.10": {
+     "m": 14,
+     "top": {
+      "auprc_change": -0.0003042485264562883,
+      "mean_abs_risk_change": 0.0007904357044026256
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0003543289814842865,
+      "q05": 0.0001996905019041151,
+      "q95": 0.0004690126675995998
+     },
+     "random_auprc_change": {
+      "mean": -0.00023389775676659896,
+      "q05": -0.0007041926114310024,
+      "q95": 0.0001378881108575889
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.4
+    },
+    "0.25": {
+     "m": 34,
+     "top": {
+      "auprc_change": -0.0007196214527082356,
+      "mean_abs_risk_change": 0.00104217987973243
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0005591991473920643,
+      "q05": 0.00036172028485452755,
+      "q95": 0.00085037694661878
+     },
+     "random_auprc_change": {
+      "mean": -0.00047785301143769414,
+      "q05": -0.0012249748644522426,
+      "q95": -3.652143979914631e-06
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.2
+    },
+    "0.50": {
+     "m": 68,
+     "top": {
+      "auprc_change": -0.002466705166572339,
+      "mean_abs_risk_change": 0.0022711155470460653
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0011006899876520038,
+      "q05": 0.0007677927875192836,
+      "q95": 0.0015229635697323828
+     },
+     "random_auprc_change": {
+      "mean": -0.000786751544667573,
+      "q05": -0.001541097305755528,
+      "q95": -0.00012711074863195715
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.0
+    }
+   }
+  },
+  "1": {
+   "base_auprc": 0.09283245235113884,
+   "n_selected_edges": 136,
+   "knockout": {
+    "0.10": {
+     "m": 14,
+     "top": {
+      "auprc_change": -0.00036162922956872734,
+      "mean_abs_risk_change": 0.00022663321578875184
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.00021989027154631913,
+      "q05": 0.00016467345776618458,
+      "q95": 0.00032193895458476607
+     },
+     "random_auprc_change": {
+      "mean": -6.819053735761943e-05,
+      "q05": -0.00034295729351517393,
+      "q95": 0.0001503580221403039
+     },
+     "share_random_with_larger_risk_change": 0.3,
+     "share_random_with_larger_auprc_drop": 0.0
+    },
+    "0.25": {
+     "m": 34,
+     "top": {
+      "auprc_change": -0.0010992953684653278,
+      "mean_abs_risk_change": 0.000584286404773593
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0004724712955066934,
+      "q05": 0.00037507750530494375,
+      "q95": 0.0006422106234822421
+     },
+     "random_auprc_change": {
+      "mean": -0.0006553825966871346,
+      "q05": -0.001314337834049399,
+      "q95": 6.443174374764268e-06
+     },
+     "share_random_with_larger_risk_change": 0.2,
+     "share_random_with_larger_auprc_drop": 0.4
+    },
+    "0.50": {
+     "m": 68,
+     "top": {
+      "auprc_change": -0.000820415964044155,
+      "mean_abs_risk_change": 0.0007169701857492328
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0008057842846028507,
+      "q05": 0.0005273832473903894,
+      "q95": 0.0010295526182744652
+     },
+     "random_auprc_change": {
+      "mean": -0.0017566122367288564,
+      "q05": -0.0032205662272335686,
+      "q95": -4.701270623544461e-05
+     },
+     "share_random_with_larger_risk_change": 0.7,
+     "share_random_with_larger_auprc_drop": 0.8
+    }
+   }
+  },
+  "2": {
+   "base_auprc": 0.08836137453390928,
+   "n_selected_edges": 136,
+   "knockout": {
+    "0.10": {
+     "m": 14,
+     "top": {
+      "auprc_change": -0.0006399319540638243,
+      "mean_abs_risk_change": 0.0008933850331231952
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0002443647892505396,
+      "q05": 0.00011668140687106642,
+      "q95": 0.0003621860465500504
+     },
+     "random_auprc_change": {
+      "mean": -5.6788678264479973e-05,
+      "q05": -0.00044393002239780864,
+      "q95": 0.00036810333918303013
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.0
+    },
+    "0.25": {
+     "m": 34,
+     "top": {
+      "auprc_change": -0.0005461209754041157,
+      "mean_abs_risk_change": 0.0014293343992903829
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0005080811679363251,
+      "q05": 0.00037777985126012935,
+      "q95": 0.0006492713320767506
+     },
+     "random_auprc_change": {
+      "mean": -0.0006645523506676257,
+      "q05": -0.0012595223816614111,
+      "q95": -7.528299883870927e-05
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.6
+    },
+    "0.50": {
+     "m": 68,
+     "top": {
+      "auprc_change": -0.0014234006360547141,
+      "mean_abs_risk_change": 0.0017240300076082349
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0009012819849886,
+      "q05": 0.0007222020183689892,
+      "q95": 0.0010926778195425868
+     },
+     "random_auprc_change": {
+      "mean": -0.00126211229747258,
+      "q05": -0.002230024158882729,
+      "q95": -0.000540649853392495
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.3
+    }
+   }
+  },
+  "3": {
+   "base_auprc": 0.09323239374577713,
+   "n_selected_edges": 136,
+   "knockout": {
+    "0.10": {
+     "m": 14,
+     "top": {
+      "auprc_change": -0.0006450893538894886,
+      "mean_abs_risk_change": 0.0008889712044037879
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.00022964027884881945,
+      "q05": 0.00014088681928114966,
+      "q95": 0.00030207490053726357
+     },
+     "random_auprc_change": {
+      "mean": -7.275058724966477e-05,
+      "q05": -0.0002910417468145257,
+      "q95": 0.00013601106879797462
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.0
+    },
+    "0.25": {
+     "m": 34,
+     "top": {
+      "auprc_change": -0.0011062904977908877,
+      "mean_abs_risk_change": 0.0010181395336985588
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0005035255395341665,
+      "q05": 0.000390250091732014,
+      "q95": 0.0006608168594539165
+     },
+     "random_auprc_change": {
+      "mean": -0.00046645352118203224,
+      "q05": -0.0013306756215107122,
+      "q95": 9.885355487303899e-05
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.2
+    },
+    "0.50": {
+     "m": 68,
+     "top": {
+      "auprc_change": -0.0030137410483250526,
+      "mean_abs_risk_change": 0.0014672275865450501
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0008016119769308716,
+      "q05": 0.000638043400249444,
+      "q95": 0.0009083458426175639
+     },
+     "random_auprc_change": {
+      "mean": -0.0006835624534587567,
+      "q05": -0.0015023010273870472,
+      "q95": -2.5761516422982244e-05
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.0
+    }
+   }
+  },
+  "4": {
+   "base_auprc": 0.09078904274456687,
+   "n_selected_edges": 136,
+   "knockout": {
+    "0.10": {
+     "m": 14,
+     "top": {
+      "auprc_change": -0.0005481171176847932,
+      "mean_abs_risk_change": 0.0007934505701996386
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.00032414329616585745,
+      "q05": 0.00020837835836573504,
+      "q95": 0.0004758702430990524
+     },
+     "random_auprc_change": {
+      "mean": -9.732751932516048e-06,
+      "q05": -0.00031807600872709867,
+      "q95": 0.00025484323615928206
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.0
+    },
+    "0.25": {
+     "m": 34,
+     "top": {
+      "auprc_change": -0.0005515611540538867,
+      "mean_abs_risk_change": 0.0010501784272491932
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0006053348595742136,
+      "q05": 0.0004004327900474891,
+      "q95": 0.0008084319299086928
+     },
+     "random_auprc_change": {
+      "mean": -9.746837370223221e-05,
+      "q05": -0.0006434900842863251,
+      "q95": 0.00035347858662585483
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.1
+    },
+    "0.50": {
+     "m": 68,
+     "top": {
+      "auprc_change": -0.0012348271350378637,
+      "mean_abs_risk_change": 0.0013044256484135985
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0010198207222856582,
+      "q05": 0.0008147667336743325,
+      "q95": 0.0012404974026139824
+     },
+     "random_auprc_change": {
+      "mean": -0.0004820863899482358,
+      "q05": -0.0011692027907062891,
+      "q95": 0.0001250100392350256
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.1
+    }
+   }
+  }
+ },
+ "stability": {
+  "spearman_offdiag": {
+   "mean": 0.0003768794449063211,
+   "min": -0.058259366649117635,
+   "max": 0.07299021503676846
+  },
+  "jaccard_selected": {
+   "mean": 0.07295517808779509,
+   "min": 0.046153846153846156,
+   "max": 0.12396694214876033,
+   "chance": 0.06451612903225806
+  },
+  "edges_selected_in_all_seeds": 0,
+  "edges_selected_in_at_least_one_seed": 518,
+  "edges_per_seed": 136,
+  "top_edges_by_mean_weight": [
+   {
+    "source": "EtCO2",
+    "target": "pH",
+    "mean_weight": 0.9999970197677612,
+    "sd_weight": 5.889047315577045e-06,
+    "selected_in_seeds": 4
+   },
+   {
+    "source": "Bilirubin_direct",
+    "target": "BUN",
+    "mean_weight": 0.8094507455825806,
+    "sd_weight": 0.3810788691043854,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "BaseExcess",
+    "target": "Hct",
+    "mean_weight": 0.8051037788391113,
+    "sd_weight": 0.38979217410087585,
+    "selected_in_seeds": 3
+   },
+   {
+    "source": "SaO2",
+    "target": "Resp",
+    "mean_weight": 0.8046327829360962,
+    "sd_weight": 0.3907320201396942,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "Hgb",
+    "target": "Hct",
+    "mean_weight": 0.800000011920929,
+    "sd_weight": 0.4000000059604645,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "SaO2",
+    "target": "Magnesium",
+    "mean_weight": 0.7999998927116394,
+    "sd_weight": 0.3999999463558197,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "Magnesium",
+    "target": "Platelets",
+    "mean_weight": 0.7999998331069946,
+    "sd_weight": 0.3999999165534973,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "Platelets",
+    "target": "HCO3",
+    "mean_weight": 0.799999475479126,
+    "sd_weight": 0.3999997675418854,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "TroponinI",
+    "target": "Phosphate",
+    "mean_weight": 0.7999990582466125,
+    "sd_weight": 0.39999955892562866,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Resp",
+    "target": "Glucose",
+    "mean_weight": 0.7999990582466125,
+    "sd_weight": 0.3999995291233063,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "O2Sat",
+    "target": "Phosphate",
+    "mean_weight": 0.7999989986419678,
+    "sd_weight": 0.3999994993209839,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "SaO2",
+    "target": "Platelets",
+    "mean_weight": 0.799998939037323,
+    "sd_weight": 0.3999994695186615,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "O2Sat",
+    "target": "Magnesium",
+    "mean_weight": 0.7999952435493469,
+    "sd_weight": 0.39999762177467346,
+    "selected_in_seeds": 3
+   },
+   {
+    "source": "Potassium",
+    "target": "Fibrinogen",
+    "mean_weight": 0.7999746203422546,
+    "sd_weight": 0.3999873399734497,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Alkalinephos",
+    "target": "Creatinine",
+    "mean_weight": 0.7999129295349121,
+    "sd_weight": 0.39995649456977844,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "BaseExcess",
+    "target": "O2Sat",
+    "mean_weight": 0.7998554110527039,
+    "sd_weight": 0.3999277353286743,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "EtCO2",
+    "target": "Hgb",
+    "mean_weight": 0.7998361587524414,
+    "sd_weight": 0.39991822838783264,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "Chloride",
+    "target": "EtCO2",
+    "mean_weight": 0.7997927069664001,
+    "sd_weight": 0.3998965322971344,
+    "selected_in_seeds": 3
+   },
+   {
+    "source": "Calcium",
+    "target": "BUN",
+    "mean_weight": 0.7994979619979858,
+    "sd_weight": 0.3997499644756317,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Creatinine",
+    "target": "Phosphate",
+    "mean_weight": 0.6677689552307129,
+    "sd_weight": 0.42077046632766724,
+    "selected_in_seeds": 2
+   }
+  ]
+ },
+ "knockout_summary": {
+  "0.10": {
+   "top_mean_abs_risk_change": 0.0007185751455835998,
+   "random_mean_abs_risk_change": 0.00027447352345916443,
+   "top_auprc_change": -0.0004998032363326243,
+   "random_auprc_change": -8.827206231417584e-05,
+   "seeds_where_top_exceeds_all_random": 4
+  },
+  "0.25": {
+   "top_mean_abs_risk_change": 0.0010248237289488316,
+   "random_mean_abs_risk_change": 0.0005297224019886925,
+   "top_auprc_change": -0.0008045778896844907,
+   "random_auprc_change": -0.00047234197073534376,
+   "seeds_where_top_exceeds_all_random": 4
+  },
+  "0.50": {
+   "top_mean_abs_risk_change": 0.0014967537950724362,
+   "random_mean_abs_risk_change": 0.0009258377912919969,
+   "top_auprc_change": -0.0017918179900068248,
+   "random_auprc_change": -0.0009942249844552002,
+   "seeds_where_top_exceeds_all_random": 4
+  }
+ }
+}

@@ -1,0 +1,2354 @@
+{
+ "task": "S_AtoB",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "rows": {
+  "full": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7549013068816993,
+     "sd": 0.005290595976109097,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.1115663873878698,
+     "sd": 0.002215216334113974,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7579019957685276,
+     "sd": 0.019139328286062633,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44090305870294566,
+     "sd": 0.006387626574336557,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.0,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.303001784845043,
+     "sd": 0.06697668748314572,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.927738927738928,
+     "sd": 0.0979229082111651,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7634647928843673,
+     "sd": 0.009075164403862366,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09183001645134449,
+     "sd": 0.003091805832036773,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7743276834796632,
+     "sd": 0.014386629489424319,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46393168139641744,
+     "sd": 0.0015010164040975694,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7960893854748603,
+     "sd": 0.0073903667906832175,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.342666825712725,
+     "sd": 0.07539228191230624,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.284916201117319,
+     "sd": 0.012800490768033185,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_identity": {
+   "same_run_as": null,
+   "change": {
+    "graph": "identity"
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 326275,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7568487622580498,
+     "sd": 0.0039071849231828455,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11458972514103194,
+     "sd": 0.00013892620837326834,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7663995088160913,
+     "sd": 0.002253927529666972,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.45297144006789125,
+     "sd": 0.0022122677880818896,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.0,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3754989453188384,
+     "sd": 0.039930977762592496,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.030303030303031,
+     "sd": 0.10491452811625011,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7660237885439779,
+     "sd": 0.003338843294807545,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09191931276687648,
+     "sd": 0.0019083888598244413,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7810773331566029,
+     "sd": 0.0045014944733966205,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.47396684440395925,
+     "sd": 0.013432017580068074,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.819366852886406,
+     "sd": 0.011288971743931203,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4127810249681385,
+     "sd": 0.04174283585502197,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.512104283054004,
+     "sd": 0.11930786388472585,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_full": {
+   "same_run_as": null,
+   "change": {
+    "graph": "full"
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 326275,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7414829450175251,
+     "sd": 0.006905023797857279,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10977293411067494,
+     "sd": 0.0034419323155458984,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7388794218925664,
+     "sd": 0.020057237890756235,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.41867411545425787,
+     "sd": 0.004809388380430763,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8076923076923076,
+     "sd": 0.006056121704786239,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4056141489534317,
+     "sd": 0.09571019794759107,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.91958041958042,
+     "sd": 0.06066206843670427,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.747991551500073,
+     "sd": 0.006219656276154901,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.0908373830767167,
+     "sd": 0.001853724229886312,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7537075752623469,
+     "sd": 0.012217331813465048,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44520883021032304,
+     "sd": 0.006978256897780328,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7988826815642458,
+     "sd": 0.01744412848714635,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4432174180546573,
+     "sd": 0.09570786283210035,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.401303538175047,
+     "sd": 0.2094102861271957,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_prior_only": {
+   "same_run_as": null,
+   "change": {
+    "graph": "prior"
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 326275,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7441672522076228,
+     "sd": 0.0013301320692964995,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11157619814372412,
+     "sd": 0.0011695689638523566,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7355141207517345,
+     "sd": 0.0019684044820240157,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4376487536318701,
+     "sd": 0.006358998300306706,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.003496503496503489,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4920655524906703,
+     "sd": 0.05011551369336854,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.011655011655011,
+     "sd": 0.1640874979839629,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.754880735021998,
+     "sd": 0.0019091638142278962,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09173433361693262,
+     "sd": 0.0018051313977482935,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7569121965644993,
+     "sd": 0.003705142131837318,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46255631881137765,
+     "sd": 0.014021963469301376,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8165735567970205,
+     "sd": 0.012901681993064249,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.542462158547993,
+     "sd": 0.049874178415680155,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.572625698324022,
+     "sd": 0.10778648816522207,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_learned_with_prior": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7549013068816993,
+     "sd": 0.005290595976109097,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.1115663873878698,
+     "sd": 0.002215216334113974,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7579019957685276,
+     "sd": 0.019139328286062633,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44090305870294566,
+     "sd": 0.006387626574336557,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.0,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.303001784845043,
+     "sd": 0.06697668748314572,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.927738927738928,
+     "sd": 0.0979229082111651,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7634647928843673,
+     "sd": 0.009075164403862366,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09183001645134449,
+     "sd": 0.003091805832036773,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7743276834796632,
+     "sd": 0.014386629489424319,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46393168139641744,
+     "sd": 0.0015010164040975694,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7960893854748603,
+     "sd": 0.0073903667906832175,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.342666825712725,
+     "sd": 0.07539228191230624,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.284916201117319,
+     "sd": 0.012800490768033185,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_learned_only": {
+   "same_run_as": null,
+   "change": {
+    "prior_reg": 0.0
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7454215107751044,
+     "sd": 0.013861463226933051,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10946979655524984,
+     "sd": 0.00353093666177813,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7373366157491538,
+     "sd": 0.03536920284125406,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42418524241549155,
+     "sd": 0.010355922442772952,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.003496503496503489,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.450332630212559,
+     "sd": 0.23579492597976515,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.053613053613053,
+     "sd": 0.053409973134683514,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7565861982860579,
+     "sd": 0.014633039915954452,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09271542706810883,
+     "sd": 0.0012342134158551208,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7560114734254039,
+     "sd": 0.028053723059673522,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4535267693717096,
+     "sd": 0.0095303503890831,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8016759776536313,
+     "sd": 0.010071372277832355,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4853060276363452,
+     "sd": 0.25023475736197115,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.324022346368714,
+     "sd": 0.11085550186024819,
+     "n_seeds": 3
+    }
+   }
+  },
+  "static_attention": {
+   "same_run_as": null,
+   "change": {
+    "static_attention": true
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7559407487200996,
+     "sd": 0.0018590494587275188,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11153786649340068,
+     "sd": 0.004247603047719667,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7628159953741349,
+     "sd": 0.012351576707487717,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4419530540082661,
+     "sd": 0.008428198479777063,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8076923076923078,
+     "sd": 0.003496503496503489,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3103358753853644,
+     "sd": 0.044614741478239295,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.055944055944056,
+     "sd": 0.16284099331741317,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7655610622215047,
+     "sd": 0.005913762310292512,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09185644585807573,
+     "sd": 0.00289318311826137,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7784070455226679,
+     "sd": 0.00570738441923302,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46374791904232904,
+     "sd": 0.006163488545611097,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.809124767225326,
+     "sd": 0.009809733475654349,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3483924838181098,
+     "sd": 0.04261711967285522,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.492551210428306,
+     "sd": 0.05014984361078293,
+     "n_seeds": 3
+    }
+   }
+  },
+  "no_temporal_encoder": {
+   "same_run_as": null,
+   "change": {
+    "temporal": "none"
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 228835,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7532177850822878,
+     "sd": 0.015513498744893637,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09319729941531747,
+     "sd": 0.010976002444716328,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7491352036346982,
+     "sd": 0.016912204275073457,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42363807376684787,
+     "sd": 0.04698389642809774,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8076923076923078,
+     "sd": 0.006993006993006978,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3828330358591596,
+     "sd": 0.09791182744265498,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.1573426573426575,
+     "sd": 0.042392851933503714,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7694383210650534,
+     "sd": 0.010587003508462114,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09401823912326708,
+     "sd": 0.0029611820688724413,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7720324461160205,
+     "sd": 0.015643129061267764,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4666055293084008,
+     "sd": 0.04100527084022532,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8109869646182495,
+     "sd": 0.0016127102491330471,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4164474551584287,
+     "sd": 0.09367749975203787,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.540037243947858,
+     "sd": 0.03771811750564066,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_before_time": {
+   "same_run_as": null,
+   "change": {
+    "order": "graph_first"
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7344056077998425,
+     "sd": 0.016150850952898674,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10837887312752725,
+     "sd": 0.002386112172709426,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7211647469483667,
+     "sd": 0.037916354529071966,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42540515213054125,
+     "sd": 0.005867541555756039,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8076923076923076,
+     "sd": 0.006056121704786303,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5075125750446212,
+     "sd": 0.18203017505182129,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.94988344988345,
+     "sd": 0.04022245670568136,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7516484601216761,
+     "sd": 0.01723361244065254,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09061697383261758,
+     "sd": 0.0009779498580087976,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7487356488043325,
+     "sd": 0.0331101382208221,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46505230656708013,
+     "sd": 0.008539103603370535,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.809124767225326,
+     "sd": 0.010575248316201593,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5360333494472103,
+     "sd": 0.1969488348997779,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.57635009310987,
+     "sd": 0.15251840021931654,
+     "n_seeds": 3
+    }
+   }
+  },
+  "nodes_as_timestamps": {
+   "same_run_as": null,
+   "change": {
+    "model": "tsgraph"
+   },
+   "retuned_reduced_budget": true,
+   "n_params": 72641,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7799744287759337,
+     "sd": 0.006483534658898748,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10287767875486427,
+     "sd": 0.009206133404526896,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7852021026945192,
+     "sd": 0.0038831701995586942,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4074981057699467,
+     "sd": 0.039903621550277456,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8018648018648019,
+     "sd": 0.002018707234928725,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.19123803342528,
+     "sd": 0.08966068910529577,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.1783216783216774,
+     "sd": 0.09459964516411638,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7941503857510499,
+     "sd": 0.009237332244825314,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.08944620830378097,
+     "sd": 0.005535845200650751,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.801611837530432,
+     "sd": 0.004459576602940744,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.41419989288733833,
+     "sd": 0.02727975552328331,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8165735567970205,
+     "sd": 0.013200602307968172,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.2312173929421217,
+     "sd": 0.074277582394365,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.5363128491620115,
+     "sd": 0.10886690094918998,
+     "n_seeds": 3
+    }
+   }
+  },
+  "no_fast_path": {
+   "same_run_as": "hrtgnn_no_fast",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 223586,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7377182693905144,
+     "sd": 0.021029876528684245,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10588637861811405,
+     "sd": 0.006127879296161198,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7421127350348785,
+     "sd": 0.030436144391108668,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42156439173738774,
+     "sd": 0.03326594481893557,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8053613053613052,
+     "sd": 0.0020187072349287893,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5582021742657794,
+     "sd": 0.309179546883285,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.057109557109558,
+     "sd": 0.19650017832269628,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7510229920578082,
+     "sd": 0.01842898644869271,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09023012627270664,
+     "sd": 0.008426973355317358,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.762302728327542,
+     "sd": 0.03203368879759596,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44698833988854075,
+     "sd": 0.04789761004244462,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8258845437616387,
+     "sd": 0.008063551245665171,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.599568064388541,
+     "sd": 0.309794504400227,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.47951582867784,
+     "sd": 0.1807315096275301,
+     "n_seeds": 3
+    }
+   }
+  },
+  "no_lresp": {
+   "same_run_as": "hrtgnn_no_lresp",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7628721096578873,
+     "sd": 0.0038054630591606146,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11405104503871148,
+     "sd": 0.004914676490215943,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7670836073262767,
+     "sd": 0.007834904921616103,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4547966099991281,
+     "sd": 0.016870361880742743,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8030303030303031,
+     "sd": 0.0040374144698575145,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.256595813727081,
+     "sd": 0.024034180087639502,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.973193473193473,
+     "sd": 0.12753054140601655,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7763366451003245,
+     "sd": 0.006232092398338556,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09511974873066432,
+     "sd": 0.0008258600436330838,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7940518382735036,
+     "sd": 0.013969274305014587,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.48816013571115874,
+     "sd": 0.01632115395546507,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8109869646182496,
+     "sd": 0.01588335391921038,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.2805384127621904,
+     "sd": 0.03653503688027708,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.504655493482308,
+     "sd": 0.10571558632429534,
+     "n_seeds": 3
+    }
+   }
+  },
+  "no_fast_path_no_lresp": {
+   "same_run_as": "hrtgnn_no_fast_no_lresp",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 223586,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7452991328963602,
+     "sd": 0.030233287083905838,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10993746522171666,
+     "sd": 0.009091330150504394,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7550583614789884,
+     "sd": 0.048194086950653275,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42744310026156773,
+     "sd": 0.037986390675506285,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8030303030303031,
+     "sd": 0.002018707234928725,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5192601006003572,
+     "sd": 0.44409287658806007,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.124708624708624,
+     "sd": 0.24961051702103434,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7570041026182156,
+     "sd": 0.027028912469540853,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.08776161086709981,
+     "sd": 0.006475050908051862,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7698500501824291,
+     "sd": 0.04636886052877788,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4416554134663205,
+     "sd": 0.04760113486819836,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8147113594040968,
+     "sd": 0.013200602307968191,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5514022212037692,
+     "sd": 0.44115441581857445,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.470204841713222,
+     "sd": 0.3439763901462402,
+     "n_seeds": 3
+    }
+   }
+  },
+  "layers_1": {
+   "same_run_as": null,
+   "change": {
+    "layers": 1
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 294371,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7574314928147862,
+     "sd": 0.0017083598839024929,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11210745339132376,
+     "sd": 0.0029229081333674188,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7649279997611645,
+     "sd": 0.00870907570697887,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44492293173033365,
+     "sd": 0.001126418875973248,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8076923076923078,
+     "sd": 0.006993006993006978,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.2626967386013306,
+     "sd": 0.023094324197721,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.890442890442891,
+     "sd": 0.12214429972043316,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7644064948142294,
+     "sd": 0.004115306080571931,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09146597435577036,
+     "sd": 0.0003857598776285667,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7773002204612767,
+     "sd": 0.0068241017919466315,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46883040588289715,
+     "sd": 0.0074653583313930814,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7998137802607076,
+     "sd": 0.02595411520440662,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.2988705637136417,
+     "sd": 0.021185992333455382,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.243016759776537,
+     "sd": 0.11705210525003897,
+     "n_seeds": 3
+    }
+   }
+  },
+  "layers_2": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7549013068816993,
+     "sd": 0.005290595976109097,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.1115663873878698,
+     "sd": 0.002215216334113974,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7579019957685276,
+     "sd": 0.019139328286062633,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44090305870294566,
+     "sd": 0.006387626574336557,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.0,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.303001784845043,
+     "sd": 0.06697668748314572,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.927738927738928,
+     "sd": 0.0979229082111651,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7634647928843673,
+     "sd": 0.009075164403862366,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09183001645134449,
+     "sd": 0.003091805832036773,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7743276834796632,
+     "sd": 0.014386629489424319,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46393168139641744,
+     "sd": 0.0015010164040975694,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7960893854748603,
+     "sd": 0.0073903667906832175,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.342666825712725,
+     "sd": 0.07539228191230624,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.284916201117319,
+     "sd": 0.012800490768033185,
+     "n_seeds": 3
+    }
+   }
+  },
+  "layers_3": {
+   "same_run_as": null,
+   "change": {
+    "layers": 3
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 361443,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7466747527295211,
+     "sd": 0.0028709082707329054,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11198484424276585,
+     "sd": 0.00152653535963707,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.744661360434869,
+     "sd": 0.007883516621931052,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42958839543792066,
+     "sd": 0.01220286587251167,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8030303030303031,
+     "sd": 0.002018707234928725,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3644653577803016,
+     "sd": 0.02567249622511022,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.8834498834498845,
+     "sd": 0.08401315287151545,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7528646781062996,
+     "sd": 0.003138923340545381,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09156280444621046,
+     "sd": 0.0016488452259443326,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7595739489178519,
+     "sd": 0.010551469847926768,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.45250960483140146,
+     "sd": 0.01694927286215675,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.797951582867784,
+     "sd": 0.020589706133608915,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.407708292787052,
+     "sd": 0.027570407632851776,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.355679702048417,
+     "sd": 0.05317054575519272,
+     "n_seeds": 3
+    }
+   }
+  },
+  "hidden_32": {
+   "same_run_as": null,
+   "change": {
+    "hidden": 32
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 24835,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7352935280132563,
+     "sd": 0.011058182746160182,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11084370613153842,
+     "sd": 0.003226884370499653,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.736200576190465,
+     "sd": 0.02223871100228462,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4471590296681201,
+     "sd": 0.012878662152899754,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8006993006993007,
+     "sd": 0.0,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5512575044621126,
+     "sd": 0.15177632620364484,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.93006993006993,
+     "sd": 0.027308565300373098,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7444982878228444,
+     "sd": 0.0075498033801831435,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.08908299338547376,
+     "sd": 0.0011095799506364579,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7572467042520258,
+     "sd": 0.013426897097954447,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.474428654678666,
+     "sd": 0.007982388576003587,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8128491620111732,
+     "sd": 0.009676261494798218,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5809345630104907,
+     "sd": 0.1452850015246494,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.370577281191807,
+     "sd": 0.07370985654754071,
+     "n_seeds": 3
+    }
+   }
+  },
+  "hidden_64": {
+   "same_run_as": null,
+   "change": {
+    "hidden": 64
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 86947,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7481951008381165,
+     "sd": 0.00841360244127306,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11205084904961853,
+     "sd": 0.0008210374716127359,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7452148458215192,
+     "sd": 0.008306704006257075,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44136016776828474,
+     "sd": 0.0035706535651212194,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8018648018648019,
+     "sd": 0.002018707234928725,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3789388284926174,
+     "sd": 0.06769399358267911,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.953379953379954,
+     "sd": 0.18088563069226948,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7608897748254219,
+     "sd": 0.011688679352779398,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09152382951029807,
+     "sd": 0.002791581878891543,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7703273983008767,
+     "sd": 0.005608637003529851,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.47652601211832346,
+     "sd": 0.00911899981359755,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8044692737430168,
+     "sd": 0.002793296089385444,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4126303497548387,
+     "sd": 0.07173348196414815,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.42830540037244,
+     "sd": 0.12592572023885834,
+     "n_seeds": 3
+    }
+   }
+  },
+  "hidden_128": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7549013068816993,
+     "sd": 0.005290595976109097,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.1115663873878698,
+     "sd": 0.002215216334113974,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7579019957685276,
+     "sd": 0.019139328286062633,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44090305870294566,
+     "sd": 0.006387626574336557,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.0,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.303001784845043,
+     "sd": 0.06697668748314572,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.927738927738928,
+     "sd": 0.0979229082111651,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7634647928843673,
+     "sd": 0.009075164403862366,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09183001645134449,
+     "sd": 0.003091805832036773,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7743276834796632,
+     "sd": 0.014386629489424319,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46393168139641744,
+     "sd": 0.0015010164040975694,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7960893854748603,
+     "sd": 0.0073903667906832175,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.342666825712725,
+     "sd": 0.07539228191230624,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.284916201117319,
+     "sd": 0.012800490768033185,
+     "n_seeds": 3
+    }
+   }
+  },
+  "without_hemodynamic": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "HR",
+     "SBP",
+     "DBP",
+     "MAP"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7434674516895411,
+     "sd": 0.013513023165689001,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.1096301472557218,
+     "sd": 0.004386879520010427,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7402319060559708,
+     "sd": 0.031532590719986923,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4357980438669065,
+     "sd": 0.01778248721795726,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8030303030303031,
+     "sd": 0.0040374144698575145,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.465909459678728,
+     "sd": 0.11120746507093371,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.051282051282051,
+     "sd": 0.13565952938882503,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7507431364430804,
+     "sd": 0.009268182937602615,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09111163620670015,
+     "sd": 0.0027421486275146273,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7576071943377953,
+     "sd": 0.023901612132524355,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.45649813950114565,
+     "sd": 0.019437401530136275,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7998137802607076,
+     "sd": 0.008533660512022015,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.521869879397048,
+     "sd": 0.11286653028838202,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.507448789571694,
+     "sd": 0.09164111581921075,
+     "n_seeds": 3
+    }
+   }
+  },
+  "without_respiratory": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "Resp",
+     "O2Sat",
+     "FiO2"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7361704309781038,
+     "sd": 0.0067484459613025224,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11318899224211122,
+     "sd": 0.0061094926203268144,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7331797794386268,
+     "sd": 0.0022988892362119213,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42919724809594384,
+     "sd": 0.013950004268358017,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8065268065268065,
+     "sd": 0.00534099731346831,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5043323056952784,
+     "sd": 0.006221598043292083,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.984848484848484,
+     "sd": 0.09449188838559114,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.749610769727867,
+     "sd": 0.0022577072403673986,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09240941461509883,
+     "sd": 0.001688149089154897,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7516822033877032,
+     "sd": 0.0025339331993187225,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46289786456767024,
+     "sd": 0.017874279554076774,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.7988826815642458,
+     "sd": 0.012175695373018647,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5540641499720624,
+     "sd": 0.008815465791865837,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.395716945996276,
+     "sd": 0.13673842958480445,
+     "n_seeds": 3
+    }
+   }
+  },
+  "without_temperature": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "Temp"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7353335471550794,
+     "sd": 0.004756608263829489,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10540313858584549,
+     "sd": 0.0019144113422406056,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7380975108477638,
+     "sd": 0.010476788756125234,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.44888385691236854,
+     "sd": 0.004530466373158128,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8065268065268065,
+     "sd": 0.010093536174643819,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5147817621288333,
+     "sd": 0.0968605966826786,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.1223776223776225,
+     "sd": 0.08921224351169982,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7512626898546458,
+     "sd": 0.004395967430160112,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.08704702781192465,
+     "sd": 0.00048080294014181597,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7605084366227802,
+     "sd": 0.00903727048161285,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4724980681312066,
+     "sd": 0.010117686817877966,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8007448789571695,
+     "sd": 0.004266830256011062,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5659172667516306,
+     "sd": 0.09920682297992738,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.378026070763501,
+     "sd": 0.09661467007523881,
+     "n_seeds": 3
+    }
+   }
+  },
+  "without_metabolic": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "Glucose",
+     "Lactate",
+     "pH",
+     "HCO3"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7460002981206495,
+     "sd": 0.010850080164205451,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10859502714902408,
+     "sd": 0.003855108486428909,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7355121566446137,
+     "sd": 0.02766142040049148,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42473975299862143,
+     "sd": 0.008609723485646502,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8053613053613052,
+     "sd": 0.0020187072349287893,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4450754502677265,
+     "sd": 0.22255525701286039,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.067599067599068,
+     "sd": 0.05094986711980026,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7553488845917422,
+     "sd": 0.013295868231545226,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09274067304393498,
+     "sd": 0.0020737079951814665,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7556005247691332,
+     "sd": 0.02557099021903297,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4489183020249523,
+     "sd": 0.012595882641350607,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.803538175046555,
+     "sd": 0.023425969507279577,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4780736173979647,
+     "sd": 0.2343472054724337,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.499068901303538,
+     "sd": 0.18506157540118937,
+     "n_seeds": 3
+    }
+   }
+  },
+  "without_renal": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "Creatinine",
+     "BUN"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7439095641862589,
+     "sd": 0.01799172833910272,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10870614951289065,
+     "sd": 0.001745497602668573,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.736177203315727,
+     "sd": 0.04493117035993685,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.43190363388750236,
+     "sd": 0.01208502780018586,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8053613053613052,
+     "sd": 0.0020187072349287893,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4729190329385038,
+     "sd": 0.17333535771841008,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.0979020979020975,
+     "sd": 0.05627089838961907,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7556999952967735,
+     "sd": 0.01949490560757054,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09196686537380733,
+     "sd": 0.0013413720996630716,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7561278293827537,
+     "sd": 0.040078455172466845,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.45810990682038355,
+     "sd": 0.01238119031764971,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.813780260707635,
+     "sd": 0.015384275271748897,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.5195093010553542,
+     "sd": 0.1883575367283744,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.612662942271881,
+     "sd": 0.0627922357545154,
+     "n_seeds": 3
+    }
+   }
+  },
+  "without_hematology": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "WBC",
+     "Hgb",
+     "Platelets"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7455907162359673,
+     "sd": 0.002405273064735081,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10818697257171656,
+     "sd": 0.0016528637656373466,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7422663282117276,
+     "sd": 0.008691300803518823,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4340459548734152,
+     "sd": 0.005000498298671393,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8088578088578089,
+     "sd": 0.008799340833648903,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3736167450916763,
+     "sd": 0.028788396017681035,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.987179487179488,
+     "sd": 0.06854692751763426,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7601746485230855,
+     "sd": 0.00364105126481546,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09309448084462424,
+     "sd": 0.001517551024772655,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7646447842155549,
+     "sd": 0.004002430536397697,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46042501782975725,
+     "sd": 0.001309257248466694,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8109869646182495,
+     "sd": 0.008979190652693604,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.4133837258213369,
+     "sd": 0.028106615737471908,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.483240223463688,
+     "sd": 0.06779140279056767,
+     "n_seeds": 3
+    }
+   }
+  },
+  "without_electrolytes_liver": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "Potassium",
+     "Bilirubin_total"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7579457898693773,
+     "sd": 0.004235418307785579,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.11230103706939877,
+     "sd": 0.004526182255508309,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7615322549599597,
+     "sd": 0.003534827567749823,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4433544168475257,
+     "sd": 0.019581155887980588,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8030303030303031,
+     "sd": 0.002018707234928725,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3203959110822652,
+     "sd": 0.04533421620443867,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.882284382284382,
+     "sd": 0.030145727637243592,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7678377248122276,
+     "sd": 0.003587772019841129,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.09413437569516615,
+     "sd": 0.0015234274812991806,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7788260273841926,
+     "sd": 0.005007688936559851,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.46886947501292586,
+     "sd": 0.013846992600906908,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8044692737430168,
+     "sd": 0.002793296089385444,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.3606976262375772,
+     "sd": 0.046560672623786006,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.48510242085661,
+     "sd": 0.0540438430574733,
+     "n_seeds": 3
+    }
+   }
+  },
+  "vitals_only": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "BaseExcess",
+     "HCO3",
+     "FiO2",
+     "pH",
+     "PaCO2",
+     "SaO2",
+     "AST",
+     "BUN",
+     "Alkalinephos",
+     "Calcium",
+     "Chloride",
+     "Creatinine",
+     "Bilirubin_direct",
+     "Glucose",
+     "Lactate",
+     "Magnesium",
+     "Phosphate",
+     "Potassium",
+     "Bilirubin_total",
+     "TroponinI",
+     "Hct",
+     "Hgb",
+     "PTT",
+     "WBC",
+     "Fibrinogen",
+     "Platelets"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7228070265824206,
+     "sd": 0.0016925733362076721,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10476958090860994,
+     "sd": 0.002660400172326561,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.6992099575517168,
+     "sd": 0.003213291759432859,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.43561366505359794,
+     "sd": 0.003181332970711144,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8030303030303031,
+     "sd": 0.0040374144698575145,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.6795716371896805,
+     "sd": 0.049914260217192655,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.242424242424242,
+     "sd": 0.0797580984192333,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.744061021967911,
+     "sd": 0.0016019362451384063,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.08906551946236384,
+     "sd": 0.0015073579883549296,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7355510251625091,
+     "sd": 0.007077661887822994,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4829234162724703,
+     "sd": 0.006029319491539262,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8249534450651769,
+     "sd": 0.015883353919210443,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.7022783347877677,
+     "sd": 0.0479432176091722,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.670391061452514,
+     "sd": 0.03880570946773694,
+     "n_seeds": 3
+    }
+   }
+  },
+  "labs_only": {
+   "same_run_as": null,
+   "change": {
+    "withheld": [
+     "HR",
+     "O2Sat",
+     "Temp",
+     "SBP",
+     "MAP",
+     "DBP",
+     "Resp",
+     "EtCO2"
+    ]
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 327907,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.7216168578981739,
+     "sd": 0.00869847790648042,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.10578908473267774,
+     "sd": 0.0021617103653802814,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7115143030208753,
+     "sd": 0.021138971354361887,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42769256849251597,
+     "sd": 0.006520152046204301,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8041958041958042,
+     "sd": 0.003496503496503489,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.6327113418789552,
+     "sd": 0.2705166396062653,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.124708624708624,
+     "sd": 0.1281998303630957,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.7296320595921052,
+     "sd": 0.005812254489341191,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.08158938651222915,
+     "sd": 0.0005223255523508095,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.7450086181230114,
+     "sd": 0.020945372859193755,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4564432508064362,
+     "sd": 0.0018422274070527666,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8156424581005587,
+     "sd": 0.012175695373018686,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 1.6721935171989477,
+     "sd": 0.26851164309026254,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.493482309124768,
+     "sd": 0.17742011754509016,
+     "n_seeds": 3
+    }
+   }
+  }
+ }
+}

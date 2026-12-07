@@ -1,0 +1,320 @@
+{
+ "task": "S_AtoB",
+ "split": "val",
+ "model": "hrtgnn_no_lresp",
+ "fractions": [
+  0.1,
+  0.25,
+  0.5
+ ],
+ "n_random": 10,
+ "seeds": {
+  "0": {
+   "base_auprc": 0.11972476744378932,
+   "n_selected_edges": 136,
+   "knockout": {
+    "0.10": {
+     "m": 14,
+     "top": {
+      "auprc_change": -0.003193077188571161,
+      "mean_abs_risk_change": 0.0009262051316909492
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0005454637604998425,
+      "q05": 0.0003249019471695647,
+      "q95": 0.0007840511854737996
+     },
+     "random_auprc_change": {
+      "mean": -0.0010143804847848978,
+      "q05": -0.0033508774625069953,
+      "q95": 0.0002572549020095029
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.2
+    },
+    "0.25": {
+     "m": 34,
+     "top": {
+      "auprc_change": -0.002946612686268807,
+      "mean_abs_risk_change": 0.0015641642967239022
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0008962513180449605,
+      "q05": 0.0005514276417670771,
+      "q95": 0.0014523563557304435
+     },
+     "random_auprc_change": {
+      "mean": -0.0014151695926275785,
+      "q05": -0.004068376689066673,
+      "q95": 0.00043855640722784974
+     },
+     "share_random_with_larger_risk_change": 0.1,
+     "share_random_with_larger_auprc_drop": 0.3
+    },
+    "0.50": {
+     "m": 68,
+     "top": {
+      "auprc_change": -0.007397392941857428,
+      "mean_abs_risk_change": 0.0052697076462209225
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.001966119289863855,
+      "q05": 0.0013244609581306577,
+      "q95": 0.0027219937648624176
+     },
+     "random_auprc_change": {
+      "mean": -0.003464919661942273,
+      "q05": -0.006862054167324894,
+      "q95": -0.0017450784763225974
+     },
+     "share_random_with_larger_risk_change": 0.0,
+     "share_random_with_larger_auprc_drop": 0.0
+    }
+   }
+  },
+  "1": {
+   "base_auprc": 0.11131762732832967,
+   "n_selected_edges": 136,
+   "knockout": {
+    "0.10": {
+     "m": 14,
+     "top": {
+      "auprc_change": -0.000856226398936219,
+      "mean_abs_risk_change": 0.0002749846316874027
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.00040186617407016455,
+      "q05": 0.0002458777802530676,
+      "q95": 0.000542857008986175
+     },
+     "random_auprc_change": {
+      "mean": -0.00046374139095317765,
+      "q05": -0.0012608495558618607,
+      "q95": 0.00038442433659809013
+     },
+     "share_random_with_larger_risk_change": 0.7,
+     "share_random_with_larger_auprc_drop": 0.5
+    },
+    "0.25": {
+     "m": 34,
+     "top": {
+      "auprc_change": -0.0018782953630860494,
+      "mean_abs_risk_change": 0.0009483681642450392
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0007606590515933931,
+      "q05": 0.0005685631098458543,
+      "q95": 0.0009728980978252366
+     },
+     "random_auprc_change": {
+      "mean": -0.0009389643687761253,
+      "q05": -0.0023716371310313787,
+      "q95": -0.00015347836521851995
+     },
+     "share_random_with_larger_risk_change": 0.2,
+     "share_random_with_larger_auprc_drop": 0.1
+    },
+    "0.50": {
+     "m": 68,
+     "top": {
+      "auprc_change": -0.002039425848727794,
+      "mean_abs_risk_change": 0.0010919029591605067
+     },
+     "random_mean_abs_risk_change": {
+      "mean": 0.0012675970676355064,
+      "q05": 0.0010019503184594213,
+      "q95": 0.0014888512378092855
+     },
+     "random_auprc_change": {
+      "mean": -0.0018383070656194933,
+      "q05": -0.0035958025527358774,
+      "q95": -0.00015465701422649164
+     },
+     "share_random_with_larger_risk_change": 0.8,
+     "share_random_with_larger_auprc_drop": 0.5
+    }
+   }
+  }
+ },
+ "stability": {
+  "spearman_offdiag": {
+   "mean": -0.06361467099047426,
+   "min": -0.06361467099047426,
+   "max": -0.06361467099047426
+  },
+  "jaccard_selected": {
+   "mean": 0.088,
+   "min": 0.088,
+   "max": 0.088,
+   "chance": 0.06451612903225806
+  },
+  "edges_selected_in_all_seeds": 22,
+  "edges_selected_in_at_least_one_seed": 250,
+  "edges_per_seed": 136,
+  "top_edges_by_mean_weight": [
+   {
+    "source": "WBC",
+    "target": "FiO2",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "PTT",
+    "target": "Potassium",
+    "mean_weight": 1.0,
+    "sd_weight": 4.214684778958144e-08,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Hgb",
+    "target": "Hct",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Hgb",
+    "target": "Magnesium",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "Hgb",
+    "target": "SaO2",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "TroponinI",
+    "target": "O2Sat",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "Bilirubin_total",
+    "target": "Potassium",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "Phosphate",
+    "target": "FiO2",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Magnesium",
+    "target": "Platelets",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Lactate",
+    "target": "Platelets",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "Glucose",
+    "target": "BUN",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "Bilirubin_direct",
+    "target": "TroponinI",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "Bilirubin_direct",
+    "target": "Lactate",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "Creatinine",
+    "target": "Platelets",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 1
+   },
+   {
+    "source": "Creatinine",
+    "target": "pH",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "Chloride",
+    "target": "Magnesium",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "Chloride",
+    "target": "Glucose",
+    "mean_weight": 1.0,
+    "sd_weight": 4.214684778958144e-08,
+    "selected_in_seeds": 0
+   },
+   {
+    "source": "Calcium",
+    "target": "Alkalinephos",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "BUN",
+    "target": "HCO3",
+    "mean_weight": 1.0,
+    "sd_weight": 0.0,
+    "selected_in_seeds": 2
+   },
+   {
+    "source": "SaO2",
+    "target": "Resp",
+    "mean_weight": 1.0,
+    "sd_weight": 4.214684778958144e-08,
+    "selected_in_seeds": 2
+   }
+  ]
+ },
+ "knockout_summary": {
+  "0.10": {
+   "top_mean_abs_risk_change": 0.000600594881689176,
+   "random_mean_abs_risk_change": 0.00047366496728500356,
+   "top_auprc_change": -0.00202465179375369,
+   "random_auprc_change": -0.0007390609378690378,
+   "seeds_where_top_exceeds_all_random": 1
+  },
+  "0.25": {
+   "top_mean_abs_risk_change": 0.0012562662304844707,
+   "random_mean_abs_risk_change": 0.0008284551848191767,
+   "top_auprc_change": -0.002412454024677428,
+   "random_auprc_change": -0.0011770669807018518,
+   "seeds_where_top_exceeds_all_random": 0
+  },
+  "0.50": {
+   "top_mean_abs_risk_change": 0.0031808053026907146,
+   "random_mean_abs_risk_change": 0.0016168581787496805,
+   "top_auprc_change": -0.004718409395292611,
+   "random_auprc_change": -0.002651613363780883,
+   "seeds_where_top_exceeds_all_random": 1
+  }
+ }
+}

@@ -1,0 +1,34 @@
+\begin{tabular}{lllrrllllllll}
+\toprule
+ablation & same run as & change & retuned & n params & val instance auroc & val instance auprc & val sens80 false alarms per patient day & val sens80 mean lead misses zero & test instance auroc & test instance auprc & test sens80 false alarms per patient day & test sens80 mean lead misses zero \\
+\midrule
+full & hrtgnn & {} & False & 327907 & 0.755 $\pm$ 0.005 & 0.112 $\pm$ 0.002 & 1.30 $\pm$ 0.07 & 5.93 $\pm$ 0.10 & 0.763 $\pm$ 0.009 & 0.092 $\pm$ 0.003 & 1.34 $\pm$ 0.08 & 6.28 $\pm$ 0.01 \\
+graph_identity &  & {"graph": "identity"} & False & 326275 & 0.757 $\pm$ 0.004 & 0.115 $\pm$ 0.000 & 1.38 $\pm$ 0.04 & 6.03 $\pm$ 0.10 & 0.766 $\pm$ 0.003 & 0.092 $\pm$ 0.002 & 1.41 $\pm$ 0.04 & 6.51 $\pm$ 0.12 \\
+graph_full &  & {"graph": "full"} & False & 326275 & 0.741 $\pm$ 0.007 & 0.110 $\pm$ 0.003 & 1.41 $\pm$ 0.10 & 5.92 $\pm$ 0.06 & 0.748 $\pm$ 0.006 & 0.091 $\pm$ 0.002 & 1.44 $\pm$ 0.10 & 6.40 $\pm$ 0.21 \\
+graph_prior_only &  & {"graph": "prior"} & False & 326275 & 0.744 $\pm$ 0.001 & 0.112 $\pm$ 0.001 & 1.49 $\pm$ 0.05 & 6.01 $\pm$ 0.16 & 0.755 $\pm$ 0.002 & 0.092 $\pm$ 0.002 & 1.54 $\pm$ 0.05 & 6.57 $\pm$ 0.11 \\
+graph_learned_with_prior & hrtgnn & {} & False & 327907 & 0.755 $\pm$ 0.005 & 0.112 $\pm$ 0.002 & 1.30 $\pm$ 0.07 & 5.93 $\pm$ 0.10 & 0.763 $\pm$ 0.009 & 0.092 $\pm$ 0.003 & 1.34 $\pm$ 0.08 & 6.28 $\pm$ 0.01 \\
+graph_learned_only &  & {"prior_reg": 0.0} & False & 327907 & 0.745 $\pm$ 0.014 & 0.109 $\pm$ 0.004 & 1.45 $\pm$ 0.24 & 6.05 $\pm$ 0.05 & 0.757 $\pm$ 0.015 & 0.093 $\pm$ 0.001 & 1.49 $\pm$ 0.25 & 6.32 $\pm$ 0.11 \\
+static_attention &  & {"static_attention": true} & False & 327907 & 0.756 $\pm$ 0.002 & 0.112 $\pm$ 0.004 & 1.31 $\pm$ 0.04 & 6.06 $\pm$ 0.16 & 0.766 $\pm$ 0.006 & 0.092 $\pm$ 0.003 & 1.35 $\pm$ 0.04 & 6.49 $\pm$ 0.05 \\
+no_temporal_encoder &  & {"temporal": "none"} & False & 228835 & 0.753 $\pm$ 0.016 & 0.093 $\pm$ 0.011 & 1.38 $\pm$ 0.10 & 6.16 $\pm$ 0.04 & 0.769 $\pm$ 0.011 & 0.094 $\pm$ 0.003 & 1.42 $\pm$ 0.09 & 6.54 $\pm$ 0.04 \\
+graph_before_time &  & {"order": "graph_first"} & False & 327907 & 0.734 $\pm$ 0.016 & 0.108 $\pm$ 0.002 & 1.51 $\pm$ 0.18 & 5.95 $\pm$ 0.04 & 0.752 $\pm$ 0.017 & 0.091 $\pm$ 0.001 & 1.54 $\pm$ 0.20 & 6.58 $\pm$ 0.15 \\
+nodes_as_timestamps &  & {"model": "tsgraph"} & True & 72641 & 0.780 $\pm$ 0.006 & 0.103 $\pm$ 0.009 & 1.19 $\pm$ 0.09 & 6.18 $\pm$ 0.09 & 0.794 $\pm$ 0.009 & 0.089 $\pm$ 0.006 & 1.23 $\pm$ 0.07 & 6.54 $\pm$ 0.11 \\
+no_fast_path & hrtgnn_no_fast & {} & False & 223586 & 0.738 $\pm$ 0.021 & 0.106 $\pm$ 0.006 & 1.56 $\pm$ 0.31 & 6.06 $\pm$ 0.20 & 0.751 $\pm$ 0.018 & 0.090 $\pm$ 0.008 & 1.60 $\pm$ 0.31 & 6.48 $\pm$ 0.18 \\
+no_lresp & hrtgnn_no_lresp & {} & False & 327907 & 0.763 $\pm$ 0.004 & 0.114 $\pm$ 0.005 & 1.26 $\pm$ 0.02 & 5.97 $\pm$ 0.13 & 0.776 $\pm$ 0.006 & 0.095 $\pm$ 0.001 & 1.28 $\pm$ 0.04 & 6.50 $\pm$ 0.11 \\
+no_fast_path_no_lresp & hrtgnn_no_fast_no_lresp & {} & False & 223586 & 0.745 $\pm$ 0.030 & 0.110 $\pm$ 0.009 & 1.52 $\pm$ 0.44 & 6.12 $\pm$ 0.25 & 0.757 $\pm$ 0.027 & 0.088 $\pm$ 0.006 & 1.55 $\pm$ 0.44 & 6.47 $\pm$ 0.34 \\
+layers_1 &  & {"layers": 1} & False & 294371 & 0.757 $\pm$ 0.002 & 0.112 $\pm$ 0.003 & 1.26 $\pm$ 0.02 & 5.89 $\pm$ 0.12 & 0.764 $\pm$ 0.004 & 0.091 $\pm$ 0.000 & 1.30 $\pm$ 0.02 & 6.24 $\pm$ 0.12 \\
+layers_2 & hrtgnn & {} & False & 327907 & 0.755 $\pm$ 0.005 & 0.112 $\pm$ 0.002 & 1.30 $\pm$ 0.07 & 5.93 $\pm$ 0.10 & 0.763 $\pm$ 0.009 & 0.092 $\pm$ 0.003 & 1.34 $\pm$ 0.08 & 6.28 $\pm$ 0.01 \\
+layers_3 &  & {"layers": 3} & False & 361443 & 0.747 $\pm$ 0.003 & 0.112 $\pm$ 0.002 & 1.36 $\pm$ 0.03 & 5.88 $\pm$ 0.08 & 0.753 $\pm$ 0.003 & 0.092 $\pm$ 0.002 & 1.41 $\pm$ 0.03 & 6.36 $\pm$ 0.05 \\
+hidden_32 &  & {"hidden": 32} & False & 24835 & 0.735 $\pm$ 0.011 & 0.111 $\pm$ 0.003 & 1.55 $\pm$ 0.15 & 5.93 $\pm$ 0.03 & 0.744 $\pm$ 0.008 & 0.089 $\pm$ 0.001 & 1.58 $\pm$ 0.15 & 6.37 $\pm$ 0.07 \\
+hidden_64 &  & {"hidden": 64} & False & 86947 & 0.748 $\pm$ 0.008 & 0.112 $\pm$ 0.001 & 1.38 $\pm$ 0.07 & 5.95 $\pm$ 0.18 & 0.761 $\pm$ 0.012 & 0.092 $\pm$ 0.003 & 1.41 $\pm$ 0.07 & 6.43 $\pm$ 0.13 \\
+hidden_128 & hrtgnn & {} & False & 327907 & 0.755 $\pm$ 0.005 & 0.112 $\pm$ 0.002 & 1.30 $\pm$ 0.07 & 5.93 $\pm$ 0.10 & 0.763 $\pm$ 0.009 & 0.092 $\pm$ 0.003 & 1.34 $\pm$ 0.08 & 6.28 $\pm$ 0.01 \\
+without_hemodynamic &  & {"withheld": ["HR", "SBP", "DBP", "MAP"]} & False & 327907 & 0.743 $\pm$ 0.014 & 0.110 $\pm$ 0.004 & 1.47 $\pm$ 0.11 & 6.05 $\pm$ 0.14 & 0.751 $\pm$ 0.009 & 0.091 $\pm$ 0.003 & 1.52 $\pm$ 0.11 & 6.51 $\pm$ 0.09 \\
+without_respiratory &  & {"withheld": ["Resp", "O2Sat", "FiO2"]} & False & 327907 & 0.736 $\pm$ 0.007 & 0.113 $\pm$ 0.006 & 1.50 $\pm$ 0.01 & 5.98 $\pm$ 0.09 & 0.750 $\pm$ 0.002 & 0.092 $\pm$ 0.002 & 1.55 $\pm$ 0.01 & 6.40 $\pm$ 0.14 \\
+without_temperature &  & {"withheld": ["Temp"]} & False & 327907 & 0.735 $\pm$ 0.005 & 0.105 $\pm$ 0.002 & 1.51 $\pm$ 0.10 & 6.12 $\pm$ 0.09 & 0.751 $\pm$ 0.004 & 0.087 $\pm$ 0.000 & 1.57 $\pm$ 0.10 & 6.38 $\pm$ 0.10 \\
+without_metabolic &  & {"withheld": ["Glucose", "Lactate", "pH", "HCO3"]} & False & 327907 & 0.746 $\pm$ 0.011 & 0.109 $\pm$ 0.004 & 1.45 $\pm$ 0.22 & 6.07 $\pm$ 0.05 & 0.755 $\pm$ 0.013 & 0.093 $\pm$ 0.002 & 1.48 $\pm$ 0.23 & 6.50 $\pm$ 0.19 \\
+without_renal &  & {"withheld": ["Creatinine", "BUN"]} & False & 327907 & 0.744 $\pm$ 0.018 & 0.109 $\pm$ 0.002 & 1.47 $\pm$ 0.17 & 6.10 $\pm$ 0.06 & 0.756 $\pm$ 0.019 & 0.092 $\pm$ 0.001 & 1.52 $\pm$ 0.19 & 6.61 $\pm$ 0.06 \\
+without_hematology &  & {"withheld": ["WBC", "Hgb", "Platelets"]} & False & 327907 & 0.746 $\pm$ 0.002 & 0.108 $\pm$ 0.002 & 1.37 $\pm$ 0.03 & 5.99 $\pm$ 0.07 & 0.760 $\pm$ 0.004 & 0.093 $\pm$ 0.002 & 1.41 $\pm$ 0.03 & 6.48 $\pm$ 0.07 \\
+without_electrolytes_liver &  & {"withheld": ["Potassium", "Bilirubin_total"]} & False & 327907 & 0.758 $\pm$ 0.004 & 0.112 $\pm$ 0.005 & 1.32 $\pm$ 0.05 & 5.88 $\pm$ 0.03 & 0.768 $\pm$ 0.004 & 0.094 $\pm$ 0.002 & 1.36 $\pm$ 0.05 & 6.49 $\pm$ 0.05 \\
+vitals_only &  & {"withheld": ["BaseExcess", "HCO3", "FiO2", "pH", "PaCO2", "SaO2", "AST", "BUN", "Alkalinephos", "Calcium", "Chloride", "Creatinine", "Bilirubin_direct", "Glucose", "Lactate", "Magnesium", "Phosphate", "Potassium", "Bilirubin_total", "TroponinI", "Hct", "Hgb", "PTT", "WBC", "Fibrinogen", "Platelets"]} & False & 327907 & 0.723 $\pm$ 0.002 & 0.105 $\pm$ 0.003 & 1.68 $\pm$ 0.05 & 6.24 $\pm$ 0.08 & 0.744 $\pm$ 0.002 & 0.089 $\pm$ 0.002 & 1.70 $\pm$ 0.05 & 6.67 $\pm$ 0.04 \\
+labs_only &  & {"withheld": ["HR", "O2Sat", "Temp", "SBP", "MAP", "DBP", "Resp", "EtCO2"]} & False & 327907 & 0.722 $\pm$ 0.009 & 0.106 $\pm$ 0.002 & 1.63 $\pm$ 0.27 & 6.12 $\pm$ 0.13 & 0.730 $\pm$ 0.006 & 0.082 $\pm$ 0.001 & 1.67 $\pm$ 0.27 & 6.49 $\pm$ 0.18 \\
+\bottomrule
+\end{tabular}

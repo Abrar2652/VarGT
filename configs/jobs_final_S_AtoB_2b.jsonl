@@ -1,0 +1,10 @@
+{"exp": "final_S_AtoB_hrtgnn", "seed": 0, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn", "0"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn", "seed": 1, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn", "1"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn", "seed": 2, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn", "2"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn", "seed": 3, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn", "3"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn", "seed": 4, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn", "4"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn_no_fast", "seed": 0, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn_no_fast", "0"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn_no_fast", "seed": 1, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn_no_fast", "1"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn_no_fast", "seed": 2, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn_no_fast", "2"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn_no_fast", "seed": 3, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn_no_fast", "3"], "mib": 5200}
+{"exp": "final_S_AtoB_hrtgnn_no_fast", "seed": 4, "cmd": [".venv/bin/python", "scripts/train_final.py", "S_AtoB", "hrtgnn_no_fast", "4"], "mib": 5200}

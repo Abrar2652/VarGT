@@ -1,0 +1,42 @@
+\begin{tabular}{llllll}
+\toprule
+model & suppression & sensitivity & ppv & false alarms per patient day & mean lead misses zero \\
+\midrule
+VarGT & 1h & 0.782 & 0.054 & 3.617 & 7.612 \\
+VarGT & 12h & 0.782 & 0.039 & 1.027 & 4.539 \\
+VarGT w/o $L_{\mathrm{resp}}$ & 1h & 0.813 & 0.058 & 3.397 & 7.791 \\
+VarGT w/o $L_{\mathrm{resp}}$ & 12h & 0.796 & 0.043 & 0.963 & 4.659 \\
+VarGT w/o fast path & 1h & 0.804 & 0.048 & 4.448 & 7.980 \\
+VarGT w/o fast path & 12h & 0.832 & 0.034 & 1.261 & 4.908 \\
+VarGT w/o both & 1h & 0.807 & 0.053 & 3.853 & 7.726 \\
+VarGT w/o both & 12h & 0.813 & 0.038 & 1.116 & 4.659 \\
+LSTM & 1h & 0.841 & 0.040 & 5.571 & 8.385 \\
+LSTM & 12h & 0.818 & 0.034 & 1.249 & 4.813 \\
+LSTM + $L_{\mathrm{resp}}$ & 1h & 0.849 & 0.038 & 5.986 & 8.427 \\
+LSTM + $L_{\mathrm{resp}}$ & 12h & 0.810 & 0.032 & 1.315 & 4.832 \\
+Transformer & 1h & 0.827 & 0.042 & 5.280 & 8.330 \\
+Transformer & 12h & 0.813 & 0.035 & 1.220 & 4.955 \\
+Transformer + $L_{\mathrm{resp}}$ & 1h & 0.844 & 0.040 & 5.583 & 8.489 \\
+Transformer + $L_{\mathrm{resp}}$ & 12h & 0.832 & 0.033 & 1.333 & 4.891 \\
+GRU-D & 1h & 0.835 & 0.045 & 4.818 & 8.251 \\
+GRU-D & 12h & 0.818 & 0.039 & 1.096 & 4.925 \\
+TCN & 1h & 0.793 & 0.071 & 2.520 & 7.525 \\
+TCN & 12h & 0.813 & 0.044 & 0.944 & 4.950 \\
+MTGNN & 1h & 0.830 & 0.069 & 2.813 & 7.799 \\
+MTGNN & 12h & 0.804 & 0.051 & 0.811 & 4.863 \\
+Raindrop & 1h & 0.827 & 0.031 & 7.534 & 8.497 \\
+Raindrop & 12h & 0.813 & 0.027 & 1.587 & 4.913 \\
+ST-GCN & 1h & 0.813 & 0.066 & 2.849 & 7.682 \\
+ST-GCN & 12h & 0.802 & 0.046 & 0.893 & 4.472 \\
+XGBoost & 1h & 0.849 & 0.068 & 3.101 & 8.302 \\
+XGBoost & 12h & 0.832 & 0.050 & 0.857 & 5.229 \\
+Random forest & 1h & 0.835 & 0.063 & 3.251 & 8.156 \\
+Random forest & 12h & 0.810 & 0.043 & 0.979 & 5.151 \\
+Logistic regression & 1h & 0.813 & 0.066 & 2.850 & 7.715 \\
+Logistic regression & 12h & 0.830 & 0.042 & 1.017 & 4.908 \\
+MLP & 1h & 0.816 & 0.068 & 2.722 & 7.486 \\
+MLP & 12h & 0.830 & 0.045 & 0.941 & 5.209 \\
+NEWS2 & 1h & 0.827 & 0.037 & 4.180 & 7.363 \\
+NEWS2 & 12h & 0.874 & 0.031 & 1.452 & 5.212 \\
+\bottomrule
+\end{tabular}
