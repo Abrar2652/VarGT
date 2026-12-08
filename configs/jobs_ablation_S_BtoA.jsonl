@@ -1,0 +1,3 @@
+{"exp": "ablation_S_BtoA_graph_identity", "seed": 0, "cmd": [".venv/bin/python", "scripts/train_ablation.py", "S_BtoA", "graph_identity", "0"], "mib": 5200}
+{"exp": "ablation_S_BtoA_graph_identity", "seed": 1, "cmd": [".venv/bin/python", "scripts/train_ablation.py", "S_BtoA", "graph_identity", "1"], "mib": 5200}
+{"exp": "ablation_S_BtoA_graph_identity", "seed": 2, "cmd": [".venv/bin/python", "scripts/train_ablation.py", "S_BtoA", "graph_identity", "2"], "mib": 5200}

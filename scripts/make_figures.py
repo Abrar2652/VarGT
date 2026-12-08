@@ -27,7 +27,35 @@ if task == "overview":     # method and study-design schematic (paper Fig 1); no
     for f in draw_overview(REPO / a.out / "overview_vargt"):
         print("written", f)
     sys.exit(0)
-splits = a.splits.split(",") if a.splits else ["test"] + [f"external:{k}" for k in TASKS[task][4]]
+if task == "crossed":      # same-patient comparison of the two development hospitals (docs/decisions.md item 26, exploratory)
+    R = json.loads((REPO / "results/eval/crossed_hospital.json").read_text())["hospitals"]
+    for H, o in R.items():
+        models = [m for m in fs.MODEL_STYLE if m in o["models"]]
+        fs.apply_publication_style(fs.FigureStyle(font_size=18, axes_linewidth=2.5))
+        fig, ax = fs.create_subplots(1, 3, figsize=(30, 0.62 * len(models) + 3), gridspec_kw=dict(width_ratios=[1, 1, 0.5]))
+        y = np.arange(len(models))[::-1]
+        other = "B" if H == "A" else "A"
+        for j, (k, lab) in enumerate((("instance_auroc", f"Hourly AUROC, internal test patients of hospital {H}"), ("instance_auprc", f"Hourly AUPRC, internal test patients of hospital {H}"))):
+            here = np.array([o["models"][m][k]["here"] for m in models]); else_ = np.array([o["models"][m][k]["elsewhere"] for m in models])
+            for i, m in enumerate(models):
+                c = fs.MODEL_STYLE[m][1]
+                ax[j].plot([here[i], else_[i]], [y[i], y[i]], color="black", lw=2, zorder=1)
+                ax[j].errorbar(else_[i], y[i], xerr=[[else_[i] - o["models"][m][k]["elsewhere_ci95"][0]], [o["models"][m][k]["elsewhere_ci95"][1] - else_[i]]],
+                               fmt="s", ms=13, mfc="white", mec=c, mew=3, ecolor=c, elinewidth=1.6, capsize=3, zorder=2)
+                ax[j].errorbar(here[i], y[i], xerr=[[here[i] - o["models"][m][k]["here_ci95"][0]], [o["models"][m][k]["here_ci95"][1] - here[i]]],
+                               fmt="o", ms=14, mfc=c, mec="black", mew=2, ecolor=c, elinewidth=1.6, capsize=3, zorder=3)
+            lo_ = min(min(o["models"][m][k]["here_ci95"][0], o["models"][m][k]["elsewhere_ci95"][0]) for m in models)
+            hi_ = max(max(o["models"][m][k]["here_ci95"][1], o["models"][m][k]["elsewhere_ci95"][1]) for m in models)
+            ax[j].set_xlim(lo_ - 0.05 * (hi_ - lo_), hi_ + 0.05 * (hi_ - lo_))
+            ax[j].set_xlabel(lab); ax[j].set_yticks(y)
+            ax[j].set_yticklabels([fs.MODEL_STYLE[m][0] for m in models] if j == 0 else [])
+        hs = [plt.Line2D([], [], marker="o", ls="none", ms=14, mfc="0.45", mec="black", mew=2),
+              plt.Line2D([], [], marker="s", ls="none", ms=13, mfc="white", mec="0.45", mew=3)]
+        fs.legend_panel(ax[2], hs, [f"Developed on hospital {H}\n(internal test)", f"Developed on hospital {other}\n(same patients)"], fontsize=17, labelspacing=1.2)
+        fs.finalize_figure(fig, REPO / a.out / f"crossed_hospital_{H}", formats=["png", "pdf"], dpi=300, pad=2.0)
+        print("written", f"{a.out}/crossed_hospital_{H}.pdf")
+    sys.exit(0)
+splits =a.splits.split(",") if a.splits else ["test"] + [f"external:{k}" for k in TASKS[task][4]]
 EV, FG = REPO / "results" / "eval" / task, REPO / a.out
 HEAD = "hrtgnn"
 P = fs.PALETTE
