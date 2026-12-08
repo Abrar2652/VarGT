@@ -13,7 +13,7 @@ from vargt.mdtable import to_markdown
 from vargt.paths import REPO
 from vargt.train.data import TASKS
 
-TB, OUT = REPO / "results" / "tables", REPO / "paper" / "workspace" / "inputs" / "experimental_log.md"
+TB, OUT = REPO / "results" / "tables", REPO / "paper" / "inputs" / "experimental_log.md"
 L: list[str] = []
 DIRECTION = {"S_AtoB": "develop on hospital A (Beth Israel Deaconess), external test on hospital B (Emory)",
              "S_BtoA": "mirror direction: develop on hospital B (Emory), external test on hospital A (Beth Israel Deaconess)"}
@@ -110,6 +110,21 @@ for task in sys.argv[1:]:
             obs.append(f"[{task}] all ablations not listed above differ from the full model by less than twice the seed SD in internal-test {lab}.")
     table(f"stress_summary_{task}", "Responsiveness stress tests, summary (input sensitivity, not early detection)")
     table(f"stress_by_case_type_{task}", "Responsiveness stress tests by case type")
+f = REPO / "results" / "eval" / "crossed_hospital.json"
+if f.exists():   # exploratory, post hoc (docs/decisions.md item 26)
+    X = json.loads(f.read_text())["hospitals"]
+    L.append("### Same patients, two development hospitals (exploratory, post hoc; `docs/decisions.md` item 26)\n\nThe internal test patients of each hospital are scored by the models developed at that hospital and by the models developed at the other hospital. Transfer gap = developed elsewhere minus developed here, on the same patients, with a paired patient-level bootstrap (2,000 resamples, Holm across the 17 trained models); the last columns compare VarGT's gap with each other model's gap (positive = VarGT loses less).\n")
+    for H in X:
+        table(f"crossed_hospital_{H}", f"Internal test patients of hospital {H}")
+        o = X[H]
+        for k, lab in (("instance_auroc", "hourly AUROC"), ("instance_auprc", "hourly AUPRC")):
+            g = o["models"]["hrtgnn"][k]
+            neg = [m for m, v in o["models"].items() if v[k]["gap_ci95"][1] < 0 and v[k]["gap_p_holm"] < 0.05]
+            obs.append(f"[same patients, hospital {H}] {lab}: VarGT developed at hospital {H} {g['here']:.3f}, developed at the other hospital {g['elsewhere']:.3f}, transfer gap {g['gap']:.3f} (95% interval {g['gap_ci95'][0]:.3f} to {g['gap_ci95'][1]:.3f}, Holm p {g['gap_p_holm']:.3f}); {len(neg)} of {len(o['models'])} models have a significant loss when developed at the other hospital.")
+            dd = o["gap_difference_hrtgnn_minus_other"][k]
+            less = [m for m, v in dd.items() if v["ci95"][0] > 0 and v["p_holm"] < 0.05]
+            more = [m for m, v in dd.items() if v["ci95"][1] < 0 and v["p_holm"] < 0.05]
+            obs.append(f"[same patients, hospital {H}] {lab}: VarGT loses significantly less than: {', '.join(less) or 'no model'}; significantly more than: {', '.join(more) or 'no model'}; not distinguishable from the remaining {len(dd) - len(less) - len(more)}.")
 L.append("## 3. Qualitative Observations (rule-based statements computed from the tables above)\n\n" + "\n".join(f"- {o}" for o in obs) + "\n")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("\n".join(L))

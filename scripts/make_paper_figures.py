@@ -108,7 +108,7 @@ def fig_crossed(out):
             col = fs.MODEL_STYLE[m][1]
             h_, e_ = o[m][k]["here"], o[m][k]["elsewhere"]
             a.plot([h_, e_], [y[i], y[i]], color=P["gray_mid"], lw=0.9, zorder=1)
-            a.plot(e_, y[i], "s", ms=3.6, mfc="white", mec=col if col != P["neutral"] else "black", mew=1.0, zorder=2)
+            a.plot(e_, y[i], "s", ms=3.6, mfc="white", mec="black", mew=0.9, zorder=2)
             a.plot(h_, y[i], "o", ms=4.0, mfc=col, mec="black", mew=0.6, zorder=3)
         vals = [v for m in models for v in (o[m][k]["here"], o[m][k]["elsewhere"])]
         lo, hi = min(vals), max(vals)
