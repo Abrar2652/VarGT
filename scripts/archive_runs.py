@@ -48,7 +48,7 @@ def build(out: Path) -> None:
     commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     parts, n_total = [], 0
     for name, paths in groups().items():
-        files = [p for q in paths for p in (REPO / q).rglob("*") if p.is_file()]
+        files = [p for q in paths for p in ([REPO / q] if (REPO / q).is_file() else (REPO / q).rglob("*")) if p.is_file()]
         n_total += len(files)
         tgt = out / f"{name}.tar.zst"
         subprocess.run(["tar", "--sort=name", "--owner=0", "--group=0", "--numeric-owner", "-I", "zstd -10 -T8", "-cf", str(tgt), "-C", str(REPO), *paths], check=True)
