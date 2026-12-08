@@ -6,7 +6,7 @@ when printed 19 cm wide, so they become supporting figures. This script redraws 
 files at 19.05 cm width with 8 to 9 pt Arial-metric text, in the house style of src/vargt/figstyle.py (scientific-figure-making
 skill: semantic palette, fixed model encoding, black edges, no in-figure titles, legends outside the data). Each figure is saved
 as PDF, PNG and TIFF (RGB, LZW, 600 dpi); tests/test_paper_figures.py checks the journal limits.
-Usage: make_paper_figures.py [--out results/figures/paper]"""
+Usage: make_paper_figures.py [--out results/figures/main]"""
 import argparse
 import io
 import json
@@ -231,6 +231,6 @@ def main(out: Path) -> list[Path]:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="results/figures/paper")
+    ap.add_argument("--out", default="results/figures/main")
     for f in main(REPO / ap.parse_args().out):
         print("written", f)

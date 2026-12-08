@@ -2,7 +2,7 @@
 
 ## Current phase
 
-Last updated 2026-12-07, 07:00 UTC. Track O (PhysioNet/CinC Challenge 2019, Task S) is complete in both directions: develop on hospital A, test on hospital B (`S_AtoB`, with ablations, stress tests and graph checks) and the mirror (`S_BtoA`). Results are summarized in `REPORT.md`; every number is in `results/registry.jsonl`. Next phase: the manuscript for PLOS Digital Health. Track C (credentialed data) not started: blocked on the user questions below.
+Last updated 2026-12-08. Track O (PhysioNet/CinC Challenge 2019, Task S) is complete in both directions: develop on hospital A, test on hospital B (`S_AtoB`, with ablations, stress tests and graph checks) and the mirror (`S_BtoA`). Results are summarized in `REPORT.md`; every number is in `results/registry.jsonl`. On 2026-12-08 two post-hoc analyses were added (`docs/decisions.md` items 26 and 27): a same-patient comparison of the two development hospitals (`REPORT.md` section 9) and the no-graph ablation in the mirror direction (`REPORT.md` section 6b). Next phase: the manuscript for PLOS Digital Health. Track C (credentialed data) not started: blocked on the user questions below.
 
 ## Completed
 
@@ -11,14 +11,16 @@ Last updated 2026-12-07, 07:00 UTC. Track O (PhysioNet/CinC Challenge 2019, Task
 - Overview schematic (paper Fig 1): `scripts/make_figures.py overview` (`src/vargt/schematic.py`), PLOS figure limits tested in `tests/test_schematic.py`.
 - Repository published at https://github.com/Abrar2652/VarGT (history rewritten once before the first push to remove one line from STATE.md; old to new commit hashes in `docs/commit_map.tsv`, which also resolves the `git_commit` field of registry rows written before the rewrite).
 
+- 2026-12-08: gaps closed for the submission. Same-patient comparison (`scripts/crossed_hospital.py`); mirror no-graph ablation (`configs/jobs_ablation_S_BtoA.jsonl`); main figures redrawn at printed size for PLOS (`scripts/make_paper_figures.py`, output `results/figures/main/`, Fig 2 to Fig 5, TIFF at 600 dpi, limits tested in `tests/test_paper_figures.py`); the large figures of `scripts/make_figures.py` become supporting figures; TRIPOD+AI evidence map (`docs/tripod_ai_checklist.md`); draft submission statements (`paper/inputs/statements.md`); `runs/` archive (`scripts/archive_runs.py`, manifest in `results/runs_archive/`).
+
 ## Hosts
 
-Training ran on ckg11 (GPUs 3 and 7); the mirror evaluation and the ablation evaluation ran on ckg08 GPU 0. Both share the NAS. No jobs are in flight.
+Training ran on ckg11 (GPUs 3 and 7); the mirror evaluation and the ablation evaluation ran on ckg08 GPU 0; the mirror no-graph ablation trained on ckg08 GPUs 0 and 3 (2026-12-08). Both share the NAS. No jobs are in flight.
 
 ## Next actions (in order)
 
 1. Manuscript (user request of 2026-12-06: available Claude skills plus PaperOrchestra at `/nas/ckgfs/jaunts/jahin/.tools/paperorchestra`). The manuscript package is `paper/` (kept off the repository until submission; zipped copy `/nas/ckgfs/jaunts/jahin/VarGT_paper.zip`, 2026-12-07): `inputs/` (idea, experimental log for both directions, PLOS template and guidelines, Fig 1 and every result figure), `tables/`, `literature/` (verified `refs.bib`, gap analysis, full-text check of the closest work), `evidence/` (`REPORT.md`, `methods_facts.md`). Steps: outline, section writing with the gates, refinement, claim-evidence audit, simulated review (academic-paper-reviewer). Framing: a pre-registered two-hospital evaluation with mostly negative results at matched alarm rates, claims limited to `REPORT.md` section 8.
-2. Before submission: TIFF export of every main figure within the PLOS limits; TRIPOD+AI checklist; data and code availability statements with a persistent identifier (for example a Zenodo release of this repository); AI-use disclosure in the article.
+2. Before submission: upload the `runs/` archive to the GitHub release `runs-v1` (`scripts/archive_runs.py upload`, needs a GITHUB_TOKEN with contents write access); fill the author-only items of `docs/tripod_ai_checklist.md` and `paper/inputs/statements.md` (ethics, funding, conflicts, patient involvement, data dates, license, optional Zenodo DOI).
 
 Figures are made only by `scripts/make_figures.py` (scientific-figure-making skill API in `src/vargt/figstyle.py`). Development happens in the worktree `../VarGT-dev` (branch `dev`) and is fast-forwarded into `master`.
 

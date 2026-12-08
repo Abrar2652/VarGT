@@ -37,3 +37,7 @@ Registry rows record the git commit that produced them. The history was rewritte
 ## Patient splits and data version
 
 `results/splits/` holds the patient-level split files used for every result (`split_devA.json`, `split_devB.json`, seed 20261123) and the checksums of the downloaded Challenge 2019 files (`challenge2019_raw_MANIFEST.json`). `scripts/build_track_o.py` writes the splits to `data/challenge2019/processed/`; compare them with these copies (`SHA256SUMS`) after a rebuild.
+
+## Checkpoints and saved predictions
+
+`runs/` (model checkpoints, saved predictions on every split, tuning studies and job logs behind every number in the registry) is not in the git history; it is attached to the GitHub release `runs-v1` of this repository as a few `.tar.zst` parts. `results/runs_archive/MANIFEST.json` lists each part with its size, checksum, contents and file count. To restore, download every asset of the release into the repository root, then run `sha256sum -c SHA256SUMS` and `tar -I zstd -xf <part>` for each part. With `runs/` restored, every table and figure can be regenerated from the saved predictions without retraining (`scripts/evaluate.py`, `scripts/make_report.py`, `scripts/make_figures.py`, `scripts/make_paper_figures.py`). The archive is built and uploaded with `scripts/archive_runs.py`.
