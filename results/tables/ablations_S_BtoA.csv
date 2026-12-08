@@ -1,0 +1,9 @@
+ablation,same_run_as,change,retuned,n_params,val_instance_auroc,val_instance_auprc,val_sens80_false_alarms_per_patient_day,val_sens80_mean_lead_misses_zero,test_instance_auroc,test_instance_auprc,test_sens80_false_alarms_per_patient_day,test_sens80_mean_lead_misses_zero
+full,hrtgnn,{},False,78371,0.830 ± 0.004,0.141 ± 0.008,0.83 ± 0.06,5.74 ± 0.12,0.836 ± 0.001,0.129 ± 0.006,0.82 ± 0.06,5.75 ± 0.20
+graph_identity,,"{""graph"": ""identity""}",False,76739,0.810 ± 0.019,0.136 ± 0.007,0.99 ± 0.16,5.96 ± 0.18,0.829 ± 0.011,0.125 ± 0.007,0.99 ± 0.15,6.04 ± 0.18
+graph_learned_with_prior,hrtgnn,{},False,78371,0.830 ± 0.004,0.141 ± 0.008,0.83 ± 0.06,5.74 ± 0.12,0.836 ± 0.001,0.129 ± 0.006,0.82 ± 0.06,5.75 ± 0.20
+no_fast_path,hrtgnn_no_fast,{},False,50786,0.825 ± 0.001,0.140 ± 0.005,0.79 ± 0.04,5.73 ± 0.07,0.837 ± 0.003,0.136 ± 0.010,0.77 ± 0.04,5.35 ± 0.04
+no_lresp,hrtgnn_no_lresp,{},False,78371,0.825 ± 0.005,0.137 ± 0.011,0.94 ± 0.09,5.93 ± 0.09,0.836 ± 0.002,0.131 ± 0.008,0.94 ± 0.08,6.00 ± 0.22
+no_fast_path_no_lresp,hrtgnn_no_fast_no_lresp,{},False,50786,0.827 ± 0.004,0.144 ± 0.009,0.86 ± 0.07,5.77 ± 0.08,0.837 ± 0.005,0.142 ± 0.008,0.86 ± 0.07,5.60 ± 0.16
+layers_1,hrtgnn,{},False,78371,0.830 ± 0.004,0.141 ± 0.008,0.83 ± 0.06,5.74 ± 0.12,0.836 ± 0.001,0.129 ± 0.006,0.82 ± 0.06,5.75 ± 0.20
+hidden_64,hrtgnn,{},False,78371,0.830 ± 0.004,0.141 ± 0.008,0.83 ± 0.06,5.74 ± 0.12,0.836 ± 0.001,0.129 ± 0.006,0.82 ± 0.06,5.75 ± 0.20

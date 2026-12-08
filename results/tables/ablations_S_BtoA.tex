@@ -1,0 +1,14 @@
+\begin{tabular}{lllrrllllllll}
+\toprule
+ablation & same run as & change & retuned & n params & val instance auroc & val instance auprc & val sens80 false alarms per patient day & val sens80 mean lead misses zero & test instance auroc & test instance auprc & test sens80 false alarms per patient day & test sens80 mean lead misses zero \\
+\midrule
+full & hrtgnn & {} & False & 78371 & 0.830 $\pm$ 0.004 & 0.141 $\pm$ 0.008 & 0.83 $\pm$ 0.06 & 5.74 $\pm$ 0.12 & 0.836 $\pm$ 0.001 & 0.129 $\pm$ 0.006 & 0.82 $\pm$ 0.06 & 5.75 $\pm$ 0.20 \\
+graph_identity &  & {"graph": "identity"} & False & 76739 & 0.810 $\pm$ 0.019 & 0.136 $\pm$ 0.007 & 0.99 $\pm$ 0.16 & 5.96 $\pm$ 0.18 & 0.829 $\pm$ 0.011 & 0.125 $\pm$ 0.007 & 0.99 $\pm$ 0.15 & 6.04 $\pm$ 0.18 \\
+graph_learned_with_prior & hrtgnn & {} & False & 78371 & 0.830 $\pm$ 0.004 & 0.141 $\pm$ 0.008 & 0.83 $\pm$ 0.06 & 5.74 $\pm$ 0.12 & 0.836 $\pm$ 0.001 & 0.129 $\pm$ 0.006 & 0.82 $\pm$ 0.06 & 5.75 $\pm$ 0.20 \\
+no_fast_path & hrtgnn_no_fast & {} & False & 50786 & 0.825 $\pm$ 0.001 & 0.140 $\pm$ 0.005 & 0.79 $\pm$ 0.04 & 5.73 $\pm$ 0.07 & 0.837 $\pm$ 0.003 & 0.136 $\pm$ 0.010 & 0.77 $\pm$ 0.04 & 5.35 $\pm$ 0.04 \\
+no_lresp & hrtgnn_no_lresp & {} & False & 78371 & 0.825 $\pm$ 0.005 & 0.137 $\pm$ 0.011 & 0.94 $\pm$ 0.09 & 5.93 $\pm$ 0.09 & 0.836 $\pm$ 0.002 & 0.131 $\pm$ 0.008 & 0.94 $\pm$ 0.08 & 6.00 $\pm$ 0.22 \\
+no_fast_path_no_lresp & hrtgnn_no_fast_no_lresp & {} & False & 50786 & 0.827 $\pm$ 0.004 & 0.144 $\pm$ 0.009 & 0.86 $\pm$ 0.07 & 5.77 $\pm$ 0.08 & 0.837 $\pm$ 0.005 & 0.142 $\pm$ 0.008 & 0.86 $\pm$ 0.07 & 5.60 $\pm$ 0.16 \\
+layers_1 & hrtgnn & {} & False & 78371 & 0.830 $\pm$ 0.004 & 0.141 $\pm$ 0.008 & 0.83 $\pm$ 0.06 & 5.74 $\pm$ 0.12 & 0.836 $\pm$ 0.001 & 0.129 $\pm$ 0.006 & 0.82 $\pm$ 0.06 & 5.75 $\pm$ 0.20 \\
+hidden_64 & hrtgnn & {} & False & 78371 & 0.830 $\pm$ 0.004 & 0.141 $\pm$ 0.008 & 0.83 $\pm$ 0.06 & 5.74 $\pm$ 0.12 & 0.836 $\pm$ 0.001 & 0.129 $\pm$ 0.006 & 0.82 $\pm$ 0.06 & 5.75 $\pm$ 0.20 \\
+\bottomrule
+\end{tabular}

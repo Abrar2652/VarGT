@@ -70,3 +70,4 @@
 {"task": "S_BtoA", "split": "external:A", "condition": "dropout50_r2", "git_commit": "221de7126d95eb01035164dc4c2c9b7f84f7e7c9", "time": "2026-12-07T05:10:40+00:00"}
 {"task": "S_BtoA", "split": "external:A", "condition": "dropout50_r3", "git_commit": "221de7126d95eb01035164dc4c2c9b7f84f7e7c9", "time": "2026-12-07T05:13:30+00:00"}
 {"task": "S_BtoA", "split": "external:A", "condition": "dropout50_r4", "git_commit": "221de7126d95eb01035164dc4c2c9b7f84f7e7c9", "time": "2026-12-07T05:16:26+00:00"}
+{"task": "S_BtoA", "split": "test", "condition": "ablations", "git_commit": "109e911e64b7209434d17c606d04638abe70f080", "time": "2026-12-08T01:29:26+00:00"}

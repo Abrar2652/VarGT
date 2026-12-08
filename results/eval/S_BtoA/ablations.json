@@ -1,0 +1,652 @@
+{
+ "task": "S_BtoA",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "rows": {
+  "full": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 78371,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.830160190962403,
+     "sd": 0.0035008317413785326,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.14062795832006628,
+     "sd": 0.0084722236023986,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8241974892729904,
+     "sd": 0.0070502803153192194,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.3984912379893267,
+     "sd": 0.009427272192840935,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8087431693989071,
+     "sd": 0.005464480874316946,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.825648874956005,
+     "sd": 0.061220524748758956,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.73952641165756,
+     "sd": 0.11749692839978229,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.836017364174824,
+     "sd": 0.0007526362633566945,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.12898371033622688,
+     "sd": 0.006157298303555576,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8509434708191476,
+     "sd": 0.006399134194250214,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42521782715061746,
+     "sd": 0.009441030430534212,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8362573099415204,
+     "sd": 0.018260228065492386,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.8170924041248231,
+     "sd": 0.0634786066553507,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.745614035087719,
+     "sd": 0.20132486697418442,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_identity": {
+   "same_run_as": null,
+   "change": {
+    "graph": "identity"
+   },
+   "retuned_reduced_budget": false,
+   "n_params": 76739,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.8102824284464555,
+     "sd": 0.019261130242821767,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.1358102841917717,
+     "sd": 0.007295008488553433,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8045580206395694,
+     "sd": 0.01660302492127259,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4003454128225359,
+     "sd": 0.004013904983575588,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8087431693989071,
+     "sd": 0.005464480874316946,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.9924287690406226,
+     "sd": 0.1565752228477309,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.956284153005465,
+     "sd": 0.17511934818537753,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.8293171247786271,
+     "sd": 0.011345143503626122,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.12531836038823022,
+     "sd": 0.006877759249585884,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8426709503079013,
+     "sd": 0.011340177944968714,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.43328158959716173,
+     "sd": 0.007343209617425065,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8567251461988304,
+     "sd": 0.01339934413729782,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.9873694143020827,
+     "sd": 0.15248945174474415,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.036549707602339,
+     "sd": 0.18328576007735134,
+     "n_seeds": 3
+    }
+   }
+  },
+  "graph_learned_with_prior": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 78371,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.830160190962403,
+     "sd": 0.0035008317413785326,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.14062795832006628,
+     "sd": 0.0084722236023986,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8241974892729904,
+     "sd": 0.0070502803153192194,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.3984912379893267,
+     "sd": 0.009427272192840935,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8087431693989071,
+     "sd": 0.005464480874316946,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.825648874956005,
+     "sd": 0.061220524748758956,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.73952641165756,
+     "sd": 0.11749692839978229,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.836017364174824,
+     "sd": 0.0007526362633566945,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.12898371033622688,
+     "sd": 0.006157298303555576,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8509434708191476,
+     "sd": 0.006399134194250214,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42521782715061746,
+     "sd": 0.009441030430534212,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8362573099415204,
+     "sd": 0.018260228065492386,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.8170924041248231,
+     "sd": 0.0634786066553507,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.745614035087719,
+     "sd": 0.20132486697418442,
+     "n_seeds": 3
+    }
+   }
+  },
+  "no_fast_path": {
+   "same_run_as": "hrtgnn_no_fast",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 50786,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.8245179549945586,
+     "sd": 0.0010964722667758857,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.14003727110494324,
+     "sd": 0.004549104759767694,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8112725520773902,
+     "sd": 0.004687467408531192,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.3756353654243682,
+     "sd": 0.011162960190729772,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8069216757741348,
+     "sd": 0.0063098390075369,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.7939561114157793,
+     "sd": 0.03710913936939112,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.73224043715847,
+     "sd": 0.06846974910459902,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.836606239738701,
+     "sd": 0.002732616744534758,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.13584276068555876,
+     "sd": 0.009627371960966748,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8454769058560151,
+     "sd": 0.0019871870731850666,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.41685024168062984,
+     "sd": 0.011130061858888747,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8114035087719298,
+     "sd": 0.008771929824561375,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.7733638875783515,
+     "sd": 0.03863641085270979,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.353801169590644,
+     "sd": 0.04259883708869458,
+     "n_seeds": 3
+    }
+   }
+  },
+  "no_lresp": {
+   "same_run_as": "hrtgnn_no_lresp",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 78371,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.8254025633889642,
+     "sd": 0.005291394231578335,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.13680513288626214,
+     "sd": 0.011494490214895188,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8147836214094629,
+     "sd": 0.014659639353059308,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.3946409984596975,
+     "sd": 0.0053083799292280125,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8123861566484517,
+     "sd": 0.0063098390075369,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.9380796084241197,
+     "sd": 0.09181052645657821,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.927140255009107,
+     "sd": 0.0916557058317602,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.8363283256902015,
+     "sd": 0.002394803538392219,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.13073760720469577,
+     "sd": 0.008236901930685946,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8485512672632448,
+     "sd": 0.003330268918429647,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.43436723519008286,
+     "sd": 0.005613078831336792,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8625730994152047,
+     "sd": 0.015403002562650198,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.9435869784996967,
+     "sd": 0.08266080444595265,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 6.004385964912281,
+     "sd": 0.2225634115151802,
+     "n_seeds": 3
+    }
+   }
+  },
+  "no_fast_path_no_lresp": {
+   "same_run_as": "hrtgnn_no_fast_no_lresp",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 50786,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.8269356786676522,
+     "sd": 0.003929637300694614,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.1435071103112099,
+     "sd": 0.00904531888079392,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8124163438149212,
+     "sd": 0.00810066203528739,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.3828148301774737,
+     "sd": 0.010802430504468032,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8105646630236795,
+     "sd": 0.012619678015073802,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.8600918369852586,
+     "sd": 0.0715289925164412,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.772313296903461,
+     "sd": 0.07906205615377278,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.8370937762913764,
+     "sd": 0.004946075395070736,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.14154487371320015,
+     "sd": 0.008295522070247243,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8469799786670635,
+     "sd": 0.006009485074132562,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.4266962996401625,
+     "sd": 0.011638726807159848,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.827485380116959,
+     "sd": 0.016604995163158682,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.8606052436476377,
+     "sd": 0.07125981998724447,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.60233918128655,
+     "sd": 0.15570690214700927,
+     "n_seeds": 3
+    }
+   }
+  },
+  "layers_1": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 78371,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.830160190962403,
+     "sd": 0.0035008317413785326,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.14062795832006628,
+     "sd": 0.0084722236023986,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8241974892729904,
+     "sd": 0.0070502803153192194,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.3984912379893267,
+     "sd": 0.009427272192840935,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8087431693989071,
+     "sd": 0.005464480874316946,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.825648874956005,
+     "sd": 0.061220524748758956,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.73952641165756,
+     "sd": 0.11749692839978229,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.836017364174824,
+     "sd": 0.0007526362633566945,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.12898371033622688,
+     "sd": 0.006157298303555576,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8509434708191476,
+     "sd": 0.006399134194250214,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42521782715061746,
+     "sd": 0.009441030430534212,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8362573099415204,
+     "sd": 0.018260228065492386,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.8170924041248231,
+     "sd": 0.0634786066553507,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.745614035087719,
+     "sd": 0.20132486697418442,
+     "n_seeds": 3
+    }
+   }
+  },
+  "hidden_64": {
+   "same_run_as": "hrtgnn",
+   "change": {},
+   "retuned_reduced_budget": false,
+   "n_params": 78371,
+   "val": {
+    "instance_auroc": {
+     "mean": 0.830160190962403,
+     "sd": 0.0035008317413785326,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.14062795832006628,
+     "sd": 0.0084722236023986,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8241974892729904,
+     "sd": 0.0070502803153192194,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.3984912379893267,
+     "sd": 0.009427272192840935,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8087431693989071,
+     "sd": 0.005464480874316946,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.825648874956005,
+     "sd": 0.061220524748758956,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.73952641165756,
+     "sd": 0.11749692839978229,
+     "n_seeds": 3
+    }
+   },
+   "test": {
+    "instance_auroc": {
+     "mean": 0.836017364174824,
+     "sd": 0.0007526362633566945,
+     "n_seeds": 3
+    },
+    "instance_auprc": {
+     "mean": 0.12898371033622688,
+     "sd": 0.006157298303555576,
+     "n_seeds": 3
+    },
+    "stay_auroc": {
+     "mean": 0.8509434708191476,
+     "sd": 0.006399134194250214,
+     "n_seeds": 3
+    },
+    "stay_auprc": {
+     "mean": 0.42521782715061746,
+     "sd": 0.009441030430534212,
+     "n_seeds": 3
+    },
+    "sens80_sensitivity": {
+     "mean": 0.8362573099415204,
+     "sd": 0.018260228065492386,
+     "n_seeds": 3
+    },
+    "sens80_false_alarms_per_patient_day": {
+     "mean": 0.8170924041248231,
+     "sd": 0.0634786066553507,
+     "n_seeds": 3
+    },
+    "sens80_mean_lead_misses_zero": {
+     "mean": 5.745614035087719,
+     "sd": 0.20132486697418442,
+     "n_seeds": 3
+    }
+   }
+  }
+ }
+}
