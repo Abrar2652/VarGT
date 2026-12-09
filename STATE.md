@@ -15,13 +15,15 @@ Last updated 2026-12-08. Track O (PhysioNet/CinC Challenge 2019, Task S) is comp
 
 - 2026-12-09: participant flow diagram (Fig 2) and calibration figure (Fig 4) added to `scripts/make_paper_figures.py`; main figures renumbered in citation order: Fig 1 overview, Fig 2 participant flow, Fig 3 discrimination, Fig 4 calibration, Fig 5 same-patient transfer, Fig 6 lead time against alarm burden, Fig 7 ablations.
 
+- 2026-12-09: manuscript drafted for PLOS Digital Health in `paper/manuscript/` (not in git; `build.sh` makes `main.pdf` with figures, `submission/main_submission.pdf` without figures, and `submission/Fig1.tif` to `Fig7.tif`). Drafted by PaperOrchestra (Google reference implementation) with OpenAI gpt-6.2-astra through `paper/orchestra/run_orchestra.py` (Gemini calls routed to OpenAI; the Gemini literature search replaced by the verified citation pool; 17 calls, 1.17M prompt and 74k completion tokens); the pipeline reviewer scored the first draft 7/10 (accept) and its revision 6/10, so the first draft was kept. Then a two-reader claim audit against the evidence: 10 errors corrected (`paper/manuscript/apply_audit_fixes.py`), abstract rewritten at 300 words, `paper/orchestra/check_numbers.py` finds no number outside the evidence. REPORT.md corrected (VarGT developed on B chose focal loss).
+
 ## Hosts
 
 Training ran on ckg11 (GPUs 3 and 7); the mirror evaluation and the ablation evaluation ran on ckg08 GPU 0; the mirror no-graph ablation trained on ckg08 GPUs 0 and 3 (2026-12-08). Both share the NAS. No jobs are in flight.
 
 ## Next actions (in order)
 
-1. Manuscript (user request of 2026-12-06: available Claude skills plus PaperOrchestra at `/nas/ckgfs/jaunts/jahin/.tools/paperorchestra`). The manuscript package is `paper/` (kept off the repository until submission; zipped copy `/nas/ckgfs/jaunts/jahin/VarGT_paper.zip`, 2026-12-07): `inputs/` (idea, experimental log for both directions, PLOS template and guidelines, Fig 1 and every result figure), `tables/`, `literature/` (verified `refs.bib`, gap analysis, full-text check of the closest work), `evidence/` (`REPORT.md`, `methods_facts.md`). Steps: outline, section writing with the gates, refinement, claim-evidence audit, simulated review (academic-paper-reviewer). Framing: a pre-registered two-hospital evaluation with mostly negative results at matched alarm rates, claims limited to `REPORT.md` section 8.
+1. Manuscript: the authors read `paper/manuscript/main.pdf`, fill the author items (names, affiliations, ethics determination, funding, conflicts, patient involvement, license; `[AUTHOR]` and bracketed fields) and decide on the open limitation that hourly AUPRC counts post-onset hours (a pre-onset-only AUPRC would be a new post hoc analysis). Cover letter not yet written.
 2. Before submission: fill the author-only items of `docs/tripod_ai_checklist.md` and `paper/inputs/statements.md` (ethics, funding, conflicts, patient involvement, data dates, license, optional Zenodo DOI).
 
 Figures are made only by `scripts/make_figures.py` (scientific-figure-making skill API in `src/vargt/figstyle.py`). Development happens in the worktree `../VarGT-dev` (branch `dev`) and is fast-forwarded into `master`.
