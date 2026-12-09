@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Main manuscript figures at their printed size for PLOS Digital Health (Fig 2 to Fig 5; Fig 1 is the schematic).
+"""Main manuscript figures at their printed size for PLOS Digital Health (Fig 2 to Fig 7; Fig 1 is the schematic).
 
 The figures of scripts/make_figures.py are drawn large (15 to 50 inches wide) and shrink below the journal's 8 pt minimum
 when printed 19 cm wide, so they become supporting figures. This script redraws the main-text figures from the same aggregate
@@ -79,7 +79,7 @@ def dot_column(ax, models, vals, cis, xlabel, show_labels):
 
 
 def fig_discrimination(out):
-    """Fig 2: hourly AUROC and AUPRC on the development hospital (internal test) and the unseen hospital, both directions."""
+    """Fig 3: hourly AUROC and AUPRC on the development hospital (internal test) and the unseen hospital, both directions."""
     rows = [("S_AtoB", "test", "external-B", "A", "B"), ("S_BtoA", "test", "external-A", "B", "A")]
     fig, ax = plt.subplots(2, 4, figsize=(W, 6.6))
     for r, (task, it, ex, dev_h, ext_h) in enumerate(rows):
@@ -92,11 +92,103 @@ def fig_discrimination(out):
         ax[r, 0].annotate(f"Developed on hospital {dev_h}", xy=(0, 1.02), xycoords="axes fraction", fontsize=FONT + 1, fontweight="bold", ha="left", va="bottom")
     for a, letter in zip(ax.ravel(), "ABCDEFGH"):
         a.annotate(letter, xy=(-0.04 if letter not in "AE" else -0.62, 1.02), xycoords="axes fraction", fontsize=FONT + 1, fontweight="bold", ha="right", va="bottom")
-    return save(fig, out, "fig2_discrimination")
+    return save(fig, out, "fig3_discrimination")
+
+
+def fig_flow(out):
+    """Fig 2: participant flow. Every stay of both hospitals is used; counts are read from the data summary written in Phase 1."""
+    S = json.loads((REPO / "results" / "tables" / "track_o_data_summary.json").read_text())
+    fig, axes = plt.subplots(1, 2, figsize=(W, 3.5))
+    for ax, H, O, d in ((axes[0], "A", "B", "AtoB"), (axes[1], "B", "A", "BtoA")):
+        a, D = S["sets"][H]["audit"], S["directions"][d]
+        ext = S["directions"]["BtoA" if H == "A" else "AtoB"]["external"]
+        n, sep = a["n_files"], a["n_septic"]
+        assert n == sum(D[k]["n_patients"] for k in ("train", "val", "test")) == ext["n_patients"], "flow counts do not add up"
+        assert sep == sum(D[k]["n_septic"] for k in ("train", "val", "test")) == ext["n_septic"]
+        ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+
+        def box(x, y, w, h, text, fc):
+            ax.add_patch(matplotlib.patches.FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.006,rounding_size=0.015",
+                                                           fc=fc, ec="black", lw=0.7))
+            lines = text.split("\n")
+            step = 0.062
+            top = y + step * (len(lines) - 1) / 2
+            for i, line in enumerate(lines):
+                ax.text(x, top - step * i, line, ha="center", va="center", fontsize=FONT, fontweight="bold" if i == 0 else "normal")
+
+        def arrow(x0, y0, x1, y1):
+            ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", lw=0.8, color="black", shrinkA=0, shrinkB=0, mutation_scale=7))
+
+        box(0.52, 0.86, 0.92, 0.22, f"Hospital {H}: {n:,} ICU stays\n{sep:,} with sepsis ({sep / n:.1%}); no stays excluded\n"
+                                    f"{a['n_label_at_row0']:,} labeled positive from the first hour, kept", "white")
+        xs, w = (0.215, 0.52, 0.825), 0.29
+        for x, k, lab in zip(xs, ("train", "val", "test"), ("Training", "Validation", "Internal test")):
+            box(x, 0.48, w, 0.28, f"{lab} ({D[k]['n_patients'] / n:.0%})\n{D[k]['n_patients']:,} stays\n{D[k]['n_septic']:,} with sepsis\n{D[k]['n_hours']:,} hours",
+                P["blue_secondary"] if k != "test" else P["neutral"])
+        ax.plot([0.52, 0.52], [0.75, 0.685], color="black", lw=0.8)
+        ax.plot([xs[0], xs[2]], [0.685, 0.685], color="black", lw=0.8)
+        for x in xs:
+            arrow(x, 0.685, x, 0.62)
+        box(0.52, 0.12, 0.92, 0.17, f"External test of the models developed at hospital {O}\nall {n:,} stays, {sep:,} with sepsis, {ext['n_hours']:,} hours", "white")
+        ax.plot([0.06, 0.015, 0.015], [0.86, 0.86, 0.12], color="black", lw=0.8, ls=(0, (3, 2)))
+        arrow(0.015, 0.12, 0.06, 0.12)
+        ax.annotate("AB"[H == "B"], xy=(0.0, 1.0), xycoords="axes fraction", fontsize=FONT + 1, fontweight="bold", ha="left", va="bottom")
+    fig.text(0.5, 0.005, "Splits are by patient and stratified by sepsis status; each hospital is the development site in one direction and the external site in the other.",
+             ha="center", va="bottom", fontsize=FONT)
+    fig.tight_layout(pad=0.3, rect=(0, 0.05, 1, 1))
+    return save_no_layout(fig, out, "fig2_participant_flow")
+
+
+def fig_calibration(out):
+    """Fig 4: calibration after Platt scaling fitted on validation data, internal test against the unseen hospital, both directions.
+    Points are the seed-averaged model; bars are the SD over seeds of the per-seed values. NEWS2 is a score, not a probability, and is not shown."""
+    rows = [("S_AtoB", "test", "external-B", "A", "B"), ("S_BtoA", "test", "external-A", "B", "A")]
+    cols = (("ece", "Expected calibration error", None), ("slope", "Calibration slope", 1.0), ("intercept", "Calibration intercept", 0.0))
+    fig, ax = plt.subplots(2, 3, figsize=(W, 6.8))
+    for r, (task, it, ex, dev_h, ext_h) in enumerate(rows):
+        I, E = ev(task, it), ev(task, ex)
+        models = [m for m in fs.MODEL_STYLE if m in I and "calibration_platt" in I[m]["seed_average"]["thresholds_calibration"]]
+        y = np.arange(len(models))[::-1]
+        for c, (k, lab, ref) in enumerate(cols):
+            a = ax[r, c]
+            vals = []
+            for i, m in enumerate(models):
+                for src, dy, mk, filled in ((I, 0.17, "s", False), (E, -0.17, "o", True)):
+                    v = src[m]["seed_average"]["thresholds_calibration"]["calibration_platt"][k]
+                    sd = src[m]["per_seed"]["calibration"]["calibration_platt"][k]["sd"]
+                    a.errorbar(v, y[i] + dy, xerr=sd, fmt=mk, ms=3.6 if filled else 3.2, mfc=fs.MODEL_STYLE[m][1] if filled else "white", mec="black",
+                               mew=0.6 if filled else 0.8, ecolor=P["gray_mid"], elinewidth=0.6, capsize=1.0, zorder=3)
+                    vals += [v - sd, v + sd]
+            if ref is not None:
+                a.axvline(ref, color=P["gray_dark"], ls=(0, (1, 1.2)), lw=0.9, zorder=1)
+                vals.append(ref)
+            lo, hi = min(vals), max(vals)
+            pad = 0.06 * (hi - lo)
+            a.set_xlim(0 if k == "ece" else lo - pad, hi + pad)
+            a.set_ylim(-0.7, len(models) - 0.3); a.set_yticks(y); a.tick_params(axis="y", length=0)
+            a.grid(axis="x", color=P["neutral"], lw=0.4, zorder=0)
+            a.set_xlabel(lab)
+            if c:
+                a.tick_params(axis="y", labelleft=False)
+            else:
+                a.set_yticklabels([LABEL[m] for m in models])
+                for t in a.get_yticklabels():
+                    if t.get_text() == LABEL[HEAD]:
+                        t.set_fontweight("bold")
+            a.annotate("ABCDEF"[3 * r + c], xy=(-0.04 if c else -0.62, 1.02), xycoords="axes fraction", fontsize=FONT + 1, fontweight="bold", ha="right", va="bottom")
+        ax[r, 0].annotate(f"Developed on hospital {dev_h}: internal test on hospital {dev_h}, external test on hospital {ext_h}", xy=(-0.62, 1.10),
+                          xycoords="axes fraction", fontsize=FONT + 1, fontweight="bold", ha="left", va="bottom")
+    hs = [plt.Line2D([], [], marker="s", ls="none", ms=3.2, mfc="white", mec="black", mew=0.8),
+          plt.Line2D([], [], marker="o", ls="none", ms=3.6, mfc=P["gray_mid"], mec="black", mew=0.6),
+          plt.Line2D([], [], color=P["gray_dark"], ls=(0, (1, 1.2)), lw=0.9)]
+    fig.legend(hs, ["Internal test (development hospital)", "External test (other hospital)", "Perfect calibration"], loc="lower center", ncol=3,
+               frameon=False, bbox_to_anchor=(0.5, 0.0), handletextpad=0.4, columnspacing=1.6)
+    fig.subplots_adjust(left=0.175, right=0.985, top=0.925, bottom=0.115, hspace=0.52, wspace=0.09)
+    return save_no_layout(fig, out, "fig4_calibration")
 
 
 def fig_crossed(out):
-    """Fig 3: the same patients scored by the model developed at their hospital and by the model developed at the other one."""
+    """Fig 5: the same patients scored by the model developed at their hospital and by the model developed at the other one."""
     R = json.loads((REPO / "results" / "eval" / "crossed_hospital.json").read_text())["hospitals"]
     fig, ax = plt.subplots(1, 4, figsize=(W, 3.7))
     models = [m for m in fs.MODEL_STYLE if m in R["A"]["models"]]
@@ -130,7 +222,7 @@ def fig_crossed(out):
     fig.legend(hs, ["Model developed at the patients' hospital (internal test)", "Model developed at the other hospital (same patients)"],
                loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.0), handletextpad=0.4, columnspacing=1.6)
     fig.tight_layout(pad=0.4, rect=(0, 0.06, 1, 1))
-    return save_no_layout(fig, out, "fig3_same_patient_transfer")
+    return save_no_layout(fig, out, "fig5_same_patient_transfer")
 
 
 def save_no_layout(fig, out, stem):
@@ -149,7 +241,7 @@ def save_no_layout(fig, out, stem):
 
 
 def fig_lead(out):
-    """Fig 4: on the unseen hospital, mean lead time against the false-alarm burden each model actually reached at its nominal 80% sensitivity threshold."""
+    """Fig 6: on the unseen hospital, mean lead time against the false-alarm burden each model actually reached at its nominal 80% sensitivity threshold."""
     fig, ax = plt.subplots(1, 2, figsize=(W, 4.1))
     for c, (task, ex, dev_h, ext_h) in enumerate((("S_AtoB", "external-B", "A", "B"), ("S_BtoA", "external-A", "B", "A"))):
         E = ev(task, ex)
@@ -169,7 +261,7 @@ def fig_lead(out):
         hh.set_markersize(4.2); hh.set_markeredgewidth(0.6)
     fig.legend(h, lab, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 0.0), handletextpad=0.3, columnspacing=1.0, labelspacing=0.35)
     fig.tight_layout(pad=0.4, rect=(0, 0.22, 1, 1))
-    return save_no_layout(fig, out, "fig4_lead_time_vs_alarm_burden")
+    return save_no_layout(fig, out, "fig6_lead_time_vs_alarm_burden")
 
 
 ABL = {"full": "Full model", "graph_identity": "No graph (self loops only)", "graph_full": "Fully connected graph", "graph_prior_only": "Fixed prior graph only",
@@ -183,7 +275,7 @@ ABL = {"full": "Full model", "graph_identity": "No graph (self loops only)", "gr
 
 
 def fig_ablations(out):
-    """Fig 5: ablations of VarGT developed on hospital A, internal test split, mean and SD over 3 seeds."""
+    """Fig 7: ablations of VarGT developed on hospital A, internal test split, mean and SD over 3 seeds."""
     ab = json.loads((REPO / "results" / "eval" / "S_AtoB" / "ablations.json").read_text())["rows"]
     groups = [("Graph", lambda n: n.startswith(("graph_", "static_att", "nodes_as")), P["red_strong"], None),
               ("Temporal encoder", lambda n: n == "no_temporal_encoder", P["red_2"], None),
@@ -217,14 +309,14 @@ def fig_ablations(out):
     fig.legend(hs, ["Full model"] + [g for g, _, _, _ in groups], loc="lower center", ncol=6, frameon=False, bbox_to_anchor=(0.5, 0.0),
                handlelength=1.2, handletextpad=0.4, columnspacing=1.0)
     fig.tight_layout(pad=0.4, rect=(0, 0.05, 1, 1))
-    return save_no_layout(fig, out, "fig5_ablations")
+    return save_no_layout(fig, out, "fig7_ablations")
 
 
 def main(out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     style()
     files = []
-    for f in (fig_discrimination, fig_crossed, fig_lead, fig_ablations):
+    for f in (fig_flow, fig_discrimination, fig_calibration, fig_crossed, fig_lead, fig_ablations):
         files += f(out)
     return files
 

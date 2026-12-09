@@ -45,12 +45,12 @@ Status: **evidence ready** = every number and fact exists in the repository; **t
 | 18e | Data availability | Open-access PhysioNet release; patient split files and raw-data checksums in `results/splits/` | evidence ready |
 | 18f | Code availability | https://github.com/Abrar2652/VarGT; checkpoints and predictions as release assets (`results/runs_archive/MANIFEST.json`) | evidence ready |
 | 19 | Patient and public involvement | State whether there was any | author |
-| 20a | Participant flow | Record audit and split tables in `docs/data_card.md` (counts with and without sepsis per split) | evidence ready |
+| 20a | Participant flow | Flow diagram `results/figures/main/fig2_participant_flow` (manuscript Fig 2); record audit and split tables in `docs/data_card.md` (counts with and without sepsis per split) | evidence ready |
 | 20b | Characteristics per source | `docs/data_card.md` (age, sex, record length, prevalence, missingness per hospital) | evidence ready |
 | 20c | Predictor distributions, development against evaluation | `docs/data_card.md` (variable comparison between hospitals); `results/figures/missingness_*` | evidence ready |
 | 21 | Participants and events per analysis | `docs/data_card.md` split tables; tuning uses training and validation only | evidence ready |
 | 22 | Full model specification | Code, configs, hyperparameters and checkpoints (repository plus release assets) | evidence ready |
-| 23a | Performance with intervals, subgroups | `results/tables/discrimination_*`, `calibration_*`, `alarms_*`; subgroups in `results/eval/*/` | evidence ready |
+| 23a | Performance with intervals, subgroups | `results/tables/discrimination_*`, `calibration_*`, `alarms_*` (manuscript Fig 3 discrimination, Fig 4 calibration); subgroups in `results/eval/*/` | evidence ready |
 | 23b | Heterogeneity across clusters | Both directions (`REPORT.md` sections 1 and 7); same-patient comparison (`results/tables/crossed_hospital_*.csv`) | evidence ready |
 | 24 | Model updating results | `results/tables/recalibration_*.csv` | evidence ready |
 | 25 | Interpretation, fairness, previous studies | `REPORT.md` section 8 (claim limits) | text |
